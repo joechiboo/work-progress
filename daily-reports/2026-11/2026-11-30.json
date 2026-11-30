@@ -1,0 +1,512 @@
+{
+  "date": "2026-11-30",
+  "weekday": "一",
+  "work_projects": [
+    {
+      "name": "OfficialWebsites\\uclcloud-app",
+      "commits": [
+        {
+          "hash": "470810c5",
+          "time": "17:51",
+          "message": "docs: Android 6 (1.1.0) 正式版送審",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "29bbe020",
+          "time": "17:45",
+          "message": "docs: Android 6 (1.1.0) 內部測試驗證、資料安全性與交易商確認",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "19e7b371",
+          "time": "17:43",
+          "message": "store: Play 資料安全性表單健康資訊加勾分享（慢性病風險試算），附匯出 CSV",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "ca0ff086",
+          "time": "17:32",
+          "message": "chore: 版本 1.1.0+6（Android 正式版，含收鍵盤修正）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "0915da89",
+          "time": "17:29",
+          "message": "docs: Android 正式版需重新打包 1.1.0 (6)",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "10ff89e3",
+          "time": "17:28",
+          "message": "fix(chronic-risk): 點欄位外或捲動時收起鍵盤（iOS 數字鍵盤沒有完成鍵）",
+          "body": "iOS 的 decimal/number pad 沒有 return 鍵，Flutter 在手機上預設點外面也不收鍵盤，\n輸入完可能擋住「試算風險」。TextField 加 onTapOutside、ListView 加 onDrag 收鍵盤。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "a271a55e",
+          "time": "17:24",
+          "message": "docs: Android 5 (1.1.0) Play 版試算驗證通過",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "dd53a56e",
+          "time": "17:22",
+          "message": "docs: Android 5 (1.1.0) 從 Play 內部測試安裝確認",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "df6a8885",
+          "time": "17:22",
+          "message": "docs: 國健署回信不發新帳號、沿用 UCL；使用者判斷授權用途可以",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "4fbd90fd",
+          "time": "17:15",
+          "message": "docs: Android 5 (1.1.0) 內部測試發布紀錄與推正式版條件",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "9966e97a",
+          "time": "17:07",
+          "message": "chore: 版本 1.1.0+5（慢性病風險試算）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "bb8da345",
+          "time": "17:02",
+          "message": "fix(chronic-risk): 數值超出範圍時不記在手機、不引導去國健署",
+          "body": "實機把收縮壓填 300：舊版一按試算就記，下次帶入又被擋；錯誤框也叫人去國健署平台。\n改成試算成功或服務端錯誤（連不上、次數用完）才記；400 與必填檢查只提示要改什麼，\n國健署平台連結只在服務端錯誤時出現。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "24ab63b9",
+          "time": "16:56",
+          "message": "docs: 國健署平台已改名「科學算病館」，來源標示名稱列入提問",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "3cfaf2e6",
+          "time": "16:55",
+          "message": "fix(chronic-risk): 健康指引收合時卡片底部留白過多",
+          "body": "實機看到指引那一列收合時下方空一大塊；改成 dense／compact，卡片底部 padding 收小。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "d3a7d9ed",
+          "time": "16:48",
+          "message": "feat(chronic-risk): 自填的身高體重、血壓、病史記在手機上；單位寫進欄位名稱",
+          "body": "- 身高、體重、腰圍、收縮壓、吸菸、兩項病史按試算時存進 SecureStore（Keystore/Keychain），\n  下次開頁帶入並提示；只認同一位會員；clearSession（登出、刪除帳號、逾時）一併清除\n- 不上傳；試算頁說明改為「會記在這支手機上，登出後清除」\n- 實機發現 suffixText 在空欄位看不到，單位改寫進欄位名稱\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "6a3fd516",
+          "time": "16:34",
+          "message": "feat(chronic-risk): App 加入十年慢性病風險試算（國健署模型，路線 B）",
+          "body": "- 首頁存摺加入口，新頁 /chronic-risk；接網站同一支後端 API\n  （GET /api/ChronicRisk/prefill、POST /api/ChronicRisk/calculate，ClientType=app）\n- 帶入會員性別年齡與最近一次報告的血糖血脂，註明檢驗日期\n- 結果原值呈現、不分級；文字與網站健康小幫手一致，附免責聲明與國健署來源\n- 國健署連結用 App 內瀏覽頁開（準則 4）；503 時保留後端說明\n- 參考資料頁加試算說明與國健署平台（準則 1.4.1）\n- 示範模式補假資料；docs 更新路線 B 進度\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "4f65044e",
+          "time": "16:21",
+          "message": "docs: 慢性疾病風險路線 B 的分工（Windows 開發、Mac 上架）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "f983bc2b",
+          "time": "12:35",
+          "message": "docs: 記錄賴主任與 ChatGPT 的亞健康標準值討論",
+          "body": "對照現行判讀標準後不用修正；eGFR 60–89 是否繼續提醒、\n是否新增 HbA1c 仍待主任決定。盤點文件 §10 加上連結。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "dc5397cd",
+          "time": "12:17",
+          "message": "docs: App 使用狀況加 11-30 數字",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 19
+    },
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "d18500c4",
+          "time": "17:53",
+          "message": "chore: session 收尾備份 2026-11-30（uclcloud-app 慢性病試算 App／Android 送審）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "5e6a4fff",
+          "time": "17:52",
+          "message": "skill: branch-cleanup 盤點 %TEMP%\\claude、session-wrap 清本 session 含個資截圖",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "7c58eacd",
+          "time": "17:43",
+          "message": "runbook: 檢驗雲存摺交易商身分 11-30 確認",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "d093e593",
+          "time": "16:28",
+          "message": "chore: session 收尾備份 2026-11-30",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "d7e98700",
+          "time": "15:52",
+          "message": "chore: session 收尾備份 2026-11-30（手錶錶面：家人照片、多錶面做法）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "4822477a",
+          "time": "15:16",
+          "message": "memory(RiskPrediction-3H): 11/10–11/30 SCI 改稿進度、IEEE Access、A4 列印設定",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "6c942def",
+          "time": "14:55",
+          "message": "MiniMeet memory：主目錄已清",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "32584aec",
+          "time": "14:54",
+          "message": "MiniMeet memory：!45 已部署",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "66df452b",
+          "time": "14:49",
+          "message": "MiniMeet memory：11/30 月會閃爍原因與 MR !45",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "8899054e",
+          "time": "14:10",
+          "message": "chore: session 收尾備份 2026-11-30",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "b8589bbf",
+          "time": "12:55",
+          "message": "chore: session 收尾備份 2026-11-30（dangerListV2 重複顯示）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "9075625a",
+          "time": "12:46",
+          "message": "chore: session 收尾備份 2026-11-30（MRR 髒資料回補）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "97a87d6a",
+          "time": "12:42",
+          "message": "chore: session 收尾備份 2026-11-30",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "6839c1d8",
+          "time": "12:29",
+          "message": "chore: session 收尾備份 2026-11-30（慶昇 4137 危險值、嘉義熱抽換）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "5d59385c",
+          "time": "12:25",
+          "message": "chore: session 收尾備份 2026-11-30",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "821c89c7",
+          "time": "12:05",
+          "message": "chore: session 收尾備份 2026-11-30",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "f8c91caa",
+          "time": "16:05",
+          "message": "feat(BT201): 存檔前提示單號已被別人存成不同病人，避免無聲覆蓋",
+          "body": "兩個人撞到同一個單號時，後存的人會直接走更新模式，把前一個人的單整張換掉，\n雙方都沒有任何提示（2026-11-30 台北 6113001330，相隔 6 秒）。\n\n- 新增 GET api/BLG/GetSaveConflictInfo：回傳單號目前在 BLG 的病人/單位/最後存檔人\n- BT201 記住開啟單號時看到的內容，存檔前比對 DB 現況；\n  DB 現況不是我開啟時看到的、也不是我要存的病人/單位時跳確認視窗\n- 確認結果寫入 Seq「BT201存檔單號衝突」\n- 查詢失敗不擋存檔（fail-open）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "2402587f",
+          "time": "16:02",
+          "message": "docs(帳別): 佳特集團 43 家水質/內毒素自動帳別 3（12/1 起）腳本與指定生效日做法",
+          "body": "Tickit #492（CHG202611140003）。項目 11-30 行政定案：P304/P312/3599/3600/4600/P305，\n6 項 × 43 家 = 258 筆，預先寫入 Active=0，由 56.191 SQL Agent 一次性工作在 12/1 00:00 啟用。\n\n- SchemaModify 腳本：寫入、啟用 UPDATE、還原、Oracle 驗證查詢\n- 檢驗項目帳別自動切換.md：補「指定未來日期才生效」做法與佳特案例\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "c939dff8",
+          "time": "15:17",
+          "message": "合併 MR !1724: feat(QualityMon): 品質指標頁面加上月份查詢",
+          "body": "feat(QualityMon): 品質指標頁面加上月份查詢\n\nSee merge request ucl/lis/lisweb!1724",
+          "category": "合併MR"
+        },
+        {
+          "hash": "723ab87d",
+          "time": "15:09",
+          "message": "fix(QualityMon): 改為按月份查詢，下班時間圖跟著查詢區間",
+          "body": "- 查詢條件由起訖日期改為月份（預設昨天所在月份，當月看到昨天為止），\n  拿掉前端日期連動的 JS，也不會有小月跨月的問題\n- GetDayoff 改收起訖日期並以 year + day 比對；原本固定抓近 50 天，\n  查歷史區間時對不到資料會補上「現在時間」，畫出假的下班時間\n- 查不到下班時間的日期不畫；該月無資料時顯示提示，平均值不再出現 NaN\n- 拿掉只比月日的當天排除條件（已由日期上限排除，否則去年同月同日會被濾掉）\n- 版面是 Bootstrap 3，間距改用 style（mr-2 / mb-3 無效）\n- 還原 HomeController.cs 檔頭被加上的 BOM\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "a0f57ca1",
+          "time": "15:01",
+          "message": "合併 MR !1730: fix(lr351): 修正批次一審與未審計數並篩選品管配對項目",
+          "body": "fix(lr351): 修正批次一審與未審計數並篩選品管配對項目\n\nSee merge request ucl/lis/lisweb!1730",
+          "category": "合併MR"
+        },
+        {
+          "hash": "0a1eacb4",
+          "time": "12:43",
+          "message": "fix(DangerListV2): 項目掛多個工作站時清單重複列出",
+          "body": "GetDangerListV2_Ultra*.sql 以 LEFT JOIN WS_PFTEST 取工作站，同一項目在\nWS_PFTEST 掛兩個以上工作站時（桃園 TPPA 2018 = TY06 + TY07），同一筆結果\n會被展開成多列。改成子查詢只取一筆：優先取與開單工作站相同者，否則取代碼\n最小者。預設版、嘉義版、桃園版三支同步修正。\n\n桃園 2026-11 實測：1151 列 -> 937 列，重複 214 組（4039/2018/8002/8484）歸零。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "a3bdc12d",
+          "time": "12:28",
+          "message": "docs(Problems): 密碼明碼台北全部清除紀錄（2026-11-30）",
+          "body": "- 進度總覽：階段 4、5 台北完成（清除 549 個帳號、停寫開關已開）\n- 5.4 保留名單定案 10 個帳號：千涵、Mars（原廠程式）＋8 個程式帳號\n- 5.5 新增清除過程與回讀結果、清除後待辦\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "2ad117fb",
+          "time": "12:17",
+          "message": "feat(DangerListV2): 慶昇醫院（嘉義 4137）改用院方自訂危險值門檻",
+          "body": "院方提供「慶昇醫院 危險值通報」表（2026/11 修正），比照他們醫院的標準：\nGlucose ≤50、K ≥6.0、Hb ≤7.0、Platelet ≤50 或 ≥800、PT/APTT ≥30。\n\n- 前端 unitDangerRules['4137']；院方沒列的另一側門檻沿用嘉義 TR_RANGE（只加不減）\n- 嘉義 SQL 第一階段多撈 4137 的這些項目（新門檻落在沒有 HH/LL 的區間）\n- 院方沒列的項目照預設 HH/LL\n- APTT ≥30 落在本所參考值 28～40 內，待向院方確認\n\n近一年慶昇只送 8 張 CBC，新舊門檻皆無命中；其餘項目未送過。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "name": "Management\\AuditIntegration",
+      "commits": [
+        {
+          "hash": "5c9e17c1",
+          "time": "19:36",
+          "message": "2026 內稽：OFI003 紀錄表下半部、外訓證書對照表改為佐證版",
+          "body": "- OFI003 紀錄表：填矯正措施（補發 5 人授權證明）、原因分析、完成日期 2026/11/30\n- 外訓證書對照表：盤點日 115/11/30，★ 標補發「內部稽核」授權的 5 人，頁尾改為授權說明\n- OFI 對照表、TODO 更新送簽三樣（OFI 紀錄表、授權證明、對照表）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "038d5e92",
+          "time": "19:10",
+          "message": "檢驗雲存摺里程碑：iOS 11/23 上架、M7 資料庫帳號已完成",
+          "body": "- M6 改已完成，上架 11/23；新增「(五) App Store 審查」摘要五輪退件與處理\n- M7 改進行中：11/17 資料庫改用 uclcloud_api 並停用 sa；登入次數限制、\n  JWT 金鑰移出仍未做（cloudedleopard master 查證）\n- M5 補 11/05 版本 2；總結改為兩平台皆已上架\n- 仍留 M5 Android 上架日、M7 其餘預定日待填；檔名維持「_草稿」\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "44a3269f",
+          "time": "19:03",
+          "message": "2026 內稽：授權證明補發填入證明日期 115/11/30",
+          "body": "5 張 XRA0602003 證明日期與「內部稽核」啟始日填 2026/11/30（外訓證書當天歸檔完成），待賴主任簽。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "d1373df7",
+          "time": "19:01",
+          "message": "2026 內稽：OFI003 授權證明補發草稿 5 張、OFI002 補件清單",
+          "body": "- 授權證明補發（XRA0602003）：蘇綉媚、林鈺城、謝文軒、楊盛南、蕭郁詩新增「內部稽核」列，既有列照抄 2025 版，終止 2028/12/31；證明日期待賴主任簽核日填\n- OFI002 補件清單：給謝文軒的銷貨單／銷貨記錄表待補清單（LINE 附件）\n- 外訓證書歸檔為 XRA0602002 人員訓練驗證（待處理區 4 份＋楊盛南 5 份），文件位置索引與 TODO 同步\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "572a9511",
+          "time": "16:32",
+          "message": "2026 內稽：總結報告加改善情形表、謝文軒外訓證書入表",
+          "body": "- 總結報告伍-3 新增 OFI001～005 改善情形表（12/11 依當下狀態填黃底，未完成者列入 116/01 管審）\n- 外訓證書對照表：謝文軒 ISO 27001 LA（AiTC 2026/09）、IVD GCP（2026/05/25）證書已收\n- TODO 同步\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "OfficialWebsites\\ucl",
+      "commits": [
+        {
+          "hash": "e2e7d974",
+          "time": "16:47",
+          "message": "docs: 分部清單補上 FB 粉絲團，桃園網址改為官網分部介紹頁",
+          "body": "- 嘉義靜平、新竹、桃園補 FB 粉絲團連結（與檢驗雲 UserList.FB_FANS 一致）\n- 桃園網址原填 FB，改為官網 about.asp?Corp_NO=06，FB 移到粉絲團欄\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "b630756d",
+          "time": "16:45",
+          "message": "docs: 分部網址清單更正並補齊，由北到南排列",
+          "body": "- www.ucl.com.tw 是大安總部官網，原本誤標為台中聯明\n- 補上大安、台中聯合（tc.ucl.com.tw）\n- 高雄改為官網登記名稱「高雄聯合醫事檢驗所」\n- 嘉義改為 ci.ucl.com.tw；桃園 qflab.tmed.tw 已回 403，改為官網登記的 FB 粉專\n- 依據：官網 ucl.Company_Data（Corp_NO 01~06），各網址 2026-11-30 實測可連\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "86071994",
+          "time": "16:44",
+          "message": "docs: 高雄分部網址改為 ks.ucl.com.tw",
+          "body": "www.uclks.com.tw 已無法連線；官網 Company_Data（Corp_NO=05）登記的是 ks.ucl.com.tw，實測可連。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "HIS\\SexBioOrderApi",
+      "commits": [
+        {
+          "hash": "79310a95",
+          "time": "07:40",
+          "message": "合併 MR !29: 修正簽收記錄頁缺檢清單漏列",
+          "body": "修正簽收記錄頁缺檢清單漏列\n\nSee merge request ucl/his/sexbioorderapi!29",
+          "category": "合併MR"
+        },
+        {
+          "hash": "483bc6a0",
+          "time": "07:31",
+          "message": "DEPLOY.md：補 2026-11-30 缺檢清單修正發佈紀錄",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "Management\\MiniMeet",
+      "commits": [
+        {
+          "hash": "28a97445",
+          "time": "14:51",
+          "message": "合併 MR !45: 修正：有人靜音或進出會議時，分享畫面會黑一下",
+          "body": "修正：有人靜音或進出會議時，分享畫面會黑一下\n\nSee merge request ucl/management/mini-meet!45",
+          "category": "合併MR"
+        },
+        {
+          "hash": "02e0e4ac",
+          "time": "14:48",
+          "message": "修正：有人靜音或進出會議時，所有畫面（含分享的螢幕）會被重掛而黑一下",
+          "body": "原本每次清單更新都把每一格的影像與聲音先卸下再掛上，卸下時 srcObject 被清空。\n改成軌道物件沒換就不動。\n\n11/30 業務月會回報分部分享時畫面一陣子黑一下；本機重現：別人靜音、開關鏡頭、\n進出會議時，觀看端的分享畫面修正前被清空 1～4 次，修正後 0 次。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "Cerberus",
+      "commits": [
+        {
+          "hash": "aa86f395",
+          "time": "14:15",
+          "message": "chore(文管轉檔): 換整合版，拿掉聯合生技排程灰磚、Runbook 改寫",
+          "body": "wordtopdf !4 整合版 2026-11-30 上線：一支排程「文管Word轉PDF排程-大安聯合」轉兩個單位＋每日發行，\n寫同一份 log；舊的聯合生技轉檔、文管發行、清 Word 殘留三支排程停用。\n\n- 拿掉 `文管轉檔排程@聯合生技`（灰磚，同一份 log 已由 `文管轉檔排程@台北` 涵蓋）\n- 兩顆文管頭的 Runbook／註解改寫成整合版現況；註明發行為何不設頭\n- 佈署指南補 11-30 紀錄（14:13 已送線上，14:14 那輪兩顆文管頭正常、牆 40→39 顆）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "OfficialWebsites\\Data2Cloud",
+      "commits": [
+        {
+          "hash": "3efca7ae",
+          "time": "12:46",
+          "message": "docs: 11. 參考區間 MRR 髒資料回補——原因、台北 7,280 筆回補紀錄、未處理的 645 筆",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "OfficialWebsites\\uclcloud",
+      "commits": [
+        {
+          "hash": "7472521a",
+          "time": "19:22",
+          "message": "docs: sa 問題單改已修（11-17）並列收尾；todo 加 M7 剩餘兩項 [skip ci]",
+          "body": "2026-11-30 查正式機：sa 已停用、uclcloud_api／data2cloud 權限符合建議，\n後端與 Data2Cloud 已不用 sa；但 192.168.169.53（UCL18603）仍持續用 sa 登入。\ntodo 高優先級加上登入次數限制、JWT 金鑰移出（里程碑 M7）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "689af51e",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-11-30",
+          "body": "🤖 自動生成於 2026-11-30 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "7c8c5baa",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-11-29 (2 commits)",
+          "body": "🤖 自動生成於 2026-11-30 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "RiskPrediction-3H",
+      "commits": [
+        {
+          "hash": "1fb5b43f",
+          "time": "15:16",
+          "message": "docs(sci): 4.4／4.5 對調、效能度量節教授 11/10 批註、Fig. 3 改平行擺放、11/29 影片兩問",
+          "body": "- 工作稿：4.4 Experimental Design／4.5 Performance Measurement 對調；\n  套入教授 11/10 兩批照片批註（紅字），補 Precision 定義式 Eq. (8)\n- Fig. 3（預測模型分類架構）：LR、NB、LDA 改平行擺放，產圖腳本同步\n- 騰稿紀錄 22_、23_；照片、p.14–19 實體紙本重掃；全本合併檔換上重掃頁\n- 逐字稿：11/10 語音、11/29 語音與影片；LINE 紀錄補至 11/30\n- TODO：C0-12 結案、C0-13、新增 C0-14（兩問已回覆、教授考慮 IEEE Access、等紙本）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "summary": {
+    "workCommits": 58,
+    "sideCommits": 3,
+    "totalCommits": 61
+  }
+}
