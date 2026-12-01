@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-11-30",
-    "days": 575,
-    "weeks": 82.1
+    "end": "2026-12-01",
+    "days": 576,
+    "weeks": 82.3
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 7849,
+    "totalCommits": 7883,
     "projectCount": 113,
     "dailyAverage": 13.7
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1587,
+      "totalCommits": 1590,
       "commits": [
         {
           "hash": "a207ff46",
@@ -12711,6 +12711,30 @@
           "body": "院方提供「慶昇醫院 危險值通報」表（2026/11 修正），比照他們醫院的標準：\nGlucose ≤50、K ≥6.0、Hb ≤7.0、Platelet ≤50 或 ≥800、PT/APTT ≥30。\n\n- 前端 unitDangerRules['4137']；院方沒列的另一側門檻沿用嘉義 TR_RANGE（只加不減）\n- 嘉義 SQL 第一階段多撈 4137 的這些項目（新門檻落在沒有 HH/LL 的區間）\n- 院方沒列的項目照預設 HH/LL\n- APTT ≥30 落在本所參考值 28～40 內，待向院方確認\n\n近一年慶昇只送 8 張 CBC，新舊門檻皆無命中；其餘項目未送過。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "f530b02e",
+          "date": "2026-12-01",
+          "message": "fix(BT402): 地址條大字版補上「急」藍底白字，修正沒印地址時漏印「回郵」紅字",
+          "body": "- 「急」藍底白字：比照舊版，只標帳單貼紙收件那段，單位名稱裡的「急診」等不標\n- 「回郵」紅字：沒勾郵寄、貼紙收件含「回郵信封」的單位，大字版原本只在有地址時才印紅字，改為與舊版一致\n- 本機以 2026-11 月底批次 279 格實測：兩版列距皆 112px、列印皆 10 頁，「急」8 處、紅字 24 處、角碼 96 處一致，大字版無內容溢出格子\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "f97fd491",
+          "date": "2026-12-01",
+          "message": "fix(LT274): LT274Order 問項目順序時不再把報告標成已列印",
+          "body": "Data2Cloud 每天 01/15/18/21 點呼叫 LT274Order 問紙本項目順序，\n該端點重用 GetPrintLT274，連帶更新最後列印時間、把 PLOG 標成已列印、\n寫 BBS 列印紀錄（帳號 SYSTEM），報告因此從 LT274「未列印」清單消失\n（新竹 6112705048，2026-11-27）。\n\nGetPrintLT274 加 markPrinted 參數（預設 true），LT274Order 傳 false。\n補追查文件第六節與盤點結果。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "0af858d3",
+          "date": "2026-12-01",
+          "message": "docs(帳別): Oracle 日期過濾補上限，避開 ID_TRX_DT 的 2062～9999 年佔位值",
+          "body": "12/1 驗收實測：台北 BLG_TX_HDR.ID_TRX_DT >= 12/1 有 61,930 張，其中 61,922 張是\n2062 年以後到 9999-12-31 的佔位值，真正 12/1 開單只有 8 張。\n- 佳特驗證查詢加 ID_TRX_DT < TRUNC(SYSDATE)+1，避免誤報\n- 帳別自動切換.md 欄位表加警示，歷史回溯 UPDATE 範例補上限（否則會改到佔位單）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
@@ -17588,7 +17612,7 @@
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 555,
+      "totalCommits": 563,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -22027,6 +22051,70 @@
           "date": "2026-11-30",
           "message": "chore: session 收尾備份 2026-11-30",
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a9250e6f",
+          "date": "2026-12-01",
+          "message": "memory: Android 6 與 main lib 一致，不用出 7",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c45fb6c8",
+          "date": "2026-12-01",
+          "message": "memory(lisweb): 自動發佈搬到發佈機 56.210 的進度",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8641c15e",
+          "date": "2026-12-01",
+          "message": "chore: memory 更新 ORD_DECLARE 重複筆處理 2026-12-01",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "270c6402",
+          "date": "2026-12-01",
+          "message": "chore: session 收尾備份 2026-12-01",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "72298931",
+          "date": "2026-12-01",
+          "message": "lisweb-deploy: verify-site 偵測到可攜版內附瀏覽器時自動設 PLAYWRIGHT_BROWSERS_PATH=0",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "db8e2cd7",
+          "date": "2026-12-01",
+          "message": "lisweb-deploy: 腳本路徑改由 deploy-machine.json 設定，方便搬到發佈機 56.210",
+          "body": "沒有設定檔時沿用本機原本的路徑。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2a4fb7f1",
+          "date": "2026-12-01",
+          "message": "lisweb-deploy: 冒煙自動多跑一輪；桃園版號正確但冒煙沒過時繼續發下一站（exit 22）",
+          "body": "12-01 發佈戰績與 lisweb memory 狀態更新。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "bcb87ddb",
+          "date": "2026-12-01",
+          "message": "chore: session 收尾備份 2026-12-01",
+          "body": "",
           "category": "其他",
           "tags": []
         }
@@ -26511,6 +26599,1141 @@
       "type": "work"
     },
     {
+      "name": "OfficialWebsites\\uclcloud-app",
+      "totalCommits": 141,
+      "commits": [
+        {
+          "hash": "8d8e4a75",
+          "date": "2026-10-02",
+          "message": "feat: 趨勢圖參考範圍調整時更明顯，並在圖下說明",
+          "body": "賴主任問「參考區間改變時看得到嗎」：上一版已改成各次用當時的區間畫階梯，\n但實機看（尿酸 2026/03 起 4–7.5 → 0~6.9）換檔處不夠明顯，也沒有文字說明。\n\n- 新增 RefRange：下限 0 視為沒有下限、上限 ≥9999（例如 eGFR 9999.99）視為沒有上限，\n  畫圖、比較、文字都用正規化後的範圍；假邊界不再撐大 Y 軸（eGFR 不會被壓成平線）\n- 上下限畫成看得見的綠線，換檔處加橘色直虛線標「範圍調整」\n- 圖下新增「參考範圍曾調整」說明框：哪天起由多少改為多少，並說明判讀以當時範圍為準\n- 歷史紀錄改用數值比對範圍（原本拿顯示文字「<7.0」跟上下限「0~6.9」比，最新一筆也被誤標），\n  只有跟最新不同的才標「當時參考範圍」\n- 範圍寫法統一為 4–7.5、≤6.9、≥60\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "89b3687e",
+          "date": "2026-10-02",
+          "message": "feat: 趨勢圖改用各次當時的參考區間與判定",
+          "body": "賴主任回饋：趨勢圖原本拿「點進來那份」的參考區間畫整段、並用它重判歷次顏色，\n檢驗所調整過區間的項目會被誤判。改成：\n\n- HistoryPoint 帶當次的 LBound/UBound/Unit/Abnormal（對應後端 item-detail 新欄位）\n- 區間帶改畫階梯狀（上下限各一條 step line、中間填色），在兩次之間的中點換檔；\n  只有單邊界限時延伸到圖表邊緣，沒有區間的那次留空\n- 點的顏色照當次檢驗所的判定；舊資料沒有判定才退回用當次區間比\n- 單位跟前一次不同就斷線，不同單位的值連起來沒有意義\n- tooltip 與歷史紀錄顯示當次單位；歷史紀錄的參考區間跟現在這份不一樣時另行標出\n- 圖下方一行說明：區間曾調整／單位不同不連線\n- 示範資料：三酸甘油酯第 4 次起上限 150 → 200，看得到階梯帶；測試驗證每點帶自己的區間\n\n後端未部署新欄位時 lBound/uBound 為 null、flag 為空，畫面退回只畫數值線。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "731ae283",
+          "date": "2026-10-02",
+          "message": "chore: 商店截圖（示範模式，S23 裁 1060×2120）",
+          "body": "趨勢頁 Y 軸刻度待 fix/trend-axis 合進 main 後重拍。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "35b54e0e",
+          "date": "2026-10-02",
+          "message": "feat: 接 FCM 新報告推播",
+          "body": "對應後端 uclcloud MR !15（api/Device/push-token、ReportNotificationScanner）。\n\n- firebase_core / firebase_messaging / flutter_local_notifications；google-services.json\n  進 repo（Firebase 專案 ucl-cloud，套件 tw.com.ucl.uclcloud；不是機密）\n- 登入後與每次正常啟動：要通知權限（Android 13+）、取 FCM token、PUT api/Device/push-token\n  登記；token 輪替自動重登；登出前 DELETE 移除。登記失敗只記 log，不擋登入登出\n- 前景收到通知用 local notification 畫一則（頻道 reports，與後端一致）；\n  背景／關閉狀態點通知 → 一份直達 /reports/:id、多份回存摺；未登入由路由守衛記住、登入後導過去\n- 設定頁「通知」區新增「新報告通知」開關，存本機並同步後端 NotifyEnabled；\n  系統沒給權限時後端視為關閉\n- 示範模式（DEMO=true）不初始化 Firebase，開關只存本機\n- Gradle：google-services plugin 4.4.4、core library desugaring（flutter_local_notifications 需要）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "e44a3acc",
+          "date": "2026-10-02",
+          "message": "chore: 上架簽章設定與商店素材",
+          "body": "- build.gradle.kts 讀 android/key.properties 用上傳金鑰簽 release，檔案不在時退回 debug 簽章\n- README 補發佈簽章（金鑰存放、SHA-1、打包驗證、CI 還原）與商店素材說明\n- store/：Play 圖示 512、主題圖片 1024×500、商店文案與資料安全表單答案草稿\n\n已本機驗證：flutter build appbundble --release 產出的 AAB 憑證 SHA-1 與上傳金鑰一致。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "cf97009f",
+          "date": "2026-10-02",
+          "message": "fix: 趨勢圖 Y 軸對齊整數刻度，不再出現 219.7 換行與負值",
+          "body": "實機回饋：軸的上下界直接取「資料範圍多留 15%」，三酸甘油脂變成 -28.6～219.7，\n219.7 超出軸寬還折行。\n\n- 新增 niceAxis：上下界對齊 1/2/5×10ⁿ 的刻度，最高最低點離邊界太近再多留一格\n- 檢驗值沒有負的，資料全非負時下界不低於 0\n- 刻度標籤依刻度大小決定小數位；軸寬加到 48\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "37df114c",
+          "date": "2026-10-02",
+          "message": "合併 MR !5: fix: 取消自適應圖示前景的 16% 內縮，雲豹實機才夠大",
+          "body": "fix: 取消自適應圖示前景的 16% 內縮，雲豹實機才夠大\n\nSee merge request ucl/officialwebsites/uclcloud-app!5",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "73002cbe",
+          "date": "2026-10-02",
+          "message": "feat: 設定頁可刪除雲端全部報告",
+          "body": "對應後端 POST /Report/delete-all（uclcloud MR !13）。設定頁「報告」區多一列\n「刪除雲端報告」，確認框說明後果（全部刪除、無法復原、同時停止上傳、帳號保留、\n檢驗所原始報告不受影響、重開上傳會補回），輸入登入密碼並勾選確認才能送出。\n成功後本機會員資料的同意上傳改為關閉、存摺與明細快取失效重抓。\n示範模式假後端支援同一條路徑，並補一個測試走完整流程。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "dbb33d03",
+          "date": "2026-10-02",
+          "message": "fix: 報告明細的數據判讀與風險分析，短結論直接顯示並上色",
+          "body": "實機回饋：數據判讀只有「健康」兩字也要點開摺疊才看得到。\n\n- 30 字內的短結論直接顯示在標題右側，不摺疊\n- 顏色比照網站：健康綠、前期／邊緣／輕微橘、其餘紅\n- 長篇建議維持摺疊，標題前加同色圓點\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b532b613",
+          "date": "2026-10-02",
+          "message": "fix: 取消自適應圖示前景的 16% 內縮，雲豹回到 0.9",
+          "body": "flutter_launcher_icons 預設在前景四周內縮 16%，雲豹實際只剩設定的 68%，\n實機上怎麼放大都偏小。改成 adaptive_icon_foreground_inset: 0，\n大小完全由 icon_foreground.svg 控制。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "8e0c23ab",
+          "date": "2026-10-02",
+          "message": "fix: App 圖示雲豹放大到 1.0",
+          "body": "實測三星 One UI 會把自適應圖示整張畫布縮進圖示框（不照標準裁四周），0.9 時臉只佔約 59%。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "8ff66646",
+          "date": "2026-10-02",
+          "message": "fix: App 圖示雲豹再放大到 0.9",
+          "body": "三星的圓角方形遮罩下飽滿不被切；圓形遮罩（Pixel 等）耳朵上緣會被切到一點，可接受。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "d2cbe605",
+          "date": "2026-10-02",
+          "message": "fix: 放大 App 圖示上的雲豹，接近滿版",
+          "body": "實機看 0.7 倍留白太多，放大到 0.85；臉與耳朵仍在自適應圖示的遮罩內。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "82d42d7e",
+          "date": "2026-10-02",
+          "message": "feat: App 圖示改用檢驗雲豹的雲豹",
+          "body": "來源是網站的 apple-touch-icon.svg（與 favicon 同一隻雲豹），維持網站綠 #42B883。\n\n- assets/icon/icon.svg：滿版方形，給舊版 Android 與 iOS\n- assets/icon/icon_foreground.svg：透明底、雲豹縮進安全區，給 Android 8+ 自適應圖示\n- 以 flutter_launcher_icons 產生各尺寸（設定在 pubspec.yaml，重產：dart run flutter_launcher_icons）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "ce7ac025",
+          "date": "2026-10-02",
+          "message": "feat: 示範模式，不連後端也能在實機看完整流程",
+          "body": "`--dart-define=DEMO=true` 時以內建假後端取代 HTTP：任意帳密可登入，\n存摺有 6 份虛構報告（含偏高/偏低、S 顯著變化、可畫趨勢的歷次數值）。\n\n- 後端還沒 ready 前先做實機測試，之後也用來拍上架截圖\n- 列表多回規劃中的 ItemCount / AbnormalCount / LabShortName，預覽後端補完後的樣子\n- 登入頁與設定頁版本號標示「示範資料」\n- 新增端到端測試（登入 → 存摺 → 明細 → 趨勢）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "49fd0b59",
+          "date": "2026-10-02",
+          "message": "feat: 檢驗雲存摺 App 骨架與 M2 核心功能",
+          "body": "Flutter App，給檢驗雲豹一般會員查檢驗報告，沿用網站帳號。\n\n- 登入、續期憑證自動換新（401 續期後重送，同時多個 401 只續期一次）、登出\n- 存摺首頁：依年份分段的報告列表、NEW 章、下拉更新\n- 報告明細：異常 ↑↓、S 顯著變化、數據判讀與風險分析\n- 單項趨勢：折線圖＋參考區間帶、歷史紀錄、項目說明\n- 設定：個人資料、同意上傳報告至雲端開關、隱私權政策、版本\n- applicationId tw.com.ucl.uclcloud；release 只走 https\n- 測試 16 個（續期 interceptor、資料解析）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "7e0502d6",
+          "date": "2026-10-03",
+          "message": "合併 MR !14: fix: 對外名稱改用「檢驗雲」，商店文案定稿並重拍登入與設定截圖",
+          "body": "fix: 對外名稱改用「檢驗雲」，商店文案定稿並重拍登入與設定截圖\n\nSee merge request ucl/officialwebsites/uclcloud-app!14",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "29f54664",
+          "date": "2026-10-03",
+          "message": "chore: 主要圖片改為「大安聯合醫事檢驗所 × 聯合檢驗雲」，README 金鑰路徑更新",
+          "body": "主要圖片右下那行原本寫「檢驗雲豹」（內部名稱）。沒有留產生腳本，所以用\n原圖抽出「聯合」「檢驗雲」的字形重新排列，背景依上下列補回，字型與顏色\n跟原圖一致。D:\\Private 依 App 分資料夾，上傳金鑰改放 D:\\Private\\uclcloud-app\\。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "b617795d",
+          "date": "2026-10-03",
+          "message": "chore: 重拍登入與設定截圖，畫面文字改為「檢驗雲網站」",
+          "body": "登入頁用正式版（無示範橫幅）、設定頁用示範模式，在 S23 拍並照其他截圖\n裁成 1060×2120。設定頁新版多了「新報告通知」開關。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1fd61791",
+          "date": "2026-10-03",
+          "message": "fix: 對外名稱改用「檢驗雲」，商店文案與資料安全表單改為實際送審版",
+          "body": "登入頁與設定頁的「檢驗雲豹網站」改為「檢驗雲網站」（檢驗雲豹是內部名稱）。\nstore/listing.md：簡短與完整說明換成送審定稿（不再寫「即時」與「聯合醫事\n檢驗所會員專用」）；資料安全表單改為實際填寫的答案並拿掉地址；補上其他\n應用程式內容聲明的答案。登入與設定兩張截圖另行重拍。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "11cd5f26",
+          "date": "2026-10-03",
+          "message": "chore: 重拍商店截圖的趨勢頁，Y 軸改為整數刻度後的版本",
+          "body": "舊圖的 Y 軸還是 113.7 / 64.3 的小數刻度；main 已含 niceAxis 與階梯參考帶，\n用示範模式在 S23 重拍並裁成同樣的 1060×2120。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "93c100fe",
+          "date": "2026-10-03",
+          "message": "feat: 原始報告 PDF 檢視與分享",
+          "body": "對應後端 uclcloud !21（GET api/report/pdf/{單號}、列表／明細 HasPdf）。\n\n- 報告明細有 PDF 時多一顆「原始報告 PDF」，開新頁用 flutter_pdfview 顯示，\n  右上角分享／儲存（share_plus，mimeType application/pdf）\n- 檔案下載到 App 私有目錄（getApplicationSupportDirectory），其他 App 讀不到；\n  登出、登入逾時、刪除雲端報告時一併清掉。先寫 .part 再改名，不會留半截檔\n- 後端回 404（還沒產）顯示「原始版面還沒準備好，審核完當天會產生」\n- 示範模式：假後端回一頁手刻的 PDF（Courier、英文），列表／明細 HasPdf=true；\n  測試驗 %PDF- 檔頭與 %%EOF\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "85e50404",
+          "date": "2026-10-03",
+          "message": "合併 MR !9: chore: 上架簽章設定與商店素材",
+          "body": "chore: 上架簽章設定與商店素材\n\nSee merge request ucl/officialwebsites/uclcloud-app!9",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "6fba9cee",
+          "date": "2026-10-15",
+          "message": "docs: iOS 上架後回補 XRS0602002 里程碑文件的提醒",
+          "body": "檢驗雲存摺是資訊室 2026 年的里程碑專案，草稿已在 AuditIntegration repo，\n最後版本要等 iOS 上架後補日期再簽核歸檔。README 加提醒連結。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "20b76a77",
+          "date": "2026-10-21",
+          "message": "docs: iOS 帳號與平台設定（B 線）操作清單",
+          "body": "Apple 付費開通、APNs 金鑰上傳 Firebase、Firebase 新增 iOS App、\nApp Store Connect 建 App／商店資訊／隱私權標籤、網站端刪除帳號入口的判斷，\n依後台與順序整理成一份，README iOS 段加連結。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "536a93d3",
+          "date": "2026-10-21",
+          "message": "docs: 琦如實機測試與陳主任回饋的處理進度與待辦",
+          "body": "- 六個問題的處理狀態：程式面已全部上線，剩資料修正（Scripts/09、10）與驗證\n- Data2Cloud MR !5 已於 2026-10-21 19:42 部署到 56.231，備份在 _backup-20261021\n- 附琦如的實機測試報告（docx）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9e41d325",
+          "date": "2026-10-21",
+          "message": "docs(store): App Store 草稿併入另一 session 的版本",
+          "body": "兩個 session 同時寫了草稿（34c041e 與已 revert 的 1dc9cb7），合成一份：補建立 App 欄位（SKU、App ID）、\n此版本的新功能、年齡分級兩種填法比較、較完整的英文審核備註（開發者與服務提供者關係、資料刪除）、送審前檢查清單。\n審核備註不提書面委託合約（備忘錄先不用印）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9ac244a3",
+          "date": "2026-10-21",
+          "message": "Revert \"docs(store): App Store 商店資訊、隱私營養標示與審核備註草稿\"",
+          "body": "This reverts commit 1dc9cb75705a29ba67436381d20b801a7d6e7ada.",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1dc9cb75",
+          "date": "2026-10-21",
+          "message": "docs(store): App Store 商店資訊、隱私營養標示與審核備註草稿",
+          "body": "Apple 開發者帳號（聯合生技名義）審核中，先把 App Store Connect 要填的欄位備好：\n副標題／關鍵字／類別、年齡分級答案、App 隱私對照 Play 資料安全表單、截圖規格、\n審核備註（英文，含開發者＝聯合生技與服務提供者＝大安聯合的委託關係、刪除流程、推播時窗）、送審前檢查清單。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "34c041e4",
+          "date": "2026-10-21",
+          "message": "chore(ios): 只支援 iPhone，加 App Store 商店資訊草稿",
+          "body": "- TARGETED_DEVICE_FAMILY 改 1、移除 Info.plist 的 iPad 旋轉宣告：省 13 吋 iPad 截圖與\n  四向旋轉／分割畫面驗證，iPad 仍可從「iPhone App」分類安裝，之後可改回通用\n- store/appstore-listing.md：App Store Connect 文案（名稱、副標題、關鍵字、描述）、\n  年齡分級、App 隱私權標籤對應、審查備註與風險（5.1.1 帳號刪除）、截圖規格與重拍步驟\n- README iOS 段指到該文件\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c7ba39bb",
+          "date": "2026-10-21",
+          "message": "feat(ios): 推播 iOS 走法、Info.plist 上架前置宣告",
+          "body": "- PushService 在 iOS 不再初始化 flutter_local_notifications（只給 Android 設定會丟 ArgumentError，\n  整個推播初始化中斷），改請 FCM 用系統通知呈現前景訊息；取 FCM token 前先等 APNs token\n- Info.plist 加 ITSAppUsesNonExemptEncryption=false（只走 https，TestFlight 免每次回答出口合規）\n  與 remote-notification 背景模式\n- README 新增 iOS 段：repo 已就緒的項目、要在 Mac 上用 Xcode 完成的步驟\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b8ee7f58",
+          "date": "2026-10-21",
+          "message": "fix: 報告明細的判讀卡標題改回「成人健檢」並註明只評估 10 項",
+          "body": "陳明輝主任看到自己的報告 18 項異常卻顯示「健康」。那張卡是網站沿用的成人健檢亞健康模型，\n只拿血糖、血脂、肝腎功能、尿蛋白 10 項對標準，跟上方「異常 N 項」是兩套標準；\nApp 把網站標題的「成人健檢之」拿掉後更容易誤會。標題改回「成人健檢數據判讀」「成人健檢亞健康風險」，\n卡片底下加一行評估範圍說明。後端算不出來時改回空字串（cloudedleopard MR），整張卡本來就不顯示。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "e9f8534f",
+          "date": "2026-10-22",
+          "message": "docs: 報告順序後端與 Data2Cloud 已上線（Scripts/11、!35、!6），只差 lisweb !1598",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a09e02b3",
+          "date": "2026-10-22",
+          "message": "fix(android): 通知小圖示改用白色剪影，不再顯示黑色方塊",
+          "body": "琦如 2026-10-19 實機截圖：鎖定畫面通知左側的 App 圖示是一塊黑。Android 把通知小圖示當單色\n遮罩，FCM 背景通知與前景 local notification 都直接用啟動圖示 @mipmap/ic_launcher，整張不透明\n就變成方塊。\n\n- tool/gen_notification_icon.py：從 assets/icon/icon_foreground.png 取雲豹剪影、綠色線條與\n  斑點挖透明，輸出 drawable-{mdpi..xxxhdpi}/ic_notification.png\n- manifest 加 FCM 預設小圖示與著色（default_notification_icon / default_notification_color）\n- PushService 的 local notification 同樣用 ic_notification，並以主色 #42B883 著色\n- 要出 1.0.1 才會到使用者手上\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "2aba01b5",
+          "date": "2026-10-22",
+          "message": "docs: 報告順序改由 lisweb 算、Data2Cloud 寫回 SortSeq，三邊 MR 與部署順序",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "47855012",
+          "date": "2026-10-22",
+          "message": "docs: 補判讀摺疊根因（MR !34）、全零快取清除與網站驗證結果",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "260eb31b",
+          "date": "2026-10-22",
+          "message": "docs: 陳主任回饋進度更新：白蛋白改 API 過濾已上線、Scripts/09 已跑、順序問題三層原因與待決事項",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1d8f6470",
+          "date": "2026-10-22",
+          "message": "合併 MR !22: docs/ios locale and description",
+          "body": "docs/ios locale and description\n\nSee merge request ucl/officialwebsites/uclcloud-app!22",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "f8e46c7b",
+          "date": "2026-10-22",
+          "message": "docs(store): App Store 描述定稿；Info.plist 宣告 zh-Hant 語言",
+          "body": "CFBundleDevelopmentRegion／CFBundleLocalizations 設 zh-Hant，App Store 語言欄不再顯示 English。\n描述改成可直接貼的成品（多「原始報告 PDF」一條、末段補委託聯合生技發行）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c609837a",
+          "date": "2026-10-22",
+          "message": "docs: iOS 打包與送審（A 線）操作清單",
+          "body": "Mac 開箱（Xcode 26、CocoaPods、Flutter 3.47.5、claude-config）、模擬器示範模式與截圖、\nXcode 簽章與 Push capability、真機與推播測試、TestFlight 上傳、送審與上架後待辦、疑難表。\n與 B 線文件對應，每節寫明前置條件。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "659003e0",
+          "date": "2026-10-27",
+          "message": "docs(ios): A 線補 Mac 開箱實況（macOS/Xcode 27、iCloud -8004、claude-config 還原與 memory symlink）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "ab03b4ff",
+          "date": "2026-10-27",
+          "message": "chore: .sh 一律 LF，Mac 上才跑得動",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "48a8d69e",
+          "date": "2026-10-27",
+          "message": "docs: Mac iOS 開發環境建置步驟與腳本",
+          "body": "Xcode 26、Homebrew、CocoaPods、glab、Flutter 3.47.5 一支腳本裝完；\n文件寫第一次跑前要先有 GoogleService-Info.plist、Personal Team 不能加 Push capability、\n模擬器截圖與真機步驟、Mac 上 Claude Code 與 claude-config 的搬法。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f8660866",
+          "date": "2026-10-29",
+          "message": "docs(ios): 10-28 同仁 iPhone 15 推播測試報告歸檔，結果如預期（Personal Team 簽不了推播）",
+          "body": "- 測試報告移到 docs/iOS實機測試報告_20261028.docx\n- A 線 1.5 節補實測結果與三層原因（無 aps-environment、bundle id .devtest、APNs 金鑰未上傳）\n- 待辦補「無檢體算進項目數」待決\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "30fd9f4a",
+          "date": "2026-11-02",
+          "message": "合併 MR !36: docs: App Store 年齡分級定案為「醫療資訊：偶爾／輕微」",
+          "body": "docs: App Store 年齡分級定案為「醫療資訊：偶爾／輕微」\n\nSee merge request ucl/officialwebsites/uclcloud-app!36",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "e5df9b71",
+          "date": "2026-11-02",
+          "message": "合併 MR !38: ios: 設定公司 Team（34KR9KNH92）與 Push Notifications entitlement",
+          "body": "ios: 設定公司 Team（34KR9KNH92）與 Push Notifications entitlement\n\nSee merge request ucl/officialwebsites/uclcloud-app!38",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "863545b2",
+          "date": "2026-11-02",
+          "message": "docs: App Store 供應地區台灣＋香港、截圖改 6.3 吋規格並附上傳版",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9e573682",
+          "date": "2026-11-04",
+          "message": "docs(reports): 參考資料頁補上 eGFR 60–89 的年長者加註",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c6de6748",
+          "date": "2026-11-04",
+          "message": "feat(reports): 參考資料頁與判讀卡同步定案標準，納入肝指數",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "7298697a",
+          "date": "2026-11-04",
+          "message": "feat(reports): 判讀結果下方顯示依據與可點開的引用來源",
+          "body": "配合後端 HealthFindings，每個判讀發現都附依據與來源連結，符合 App Store 準則 1.4.1。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c30cbab7",
+          "date": "2026-11-04",
+          "message": "docs: 退件紀錄記下項目說明先保留的決定",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "6bdb67a1",
+          "date": "2026-11-04",
+          "message": "feat(reports): 判讀卡只顯示有來源的發現，參考資料頁列出判讀標準",
+          "body": "配合後端不再回傳「健康」與亞健康風險：沒有發現時不顯示判讀卡。\n參考資料頁列出每條判讀標準與來源，移除只算相關、不支持門檻的 ALT 論文。\n示範資料與審核備註同步。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "80802d58",
+          "date": "2026-11-04",
+          "message": "docs: 退件紀錄補上真實會員判讀盤點結果",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c6e5d774",
+          "date": "2026-11-04",
+          "message": "docs: 退件紀錄補上審核帳號資料修正結果",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "9cce40e4",
+          "date": "2026-11-04",
+          "message": "docs: 支援網址改聯絡頁、更新 Apple 帳號付款後收尾實況",
+          "body": "- appstore-listing：Guideline 1.5 退件，支援網址從網站首頁改成\n  cusCenter.asp（App Store Connect 已存）\n- B 線：自動續約、信用卡都不用處理，收據已存，續約提醒建在 2027-10-05\n- A 線：續約提醒的說明跟著 B 線更新\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "cac7c072",
+          "date": "2026-11-04",
+          "message": "docs: 退件紀錄補上血脂分級可能的來源時間點",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "96b916c3",
+          "date": "2026-11-04",
+          "message": "docs: iOS 首次送審退件紀錄",
+          "body": "記錄 App Review 退件原因（準則 1.4.1、1.5）、判定標準查證結果、\n文獻比對、決定與待辦。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "32fb20ad",
+          "date": "2026-11-04",
+          "message": "feat(reports): App 內加入資料來源與參考資料頁（App Store 準則 1.4.1）",
+          "body": "App Store 退件要求 App 內附上健康資訊的來源連結，且要容易找到。\n報告明細、單項趨勢、設定都加入口，開啟後列出參考值來源與相關公開資料。\n清單是相關資料，不是判定依據，頁面說明部分區間與資料不完全相同。\n\nbuild number 改為 2；商店資料更新支援網址與審核備註（準則 1.5）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "d562454d",
+          "date": "2026-11-04",
+          "message": "fix(store): 櫃檯看板拿掉手機陰影，修正 PDF 色塊",
+          "body": "Edge 輸出 PDF 時把 box-shadow 存成 JPEG 灰階遮罩，手機周圍出現方塊狀色塊。\n拿掉陰影後重新輸出，PDF 內不再有 JPEG 遮罩；版面與 QR Code 不變。\nposter.html 開頭加註解，避免之後又加回陰影。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "422942e9",
+          "date": "2026-11-04",
+          "message": "docs: 補台北順序卡 lisweb2、里程碑草稿現況、櫃檯看板與 iOS 連結步驟",
+          "body": "- 回饋待辦：台北 LT274Order 仍 404 的原因、11-04 各站版號、11-05 發佈計畫；補 iOS 推播兩個小修待決\n- 上架後待辦：草稿已補到送審（audit-integration !51）、簽核前必須成真的兩句、上架當天填 IOS_URL\n- README：櫃檯看板位置\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4e80a9ab",
+          "date": "2026-11-04",
+          "message": "feat(store): 櫃檯 A4 看板，QR Code 掃描下載檢驗雲存摺",
+          "body": "QR Code 指向 https://www.uclcloud.com.tw/app/，由網站判斷手機系統再轉商店。\nposter.html 開頭註解有重產 PDF 的指令。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "73f85e64",
+          "date": "2026-11-05",
+          "message": "docs: 判讀依據盤點、給主任討論稿與國健署風險值整合現況",
+          "body": "- 判讀依據盤點：逐項出處、文獻查核、定案規格（!41 已於 2026-11-05 上線）、新舊標準影響評估\n- 給賴主任的兩頁討論稿正本（.docx／.pdf 不進 repo）；主任尚未看過，回饋後再更新\n- 國健署慢性疾病風險值：資料事實、授權與待決定事項；程式仍在 worktree，未 commit\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "97b6c485",
+          "date": "2026-11-05",
+          "message": "docs(android): 版本 2 發版紀錄、商店截圖與描述",
+          "body": "新增 Android 發版紀錄（送審內容、AAB 檢查、驗證、與 iOS 差異、踩坑、待辦）；Play 截圖換 02/03/04；listing 補原始報告並修正截圖規格；README 與退件紀錄同步現況。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "09f38ed2",
+          "date": "2026-11-05",
+          "message": "合併 MR !45: store/docs: iOS build 2 截圖重拍、改用 Transporter 上傳",
+          "body": "store/docs: iOS build 2 截圖重拍、改用 Transporter 上傳\n\nSee merge request ucl/officialwebsites/uclcloud-app!45",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "e33955f5",
+          "date": "2026-11-05",
+          "message": "docs(ios): build 2 已重新提交審查（2026-11-05）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7144224a",
+          "date": "2026-11-05",
+          "message": "docs(ios): Organizer 雲端簽章失敗改用 Transporter 上傳 build 2",
+          "body": "App Apple ID 6828867118（Transporter 顯示），待回填 Firebase。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d9926c51",
+          "date": "2026-11-05",
+          "message": "store: iOS 截圖重拍（build 2，明細頁顯示判讀依據與來源）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3b4487a7",
+          "date": "2026-11-05",
+          "message": "合併 MR !44: docs: iOS 退件後重送步驟與回覆文字",
+          "body": "docs: iOS 退件後重送步驟與回覆文字\n\nSee merge request ucl/officialwebsites/uclcloud-app!44",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "6f139366",
+          "date": "2026-11-05",
+          "message": "docs: iOS 退件後重送步驟與回覆文字，更新退件紀錄現況",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "138b8736",
+          "date": "2026-11-05",
+          "message": "合併 MR !42: feat(reports): App 內加入資料來源與參考資料頁（App Store 準則 1.4.1）",
+          "body": "feat(reports): App 內加入資料來源與參考資料頁（App Store 準則 1.4.1）\n\nSee merge request ucl/officialwebsites/uclcloud-app!42",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "9e39fd11",
+          "date": "2026-11-10",
+          "message": "合併 MR !52: docs: 刪除帳號保留天數改為 29 天",
+          "body": "docs: 刪除帳號保留天數改為 29 天\n\nSee merge request ucl/officialwebsites/uclcloud-app!52",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "8ca0a164",
+          "date": "2026-11-10",
+          "message": "docs: 刪除帳號保留天數改為 29 天（cloudedleopard !43 已上線）",
+          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4998961b",
+          "date": "2026-11-10",
+          "message": "合併 MR !51: docs: 刪除帳號後端上線與實測；Android 版本 2 上架紀錄",
+          "body": "docs: 刪除帳號後端上線與實測；Android 版本 2 上架紀錄\n\nSee merge request ucl/officialwebsites/uclcloud-app!51",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "87f564c5",
+          "date": "2026-11-10",
+          "message": "docs: 刪除帳號後端已上線與實測結果；Android 版本 2 上架、交易商聲明",
+          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "b1ed00a2",
+          "date": "2026-11-10",
+          "message": "docs: 刪除帳號 API 規格補上後端的實作與決定（cloudedleopard !42）",
+          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "fa955396",
+          "date": "2026-11-10",
+          "message": "docs(ios): build 3 重送步驟、進度與回覆文字",
+          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "ed9be1ff",
+          "date": "2026-11-10",
+          "message": "合併 MR !49: feat(settings): 刪除帳號改成 App 內直接刪除（準則 5.1.1(v)）",
+          "body": "feat(settings): 刪除帳號改成 App 內直接刪除（準則 5.1.1(v)）\n\nSee merge request ucl/officialwebsites/uclcloud-app!49",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "b1d9ad04",
+          "date": "2026-11-10",
+          "message": "feat(settings): 刪除帳號改成 App 內輸入密碼直接刪除（App Store 準則 5.1.1(v)）",
+          "body": "- 設定頁「刪除帳號」呼叫 POST /Member/delete-account，不再走寄信給客服\n- 成功後清本機憑證與快取、回登入頁並提示；後端已撤銷憑證，不再打登出與移除推播\n- 示範模式補假的刪除 API 與測試\n- docs：刪除帳號 API 規格（後端由 Windows session 實作，上線前 build 3 不能送審）、\n  退件紀錄補 Apple 準則 4 原文、審核備註改寫\n- 截圖：登入頁（連結文字已改）與設定頁（有刪除帳號）重拍\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "794a7e84",
+          "date": "2026-11-10",
+          "message": "fix(ios): 註冊與會員中心改在 App 內開啟，設定頁新增刪除帳號（App Store 準則 4）",
+          "body": "build 1.0.0 (2) 於 2026-11-09 被 App Review 退件：註冊／登入跳到預設瀏覽器。\n\n- 註冊、忘記密碼、會員中心改用 LaunchMode.inAppBrowserView（iOS 為 Safari View Controller）\n- 設定頁新增「刪除帳號」：App 內發起，客服確認身分後刪除（準則 5.1.1(v)、5.1.1(ix)）\n- 版本 1.0.0+3；更新審核備註與退件紀錄\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "65083eb9",
+          "date": "2026-11-12",
+          "message": "docs(ios): 2.1(b) 已回覆並重新提交審查（2026-11-12）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2a0f3020",
+          "date": "2026-11-12",
+          "message": "docs(ios): 審核備註加上商業模式說明（準則 2.1(b)）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4567f466",
+          "date": "2026-11-12",
+          "message": "合併 MR !56: docs(ios): 2.1(b) 回覆拿掉支援網址的說明",
+          "body": "docs(ios): 2.1(b) 回覆拿掉支援網址的說明\n\nSee merge request ucl/officialwebsites/uclcloud-app!56",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "a532b86e",
+          "date": "2026-11-12",
+          "message": "docs(ios): 2.1(b) 回覆拿掉支援網址的說明（Apple 沒有問）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5c5fdbf7",
+          "date": "2026-11-12",
+          "message": "合併 MR !55: docs(ios): 2.1(b) 回覆定稿",
+          "body": "docs(ios): 2.1(b) 回覆定稿\n\nSee merge request ucl/officialwebsites/uclcloud-app!55",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "a52d026a",
+          "date": "2026-11-12",
+          "message": "docs(ios): 2.1(b) 回覆定稿：檢驗雲免費，App 是既有網頁版的手機介面",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1ab9b4bf",
+          "date": "2026-11-12",
+          "message": "合併 MR !54: docs(ios): Apple 要求說明商業模式（準則 2.1(b)），附回覆草稿",
+          "body": "docs(ios): Apple 要求說明商業模式（準則 2.1(b)），附回覆草稿\n\nSee merge request ucl/officialwebsites/uclcloud-app!54",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "8f04326e",
+          "date": "2026-11-12",
+          "message": "docs(ios): 第三次審查回饋：Apple 要求說明商業模式（準則 2.1(b)），附回覆草稿",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "43f62a5c",
+          "date": "2026-11-16",
+          "message": "合併 MR !60: fix(ios): App 內標誌與啟動畫面改成和圖示同一張雲豹（準則 2.3.8）",
+          "body": "fix(ios): App 內標誌與啟動畫面改成和圖示同一張雲豹（準則 2.3.8）\n\nSee merge request ucl/officialwebsites/uclcloud-app!60",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "34107eb7",
+          "date": "2026-11-16",
+          "message": "fix(ios): App 內標誌與啟動畫面改成和圖示同一張雲豹（App Store 準則 2.3.8）",
+          "body": "build 1.0.0 (3) 於 2026-11-13 被退：App 圖示看起來像預留位置、彼此不一致。\nApp 圖示本身沒有漏換，可疑的是 App 內用了通用書本圖示、啟動畫面仍是範本空白圖。\n\n- 登入頁、過場畫面的書本圖示換成雲豹（assets/images/，與 App 圖示同一來源）\n- iOS 啟動畫面換成綠底雲豹，storyboard 底色改 #42B883\n- 過場畫面底色對齊圖示的綠色\n- 版本 1.0.0+4；退件紀錄補上處理與回覆草稿\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "6ca8f8d0",
+          "date": "2026-11-16",
+          "message": "合併 MR !59: docs(ios): 送審歷程與退件原因總整理；第四次退件（2.3.8）",
+          "body": "docs(ios): 送審歷程與退件原因總整理；第四次退件（2.3.8）\n\nSee merge request ucl/officialwebsites/uclcloud-app!59",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "6e9a449f",
+          "date": "2026-11-16",
+          "message": "docs(ios): 送審歷程與退件原因總整理；記錄第四次退件（準則 2.3.8 圖示）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "551cce12",
+          "date": "2026-11-17",
+          "message": "合併 MR !64: docs(ios): 更正 build 4 重送時間（11-17 12:13 才重新提交）",
+          "body": "docs(ios): 更正 build 4 重送時間（11-17 12:13 才重新提交）\n\nSee merge request ucl/officialwebsites/uclcloud-app!64",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "058cd363",
+          "date": "2026-11-17",
+          "message": "docs(ios): 更正 build 4 重送時間：11-16 只送了回覆，11-17 12:13 才重新提交",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c705337d",
+          "date": "2026-11-17",
+          "message": "合併 MR !63: docs: 慢性疾病風險值整合改寫成三條路線總覽",
+          "body": "docs: 慢性疾病風險值整合改寫成三條路線總覽\n\nSee merge request ucl/officialwebsites/uclcloud-app!63",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "3c8e90d0",
+          "date": "2026-11-17",
+          "message": "docs: 慢性疾病風險值整合改寫成三條路線總覽（網站試算已上線）",
+          "body": "- 路線 A 網站試算 2026-11-17 上線，細節移到 cloudedleopard docs/慢性病風險試算.md\n- 路線 B App 試算待國健署答覆；列出 App 端要補的事\n- 路線 C 報告顯示 LIS 8831–8835 擱置，保留資料盤點與待主任決定事項\n- 帳號、正式機對外 IP、國健署提問清單\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "912c1d9b",
+          "date": "2026-11-20",
+          "message": "合併 MR !67: docs(ios): 5.1.1(v) 已回覆並重新提交審查（2026-11-20）",
+          "body": "docs(ios): 5.1.1(v) 已回覆並重新提交審查（2026-11-20）\n\nSee merge request ucl/officialwebsites/uclcloud-app!67",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "c60c645c",
+          "date": "2026-11-20",
+          "message": "docs(ios): 5.1.1(v) 已回覆並重新提交審查（2026-11-20 07:25，第 6 輪）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5c1a001f",
+          "date": "2026-11-20",
+          "message": "合併 MR !66: docs(ios): 註冊頁身分證字號說明已上線",
+          "body": "docs(ios): 註冊頁身分證字號說明已上線\n\nSee merge request ucl/officialwebsites/uclcloud-app!66",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "3284b19c",
+          "date": "2026-11-20",
+          "message": "docs(ios): 註冊頁身分證字號說明已上線（cloudedleopard !46）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9911532a",
+          "date": "2026-11-20",
+          "message": "合併 MR !65: docs(ios): 第五次退件（5.1.1(v) 註冊必填身分證字號）",
+          "body": "docs(ios): 第五次退件（5.1.1(v) 註冊必填身分證字號）\n\nSee merge request ucl/officialwebsites/uclcloud-app!65",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "10db7202",
+          "date": "2026-11-20",
+          "message": "docs(ios): 第五次退件（準則 5.1.1(v) 註冊必填身分證字號）：判斷、處理與回覆草稿",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1c3bcbdb",
+          "date": "2026-11-23",
+          "message": "docs(ios): 11-23 通過當天已按發佈",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "108e497d",
+          "date": "2026-11-23",
+          "message": "docs(ios): 第六輪通過審查（2026-11-23），列出上架後待辦",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5715b0ef",
+          "date": "2026-11-24",
+          "message": "docs: 分部通知訊息、上架後待辦補齊",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "822972bc",
+          "date": "2026-11-24",
+          "message": "docs: README 與 Android 發版紀錄的 iOS 狀態改為已上架",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f200560e",
+          "date": "2026-11-24",
+          "message": "docs(ios): Firebase 已回填 App Store ID",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7b680456",
+          "date": "2026-11-24",
+          "message": "docs(ios): 大章魚 iOS 物件已建，.p8 附件待從 Mac 上傳",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "85aa8165",
+          "date": "2026-11-24",
+          "message": "docs(ios): 11-23 App Store 上架，下載頁 iPhone 連結已接上",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "bfa4f332",
+          "date": "2026-11-25",
+          "message": "docs: App 使用狀況加 11-25 中午的數字",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f6b3f6e9",
+          "date": "2026-11-25",
+          "message": "docs: 同仁用的註冊流程說明（含畫面截圖）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9318fdd5",
+          "date": "2026-11-25",
+          "message": "docs: 同仁來電應對說明與 md 轉 Word 腳本",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9e638678",
+          "date": "2026-11-25",
+          "message": "feat(tool): App 使用狀況統計腳本與宣傳前基準數字",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "156692fd",
+          "date": "2026-11-26",
+          "message": "docs: App 使用狀況加註冊人數基準",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f32bc930",
+          "date": "2026-11-26",
+          "message": "docs: App 使用狀況加 11-26 數字",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "32fb5245",
+          "date": "2026-11-27",
+          "message": "合併 MR !82: docs: 記錄 11-24 已發 LINE 通知各分部",
+          "body": "docs: 記錄 11-24 已發 LINE 通知各分部\n\nSee merge request ucl/officialwebsites/uclcloud-app!82",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "01dd2261",
+          "date": "2026-11-27",
+          "message": "docs: 記錄 11-24 已發 LINE 通知各分部，更正使用狀況的宣傳前基準",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "bd6a47b4",
+          "date": "2026-11-27",
+          "message": "docs: App 使用狀況加 11-27 數字",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "470810c5",
+          "date": "2026-11-30",
+          "message": "docs: Android 6 (1.1.0) 正式版送審",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "29bbe020",
+          "date": "2026-11-30",
+          "message": "docs: Android 6 (1.1.0) 內部測試驗證、資料安全性與交易商確認",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "19e7b371",
+          "date": "2026-11-30",
+          "message": "store: Play 資料安全性表單健康資訊加勾分享（慢性病風險試算），附匯出 CSV",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ca0ff086",
+          "date": "2026-11-30",
+          "message": "chore: 版本 1.1.0+6（Android 正式版，含收鍵盤修正）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "0915da89",
+          "date": "2026-11-30",
+          "message": "docs: Android 正式版需重新打包 1.1.0 (6)",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "10ff89e3",
+          "date": "2026-11-30",
+          "message": "fix(chronic-risk): 點欄位外或捲動時收起鍵盤（iOS 數字鍵盤沒有完成鍵）",
+          "body": "iOS 的 decimal/number pad 沒有 return 鍵，Flutter 在手機上預設點外面也不收鍵盤，\n輸入完可能擋住「試算風險」。TextField 加 onTapOutside、ListView 加 onDrag 收鍵盤。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "a271a55e",
+          "date": "2026-11-30",
+          "message": "docs: Android 5 (1.1.0) Play 版試算驗證通過",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "dd53a56e",
+          "date": "2026-11-30",
+          "message": "docs: Android 5 (1.1.0) 從 Play 內部測試安裝確認",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "df6a8885",
+          "date": "2026-11-30",
+          "message": "docs: 國健署回信不發新帳號、沿用 UCL；使用者判斷授權用途可以",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4fbd90fd",
+          "date": "2026-11-30",
+          "message": "docs: Android 5 (1.1.0) 內部測試發布紀錄與推正式版條件",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9966e97a",
+          "date": "2026-11-30",
+          "message": "chore: 版本 1.1.0+5（慢性病風險試算）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "bb8da345",
+          "date": "2026-11-30",
+          "message": "fix(chronic-risk): 數值超出範圍時不記在手機、不引導去國健署",
+          "body": "實機把收縮壓填 300：舊版一按試算就記，下次帶入又被擋；錯誤框也叫人去國健署平台。\n改成試算成功或服務端錯誤（連不上、次數用完）才記；400 與必填檢查只提示要改什麼，\n國健署平台連結只在服務端錯誤時出現。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "24ab63b9",
+          "date": "2026-11-30",
+          "message": "docs: 國健署平台已改名「科學算病館」，來源標示名稱列入提問",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "3cfaf2e6",
+          "date": "2026-11-30",
+          "message": "fix(chronic-risk): 健康指引收合時卡片底部留白過多",
+          "body": "實機看到指引那一列收合時下方空一大塊；改成 dense／compact，卡片底部 padding 收小。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "d3a7d9ed",
+          "date": "2026-11-30",
+          "message": "feat(chronic-risk): 自填的身高體重、血壓、病史記在手機上；單位寫進欄位名稱",
+          "body": "- 身高、體重、腰圍、收縮壓、吸菸、兩項病史按試算時存進 SecureStore（Keystore/Keychain），\n  下次開頁帶入並提示；只認同一位會員；clearSession（登出、刪除帳號、逾時）一併清除\n- 不上傳；試算頁說明改為「會記在這支手機上，登出後清除」\n- 實機發現 suffixText 在空欄位看不到，單位改寫進欄位名稱\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "6a3fd516",
+          "date": "2026-11-30",
+          "message": "feat(chronic-risk): App 加入十年慢性病風險試算（國健署模型，路線 B）",
+          "body": "- 首頁存摺加入口，新頁 /chronic-risk；接網站同一支後端 API\n  （GET /api/ChronicRisk/prefill、POST /api/ChronicRisk/calculate，ClientType=app）\n- 帶入會員性別年齡與最近一次報告的血糖血脂，註明檢驗日期\n- 結果原值呈現、不分級；文字與網站健康小幫手一致，附免責聲明與國健署來源\n- 國健署連結用 App 內瀏覽頁開（準則 4）；503 時保留後端說明\n- 參考資料頁加試算說明與國健署平台（準則 1.4.1）\n- 示範模式補假資料；docs 更新路線 B 進度\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "4f65044e",
+          "date": "2026-11-30",
+          "message": "docs: 慢性疾病風險路線 B 的分工（Windows 開發、Mac 上架）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f983bc2b",
+          "date": "2026-11-30",
+          "message": "docs: 記錄賴主任與 ChatGPT 的亞健康標準值討論",
+          "body": "對照現行判讀標準後不用修正；eGFR 60–89 是否繼續提醒、\n是否新增 HbA1c 仍待主任決定。盤點文件 §10 加上連結。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "dc5397cd",
+          "date": "2026-11-30",
+          "message": "docs: App 使用狀況加 11-30 數字",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "b7e5ed31",
+          "date": "2026-12-01",
+          "message": "docs: 里程碑回補待辦改指向正式版（12-01 已出）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "bb874594",
+          "date": "2026-12-01",
+          "message": "docs(ios): APNs .p8 已於 11-24 上傳大章魚",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "679bfb7e",
+          "date": "2026-12-01",
+          "message": "docs: App 使用狀況加 12-01 數字",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e2ed49da",
+          "date": "2026-12-01",
+          "message": "docs: 里程碑回補待辦更新到 12-01（M5=10/10、M6 已完成、M7 進行中）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "aaf6e2d1",
+          "date": "2026-12-01",
+          "message": "docs: iOS 1.1.0 (6) 通過審查並發佈（一次通過）",
+          "body": "- 慢性病整合：路線 B 狀態、過審勾選、更新記錄 12-01\n- Android 發版紀錄：現況表 iOS 列\n- iOS 送審歷程：新增「後續版本」表，1.1.0 照送審前檢查清單一次通過\n- 商店頁顯示 1.1.0 還沒用 iPhone 確認，留待辦\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "TwowayConnection\\VisionReportHub",
       "totalCommits": 137,
       "commits": [
@@ -27608,1101 +28831,6 @@
           "message": "fix(doudian): 高雄檢驗所代碼改為 JY07350064",
           "body": "豆點回報 HEXAM IDNO 送的 9401020012 不是高雄所（是照抄展望的值）。\n正式機 HisVendors.DefaultConfig 已於 2026-10-13 16:21 改好；\n這裡同步建置 SQL 與文件，避免重建時又帶錯。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
           "category": "錯誤修正",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
-      "name": "OfficialWebsites\\uclcloud-app",
-      "totalCommits": 136,
-      "commits": [
-        {
-          "hash": "8d8e4a75",
-          "date": "2026-10-02",
-          "message": "feat: 趨勢圖參考範圍調整時更明顯，並在圖下說明",
-          "body": "賴主任問「參考區間改變時看得到嗎」：上一版已改成各次用當時的區間畫階梯，\n但實機看（尿酸 2026/03 起 4–7.5 → 0~6.9）換檔處不夠明顯，也沒有文字說明。\n\n- 新增 RefRange：下限 0 視為沒有下限、上限 ≥9999（例如 eGFR 9999.99）視為沒有上限，\n  畫圖、比較、文字都用正規化後的範圍；假邊界不再撐大 Y 軸（eGFR 不會被壓成平線）\n- 上下限畫成看得見的綠線，換檔處加橘色直虛線標「範圍調整」\n- 圖下新增「參考範圍曾調整」說明框：哪天起由多少改為多少，並說明判讀以當時範圍為準\n- 歷史紀錄改用數值比對範圍（原本拿顯示文字「<7.0」跟上下限「0~6.9」比，最新一筆也被誤標），\n  只有跟最新不同的才標「當時參考範圍」\n- 範圍寫法統一為 4–7.5、≤6.9、≥60\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "89b3687e",
-          "date": "2026-10-02",
-          "message": "feat: 趨勢圖改用各次當時的參考區間與判定",
-          "body": "賴主任回饋：趨勢圖原本拿「點進來那份」的參考區間畫整段、並用它重判歷次顏色，\n檢驗所調整過區間的項目會被誤判。改成：\n\n- HistoryPoint 帶當次的 LBound/UBound/Unit/Abnormal（對應後端 item-detail 新欄位）\n- 區間帶改畫階梯狀（上下限各一條 step line、中間填色），在兩次之間的中點換檔；\n  只有單邊界限時延伸到圖表邊緣，沒有區間的那次留空\n- 點的顏色照當次檢驗所的判定；舊資料沒有判定才退回用當次區間比\n- 單位跟前一次不同就斷線，不同單位的值連起來沒有意義\n- tooltip 與歷史紀錄顯示當次單位；歷史紀錄的參考區間跟現在這份不一樣時另行標出\n- 圖下方一行說明：區間曾調整／單位不同不連線\n- 示範資料：三酸甘油酯第 4 次起上限 150 → 200，看得到階梯帶；測試驗證每點帶自己的區間\n\n後端未部署新欄位時 lBound/uBound 為 null、flag 為空，畫面退回只畫數值線。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "731ae283",
-          "date": "2026-10-02",
-          "message": "chore: 商店截圖（示範模式，S23 裁 1060×2120）",
-          "body": "趨勢頁 Y 軸刻度待 fix/trend-axis 合進 main 後重拍。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "35b54e0e",
-          "date": "2026-10-02",
-          "message": "feat: 接 FCM 新報告推播",
-          "body": "對應後端 uclcloud MR !15（api/Device/push-token、ReportNotificationScanner）。\n\n- firebase_core / firebase_messaging / flutter_local_notifications；google-services.json\n  進 repo（Firebase 專案 ucl-cloud，套件 tw.com.ucl.uclcloud；不是機密）\n- 登入後與每次正常啟動：要通知權限（Android 13+）、取 FCM token、PUT api/Device/push-token\n  登記；token 輪替自動重登；登出前 DELETE 移除。登記失敗只記 log，不擋登入登出\n- 前景收到通知用 local notification 畫一則（頻道 reports，與後端一致）；\n  背景／關閉狀態點通知 → 一份直達 /reports/:id、多份回存摺；未登入由路由守衛記住、登入後導過去\n- 設定頁「通知」區新增「新報告通知」開關，存本機並同步後端 NotifyEnabled；\n  系統沒給權限時後端視為關閉\n- 示範模式（DEMO=true）不初始化 Firebase，開關只存本機\n- Gradle：google-services plugin 4.4.4、core library desugaring（flutter_local_notifications 需要）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "e44a3acc",
-          "date": "2026-10-02",
-          "message": "chore: 上架簽章設定與商店素材",
-          "body": "- build.gradle.kts 讀 android/key.properties 用上傳金鑰簽 release，檔案不在時退回 debug 簽章\n- README 補發佈簽章（金鑰存放、SHA-1、打包驗證、CI 還原）與商店素材說明\n- store/：Play 圖示 512、主題圖片 1024×500、商店文案與資料安全表單答案草稿\n\n已本機驗證：flutter build appbundble --release 產出的 AAB 憑證 SHA-1 與上傳金鑰一致。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "cf97009f",
-          "date": "2026-10-02",
-          "message": "fix: 趨勢圖 Y 軸對齊整數刻度，不再出現 219.7 換行與負值",
-          "body": "實機回饋：軸的上下界直接取「資料範圍多留 15%」，三酸甘油脂變成 -28.6～219.7，\n219.7 超出軸寬還折行。\n\n- 新增 niceAxis：上下界對齊 1/2/5×10ⁿ 的刻度，最高最低點離邊界太近再多留一格\n- 檢驗值沒有負的，資料全非負時下界不低於 0\n- 刻度標籤依刻度大小決定小數位；軸寬加到 48\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "37df114c",
-          "date": "2026-10-02",
-          "message": "合併 MR !5: fix: 取消自適應圖示前景的 16% 內縮，雲豹實機才夠大",
-          "body": "fix: 取消自適應圖示前景的 16% 內縮，雲豹實機才夠大\n\nSee merge request ucl/officialwebsites/uclcloud-app!5",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "73002cbe",
-          "date": "2026-10-02",
-          "message": "feat: 設定頁可刪除雲端全部報告",
-          "body": "對應後端 POST /Report/delete-all（uclcloud MR !13）。設定頁「報告」區多一列\n「刪除雲端報告」，確認框說明後果（全部刪除、無法復原、同時停止上傳、帳號保留、\n檢驗所原始報告不受影響、重開上傳會補回），輸入登入密碼並勾選確認才能送出。\n成功後本機會員資料的同意上傳改為關閉、存摺與明細快取失效重抓。\n示範模式假後端支援同一條路徑，並補一個測試走完整流程。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "dbb33d03",
-          "date": "2026-10-02",
-          "message": "fix: 報告明細的數據判讀與風險分析，短結論直接顯示並上色",
-          "body": "實機回饋：數據判讀只有「健康」兩字也要點開摺疊才看得到。\n\n- 30 字內的短結論直接顯示在標題右側，不摺疊\n- 顏色比照網站：健康綠、前期／邊緣／輕微橘、其餘紅\n- 長篇建議維持摺疊，標題前加同色圓點\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b532b613",
-          "date": "2026-10-02",
-          "message": "fix: 取消自適應圖示前景的 16% 內縮，雲豹回到 0.9",
-          "body": "flutter_launcher_icons 預設在前景四周內縮 16%，雲豹實際只剩設定的 68%，\n實機上怎麼放大都偏小。改成 adaptive_icon_foreground_inset: 0，\n大小完全由 icon_foreground.svg 控制。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "8e0c23ab",
-          "date": "2026-10-02",
-          "message": "fix: App 圖示雲豹放大到 1.0",
-          "body": "實測三星 One UI 會把自適應圖示整張畫布縮進圖示框（不照標準裁四周），0.9 時臉只佔約 59%。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "8ff66646",
-          "date": "2026-10-02",
-          "message": "fix: App 圖示雲豹再放大到 0.9",
-          "body": "三星的圓角方形遮罩下飽滿不被切；圓形遮罩（Pixel 等）耳朵上緣會被切到一點，可接受。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "d2cbe605",
-          "date": "2026-10-02",
-          "message": "fix: 放大 App 圖示上的雲豹，接近滿版",
-          "body": "實機看 0.7 倍留白太多，放大到 0.85；臉與耳朵仍在自適應圖示的遮罩內。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "82d42d7e",
-          "date": "2026-10-02",
-          "message": "feat: App 圖示改用檢驗雲豹的雲豹",
-          "body": "來源是網站的 apple-touch-icon.svg（與 favicon 同一隻雲豹），維持網站綠 #42B883。\n\n- assets/icon/icon.svg：滿版方形，給舊版 Android 與 iOS\n- assets/icon/icon_foreground.svg：透明底、雲豹縮進安全區，給 Android 8+ 自適應圖示\n- 以 flutter_launcher_icons 產生各尺寸（設定在 pubspec.yaml，重產：dart run flutter_launcher_icons）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "ce7ac025",
-          "date": "2026-10-02",
-          "message": "feat: 示範模式，不連後端也能在實機看完整流程",
-          "body": "`--dart-define=DEMO=true` 時以內建假後端取代 HTTP：任意帳密可登入，\n存摺有 6 份虛構報告（含偏高/偏低、S 顯著變化、可畫趨勢的歷次數值）。\n\n- 後端還沒 ready 前先做實機測試，之後也用來拍上架截圖\n- 列表多回規劃中的 ItemCount / AbnormalCount / LabShortName，預覽後端補完後的樣子\n- 登入頁與設定頁版本號標示「示範資料」\n- 新增端到端測試（登入 → 存摺 → 明細 → 趨勢）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "49fd0b59",
-          "date": "2026-10-02",
-          "message": "feat: 檢驗雲存摺 App 骨架與 M2 核心功能",
-          "body": "Flutter App，給檢驗雲豹一般會員查檢驗報告，沿用網站帳號。\n\n- 登入、續期憑證自動換新（401 續期後重送，同時多個 401 只續期一次）、登出\n- 存摺首頁：依年份分段的報告列表、NEW 章、下拉更新\n- 報告明細：異常 ↑↓、S 顯著變化、數據判讀與風險分析\n- 單項趨勢：折線圖＋參考區間帶、歷史紀錄、項目說明\n- 設定：個人資料、同意上傳報告至雲端開關、隱私權政策、版本\n- applicationId tw.com.ucl.uclcloud；release 只走 https\n- 測試 16 個（續期 interceptor、資料解析）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "7e0502d6",
-          "date": "2026-10-03",
-          "message": "合併 MR !14: fix: 對外名稱改用「檢驗雲」，商店文案定稿並重拍登入與設定截圖",
-          "body": "fix: 對外名稱改用「檢驗雲」，商店文案定稿並重拍登入與設定截圖\n\nSee merge request ucl/officialwebsites/uclcloud-app!14",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "29f54664",
-          "date": "2026-10-03",
-          "message": "chore: 主要圖片改為「大安聯合醫事檢驗所 × 聯合檢驗雲」，README 金鑰路徑更新",
-          "body": "主要圖片右下那行原本寫「檢驗雲豹」（內部名稱）。沒有留產生腳本，所以用\n原圖抽出「聯合」「檢驗雲」的字形重新排列，背景依上下列補回，字型與顏色\n跟原圖一致。D:\\Private 依 App 分資料夾，上傳金鑰改放 D:\\Private\\uclcloud-app\\。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "b617795d",
-          "date": "2026-10-03",
-          "message": "chore: 重拍登入與設定截圖，畫面文字改為「檢驗雲網站」",
-          "body": "登入頁用正式版（無示範橫幅）、設定頁用示範模式，在 S23 拍並照其他截圖\n裁成 1060×2120。設定頁新版多了「新報告通知」開關。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "1fd61791",
-          "date": "2026-10-03",
-          "message": "fix: 對外名稱改用「檢驗雲」，商店文案與資料安全表單改為實際送審版",
-          "body": "登入頁與設定頁的「檢驗雲豹網站」改為「檢驗雲網站」（檢驗雲豹是內部名稱）。\nstore/listing.md：簡短與完整說明換成送審定稿（不再寫「即時」與「聯合醫事\n檢驗所會員專用」）；資料安全表單改為實際填寫的答案並拿掉地址；補上其他\n應用程式內容聲明的答案。登入與設定兩張截圖另行重拍。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "11cd5f26",
-          "date": "2026-10-03",
-          "message": "chore: 重拍商店截圖的趨勢頁，Y 軸改為整數刻度後的版本",
-          "body": "舊圖的 Y 軸還是 113.7 / 64.3 的小數刻度；main 已含 niceAxis 與階梯參考帶，\n用示範模式在 S23 重拍並裁成同樣的 1060×2120。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "93c100fe",
-          "date": "2026-10-03",
-          "message": "feat: 原始報告 PDF 檢視與分享",
-          "body": "對應後端 uclcloud !21（GET api/report/pdf/{單號}、列表／明細 HasPdf）。\n\n- 報告明細有 PDF 時多一顆「原始報告 PDF」，開新頁用 flutter_pdfview 顯示，\n  右上角分享／儲存（share_plus，mimeType application/pdf）\n- 檔案下載到 App 私有目錄（getApplicationSupportDirectory），其他 App 讀不到；\n  登出、登入逾時、刪除雲端報告時一併清掉。先寫 .part 再改名，不會留半截檔\n- 後端回 404（還沒產）顯示「原始版面還沒準備好，審核完當天會產生」\n- 示範模式：假後端回一頁手刻的 PDF（Courier、英文），列表／明細 HasPdf=true；\n  測試驗 %PDF- 檔頭與 %%EOF\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "85e50404",
-          "date": "2026-10-03",
-          "message": "合併 MR !9: chore: 上架簽章設定與商店素材",
-          "body": "chore: 上架簽章設定與商店素材\n\nSee merge request ucl/officialwebsites/uclcloud-app!9",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "6fba9cee",
-          "date": "2026-10-15",
-          "message": "docs: iOS 上架後回補 XRS0602002 里程碑文件的提醒",
-          "body": "檢驗雲存摺是資訊室 2026 年的里程碑專案，草稿已在 AuditIntegration repo，\n最後版本要等 iOS 上架後補日期再簽核歸檔。README 加提醒連結。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "20b76a77",
-          "date": "2026-10-21",
-          "message": "docs: iOS 帳號與平台設定（B 線）操作清單",
-          "body": "Apple 付費開通、APNs 金鑰上傳 Firebase、Firebase 新增 iOS App、\nApp Store Connect 建 App／商店資訊／隱私權標籤、網站端刪除帳號入口的判斷，\n依後台與順序整理成一份，README iOS 段加連結。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "536a93d3",
-          "date": "2026-10-21",
-          "message": "docs: 琦如實機測試與陳主任回饋的處理進度與待辦",
-          "body": "- 六個問題的處理狀態：程式面已全部上線，剩資料修正（Scripts/09、10）與驗證\n- Data2Cloud MR !5 已於 2026-10-21 19:42 部署到 56.231，備份在 _backup-20261021\n- 附琦如的實機測試報告（docx）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9e41d325",
-          "date": "2026-10-21",
-          "message": "docs(store): App Store 草稿併入另一 session 的版本",
-          "body": "兩個 session 同時寫了草稿（34c041e 與已 revert 的 1dc9cb7），合成一份：補建立 App 欄位（SKU、App ID）、\n此版本的新功能、年齡分級兩種填法比較、較完整的英文審核備註（開發者與服務提供者關係、資料刪除）、送審前檢查清單。\n審核備註不提書面委託合約（備忘錄先不用印）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9ac244a3",
-          "date": "2026-10-21",
-          "message": "Revert \"docs(store): App Store 商店資訊、隱私營養標示與審核備註草稿\"",
-          "body": "This reverts commit 1dc9cb75705a29ba67436381d20b801a7d6e7ada.",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "1dc9cb75",
-          "date": "2026-10-21",
-          "message": "docs(store): App Store 商店資訊、隱私營養標示與審核備註草稿",
-          "body": "Apple 開發者帳號（聯合生技名義）審核中，先把 App Store Connect 要填的欄位備好：\n副標題／關鍵字／類別、年齡分級答案、App 隱私對照 Play 資料安全表單、截圖規格、\n審核備註（英文，含開發者＝聯合生技與服務提供者＝大安聯合的委託關係、刪除流程、推播時窗）、送審前檢查清單。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "34c041e4",
-          "date": "2026-10-21",
-          "message": "chore(ios): 只支援 iPhone，加 App Store 商店資訊草稿",
-          "body": "- TARGETED_DEVICE_FAMILY 改 1、移除 Info.plist 的 iPad 旋轉宣告：省 13 吋 iPad 截圖與\n  四向旋轉／分割畫面驗證，iPad 仍可從「iPhone App」分類安裝，之後可改回通用\n- store/appstore-listing.md：App Store Connect 文案（名稱、副標題、關鍵字、描述）、\n  年齡分級、App 隱私權標籤對應、審查備註與風險（5.1.1 帳號刪除）、截圖規格與重拍步驟\n- README iOS 段指到該文件\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "c7ba39bb",
-          "date": "2026-10-21",
-          "message": "feat(ios): 推播 iOS 走法、Info.plist 上架前置宣告",
-          "body": "- PushService 在 iOS 不再初始化 flutter_local_notifications（只給 Android 設定會丟 ArgumentError，\n  整個推播初始化中斷），改請 FCM 用系統通知呈現前景訊息；取 FCM token 前先等 APNs token\n- Info.plist 加 ITSAppUsesNonExemptEncryption=false（只走 https，TestFlight 免每次回答出口合規）\n  與 remote-notification 背景模式\n- README 新增 iOS 段：repo 已就緒的項目、要在 Mac 上用 Xcode 完成的步驟\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "b8ee7f58",
-          "date": "2026-10-21",
-          "message": "fix: 報告明細的判讀卡標題改回「成人健檢」並註明只評估 10 項",
-          "body": "陳明輝主任看到自己的報告 18 項異常卻顯示「健康」。那張卡是網站沿用的成人健檢亞健康模型，\n只拿血糖、血脂、肝腎功能、尿蛋白 10 項對標準，跟上方「異常 N 項」是兩套標準；\nApp 把網站標題的「成人健檢之」拿掉後更容易誤會。標題改回「成人健檢數據判讀」「成人健檢亞健康風險」，\n卡片底下加一行評估範圍說明。後端算不出來時改回空字串（cloudedleopard MR），整張卡本來就不顯示。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "e9f8534f",
-          "date": "2026-10-22",
-          "message": "docs: 報告順序後端與 Data2Cloud 已上線（Scripts/11、!35、!6），只差 lisweb !1598",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "a09e02b3",
-          "date": "2026-10-22",
-          "message": "fix(android): 通知小圖示改用白色剪影，不再顯示黑色方塊",
-          "body": "琦如 2026-10-19 實機截圖：鎖定畫面通知左側的 App 圖示是一塊黑。Android 把通知小圖示當單色\n遮罩，FCM 背景通知與前景 local notification 都直接用啟動圖示 @mipmap/ic_launcher，整張不透明\n就變成方塊。\n\n- tool/gen_notification_icon.py：從 assets/icon/icon_foreground.png 取雲豹剪影、綠色線條與\n  斑點挖透明，輸出 drawable-{mdpi..xxxhdpi}/ic_notification.png\n- manifest 加 FCM 預設小圖示與著色（default_notification_icon / default_notification_color）\n- PushService 的 local notification 同樣用 ic_notification，並以主色 #42B883 著色\n- 要出 1.0.1 才會到使用者手上\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "2aba01b5",
-          "date": "2026-10-22",
-          "message": "docs: 報告順序改由 lisweb 算、Data2Cloud 寫回 SortSeq，三邊 MR 與部署順序",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "47855012",
-          "date": "2026-10-22",
-          "message": "docs: 補判讀摺疊根因（MR !34）、全零快取清除與網站驗證結果",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "260eb31b",
-          "date": "2026-10-22",
-          "message": "docs: 陳主任回饋進度更新：白蛋白改 API 過濾已上線、Scripts/09 已跑、順序問題三層原因與待決事項",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "1d8f6470",
-          "date": "2026-10-22",
-          "message": "合併 MR !22: docs/ios locale and description",
-          "body": "docs/ios locale and description\n\nSee merge request ucl/officialwebsites/uclcloud-app!22",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "f8e46c7b",
-          "date": "2026-10-22",
-          "message": "docs(store): App Store 描述定稿；Info.plist 宣告 zh-Hant 語言",
-          "body": "CFBundleDevelopmentRegion／CFBundleLocalizations 設 zh-Hant，App Store 語言欄不再顯示 English。\n描述改成可直接貼的成品（多「原始報告 PDF」一條、末段補委託聯合生技發行）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c609837a",
-          "date": "2026-10-22",
-          "message": "docs: iOS 打包與送審（A 線）操作清單",
-          "body": "Mac 開箱（Xcode 26、CocoaPods、Flutter 3.47.5、claude-config）、模擬器示範模式與截圖、\nXcode 簽章與 Push capability、真機與推播測試、TestFlight 上傳、送審與上架後待辦、疑難表。\n與 B 線文件對應，每節寫明前置條件。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "659003e0",
-          "date": "2026-10-27",
-          "message": "docs(ios): A 線補 Mac 開箱實況（macOS/Xcode 27、iCloud -8004、claude-config 還原與 memory symlink）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "ab03b4ff",
-          "date": "2026-10-27",
-          "message": "chore: .sh 一律 LF，Mac 上才跑得動",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "48a8d69e",
-          "date": "2026-10-27",
-          "message": "docs: Mac iOS 開發環境建置步驟與腳本",
-          "body": "Xcode 26、Homebrew、CocoaPods、glab、Flutter 3.47.5 一支腳本裝完；\n文件寫第一次跑前要先有 GoogleService-Info.plist、Personal Team 不能加 Push capability、\n模擬器截圖與真機步驟、Mac 上 Claude Code 與 claude-config 的搬法。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f8660866",
-          "date": "2026-10-29",
-          "message": "docs(ios): 10-28 同仁 iPhone 15 推播測試報告歸檔，結果如預期（Personal Team 簽不了推播）",
-          "body": "- 測試報告移到 docs/iOS實機測試報告_20261028.docx\n- A 線 1.5 節補實測結果與三層原因（無 aps-environment、bundle id .devtest、APNs 金鑰未上傳）\n- 待辦補「無檢體算進項目數」待決\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "30fd9f4a",
-          "date": "2026-11-02",
-          "message": "合併 MR !36: docs: App Store 年齡分級定案為「醫療資訊：偶爾／輕微」",
-          "body": "docs: App Store 年齡分級定案為「醫療資訊：偶爾／輕微」\n\nSee merge request ucl/officialwebsites/uclcloud-app!36",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "e5df9b71",
-          "date": "2026-11-02",
-          "message": "合併 MR !38: ios: 設定公司 Team（34KR9KNH92）與 Push Notifications entitlement",
-          "body": "ios: 設定公司 Team（34KR9KNH92）與 Push Notifications entitlement\n\nSee merge request ucl/officialwebsites/uclcloud-app!38",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "863545b2",
-          "date": "2026-11-02",
-          "message": "docs: App Store 供應地區台灣＋香港、截圖改 6.3 吋規格並附上傳版",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9e573682",
-          "date": "2026-11-04",
-          "message": "docs(reports): 參考資料頁補上 eGFR 60–89 的年長者加註",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c6de6748",
-          "date": "2026-11-04",
-          "message": "feat(reports): 參考資料頁與判讀卡同步定案標準，納入肝指數",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "7298697a",
-          "date": "2026-11-04",
-          "message": "feat(reports): 判讀結果下方顯示依據與可點開的引用來源",
-          "body": "配合後端 HealthFindings，每個判讀發現都附依據與來源連結，符合 App Store 準則 1.4.1。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "c30cbab7",
-          "date": "2026-11-04",
-          "message": "docs: 退件紀錄記下項目說明先保留的決定",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "6bdb67a1",
-          "date": "2026-11-04",
-          "message": "feat(reports): 判讀卡只顯示有來源的發現，參考資料頁列出判讀標準",
-          "body": "配合後端不再回傳「健康」與亞健康風險：沒有發現時不顯示判讀卡。\n參考資料頁列出每條判讀標準與來源，移除只算相關、不支持門檻的 ALT 論文。\n示範資料與審核備註同步。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "80802d58",
-          "date": "2026-11-04",
-          "message": "docs: 退件紀錄補上真實會員判讀盤點結果",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c6e5d774",
-          "date": "2026-11-04",
-          "message": "docs: 退件紀錄補上審核帳號資料修正結果",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "9cce40e4",
-          "date": "2026-11-04",
-          "message": "docs: 支援網址改聯絡頁、更新 Apple 帳號付款後收尾實況",
-          "body": "- appstore-listing：Guideline 1.5 退件，支援網址從網站首頁改成\n  cusCenter.asp（App Store Connect 已存）\n- B 線：自動續約、信用卡都不用處理，收據已存，續約提醒建在 2027-10-05\n- A 線：續約提醒的說明跟著 B 線更新\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "cac7c072",
-          "date": "2026-11-04",
-          "message": "docs: 退件紀錄補上血脂分級可能的來源時間點",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "96b916c3",
-          "date": "2026-11-04",
-          "message": "docs: iOS 首次送審退件紀錄",
-          "body": "記錄 App Review 退件原因（準則 1.4.1、1.5）、判定標準查證結果、\n文獻比對、決定與待辦。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "32fb20ad",
-          "date": "2026-11-04",
-          "message": "feat(reports): App 內加入資料來源與參考資料頁（App Store 準則 1.4.1）",
-          "body": "App Store 退件要求 App 內附上健康資訊的來源連結，且要容易找到。\n報告明細、單項趨勢、設定都加入口，開啟後列出參考值來源與相關公開資料。\n清單是相關資料，不是判定依據，頁面說明部分區間與資料不完全相同。\n\nbuild number 改為 2；商店資料更新支援網址與審核備註（準則 1.5）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "d562454d",
-          "date": "2026-11-04",
-          "message": "fix(store): 櫃檯看板拿掉手機陰影，修正 PDF 色塊",
-          "body": "Edge 輸出 PDF 時把 box-shadow 存成 JPEG 灰階遮罩，手機周圍出現方塊狀色塊。\n拿掉陰影後重新輸出，PDF 內不再有 JPEG 遮罩；版面與 QR Code 不變。\nposter.html 開頭加註解，避免之後又加回陰影。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "422942e9",
-          "date": "2026-11-04",
-          "message": "docs: 補台北順序卡 lisweb2、里程碑草稿現況、櫃檯看板與 iOS 連結步驟",
-          "body": "- 回饋待辦：台北 LT274Order 仍 404 的原因、11-04 各站版號、11-05 發佈計畫；補 iOS 推播兩個小修待決\n- 上架後待辦：草稿已補到送審（audit-integration !51）、簽核前必須成真的兩句、上架當天填 IOS_URL\n- README：櫃檯看板位置\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "4e80a9ab",
-          "date": "2026-11-04",
-          "message": "feat(store): 櫃檯 A4 看板，QR Code 掃描下載檢驗雲存摺",
-          "body": "QR Code 指向 https://www.uclcloud.com.tw/app/，由網站判斷手機系統再轉商店。\nposter.html 開頭註解有重產 PDF 的指令。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "73f85e64",
-          "date": "2026-11-05",
-          "message": "docs: 判讀依據盤點、給主任討論稿與國健署風險值整合現況",
-          "body": "- 判讀依據盤點：逐項出處、文獻查核、定案規格（!41 已於 2026-11-05 上線）、新舊標準影響評估\n- 給賴主任的兩頁討論稿正本（.docx／.pdf 不進 repo）；主任尚未看過，回饋後再更新\n- 國健署慢性疾病風險值：資料事實、授權與待決定事項；程式仍在 worktree，未 commit\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "97b6c485",
-          "date": "2026-11-05",
-          "message": "docs(android): 版本 2 發版紀錄、商店截圖與描述",
-          "body": "新增 Android 發版紀錄（送審內容、AAB 檢查、驗證、與 iOS 差異、踩坑、待辦）；Play 截圖換 02/03/04；listing 補原始報告並修正截圖規格；README 與退件紀錄同步現況。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "09f38ed2",
-          "date": "2026-11-05",
-          "message": "合併 MR !45: store/docs: iOS build 2 截圖重拍、改用 Transporter 上傳",
-          "body": "store/docs: iOS build 2 截圖重拍、改用 Transporter 上傳\n\nSee merge request ucl/officialwebsites/uclcloud-app!45",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "e33955f5",
-          "date": "2026-11-05",
-          "message": "docs(ios): build 2 已重新提交審查（2026-11-05）",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "7144224a",
-          "date": "2026-11-05",
-          "message": "docs(ios): Organizer 雲端簽章失敗改用 Transporter 上傳 build 2",
-          "body": "App Apple ID 6828867118（Transporter 顯示），待回填 Firebase。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "d9926c51",
-          "date": "2026-11-05",
-          "message": "store: iOS 截圖重拍（build 2，明細頁顯示判讀依據與來源）",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "3b4487a7",
-          "date": "2026-11-05",
-          "message": "合併 MR !44: docs: iOS 退件後重送步驟與回覆文字",
-          "body": "docs: iOS 退件後重送步驟與回覆文字\n\nSee merge request ucl/officialwebsites/uclcloud-app!44",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "6f139366",
-          "date": "2026-11-05",
-          "message": "docs: iOS 退件後重送步驟與回覆文字，更新退件紀錄現況",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "138b8736",
-          "date": "2026-11-05",
-          "message": "合併 MR !42: feat(reports): App 內加入資料來源與參考資料頁（App Store 準則 1.4.1）",
-          "body": "feat(reports): App 內加入資料來源與參考資料頁（App Store 準則 1.4.1）\n\nSee merge request ucl/officialwebsites/uclcloud-app!42",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "9e39fd11",
-          "date": "2026-11-10",
-          "message": "合併 MR !52: docs: 刪除帳號保留天數改為 29 天",
-          "body": "docs: 刪除帳號保留天數改為 29 天\n\nSee merge request ucl/officialwebsites/uclcloud-app!52",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "8ca0a164",
-          "date": "2026-11-10",
-          "message": "docs: 刪除帳號保留天數改為 29 天（cloudedleopard !43 已上線）",
-          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "4998961b",
-          "date": "2026-11-10",
-          "message": "合併 MR !51: docs: 刪除帳號後端上線與實測；Android 版本 2 上架紀錄",
-          "body": "docs: 刪除帳號後端上線與實測；Android 版本 2 上架紀錄\n\nSee merge request ucl/officialwebsites/uclcloud-app!51",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "87f564c5",
-          "date": "2026-11-10",
-          "message": "docs: 刪除帳號後端已上線與實測結果；Android 版本 2 上架、交易商聲明",
-          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "b1ed00a2",
-          "date": "2026-11-10",
-          "message": "docs: 刪除帳號 API 規格補上後端的實作與決定（cloudedleopard !42）",
-          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "fa955396",
-          "date": "2026-11-10",
-          "message": "docs(ios): build 3 重送步驟、進度與回覆文字",
-          "body": "Co-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "ed9be1ff",
-          "date": "2026-11-10",
-          "message": "合併 MR !49: feat(settings): 刪除帳號改成 App 內直接刪除（準則 5.1.1(v)）",
-          "body": "feat(settings): 刪除帳號改成 App 內直接刪除（準則 5.1.1(v)）\n\nSee merge request ucl/officialwebsites/uclcloud-app!49",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "b1d9ad04",
-          "date": "2026-11-10",
-          "message": "feat(settings): 刪除帳號改成 App 內輸入密碼直接刪除（App Store 準則 5.1.1(v)）",
-          "body": "- 設定頁「刪除帳號」呼叫 POST /Member/delete-account，不再走寄信給客服\n- 成功後清本機憑證與快取、回登入頁並提示；後端已撤銷憑證，不再打登出與移除推播\n- 示範模式補假的刪除 API 與測試\n- docs：刪除帳號 API 規格（後端由 Windows session 實作，上線前 build 3 不能送審）、\n  退件紀錄補 Apple 準則 4 原文、審核備註改寫\n- 截圖：登入頁（連結文字已改）與設定頁（有刪除帳號）重拍\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "794a7e84",
-          "date": "2026-11-10",
-          "message": "fix(ios): 註冊與會員中心改在 App 內開啟，設定頁新增刪除帳號（App Store 準則 4）",
-          "body": "build 1.0.0 (2) 於 2026-11-09 被 App Review 退件：註冊／登入跳到預設瀏覽器。\n\n- 註冊、忘記密碼、會員中心改用 LaunchMode.inAppBrowserView（iOS 為 Safari View Controller）\n- 設定頁新增「刪除帳號」：App 內發起，客服確認身分後刪除（準則 5.1.1(v)、5.1.1(ix)）\n- 版本 1.0.0+3；更新審核備註與退件紀錄\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "65083eb9",
-          "date": "2026-11-12",
-          "message": "docs(ios): 2.1(b) 已回覆並重新提交審查（2026-11-12）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "2a0f3020",
-          "date": "2026-11-12",
-          "message": "docs(ios): 審核備註加上商業模式說明（準則 2.1(b)）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "4567f466",
-          "date": "2026-11-12",
-          "message": "合併 MR !56: docs(ios): 2.1(b) 回覆拿掉支援網址的說明",
-          "body": "docs(ios): 2.1(b) 回覆拿掉支援網址的說明\n\nSee merge request ucl/officialwebsites/uclcloud-app!56",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "a532b86e",
-          "date": "2026-11-12",
-          "message": "docs(ios): 2.1(b) 回覆拿掉支援網址的說明（Apple 沒有問）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5c5fdbf7",
-          "date": "2026-11-12",
-          "message": "合併 MR !55: docs(ios): 2.1(b) 回覆定稿",
-          "body": "docs(ios): 2.1(b) 回覆定稿\n\nSee merge request ucl/officialwebsites/uclcloud-app!55",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "a52d026a",
-          "date": "2026-11-12",
-          "message": "docs(ios): 2.1(b) 回覆定稿：檢驗雲免費，App 是既有網頁版的手機介面",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "1ab9b4bf",
-          "date": "2026-11-12",
-          "message": "合併 MR !54: docs(ios): Apple 要求說明商業模式（準則 2.1(b)），附回覆草稿",
-          "body": "docs(ios): Apple 要求說明商業模式（準則 2.1(b)），附回覆草稿\n\nSee merge request ucl/officialwebsites/uclcloud-app!54",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "8f04326e",
-          "date": "2026-11-12",
-          "message": "docs(ios): 第三次審查回饋：Apple 要求說明商業模式（準則 2.1(b)），附回覆草稿",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "43f62a5c",
-          "date": "2026-11-16",
-          "message": "合併 MR !60: fix(ios): App 內標誌與啟動畫面改成和圖示同一張雲豹（準則 2.3.8）",
-          "body": "fix(ios): App 內標誌與啟動畫面改成和圖示同一張雲豹（準則 2.3.8）\n\nSee merge request ucl/officialwebsites/uclcloud-app!60",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "34107eb7",
-          "date": "2026-11-16",
-          "message": "fix(ios): App 內標誌與啟動畫面改成和圖示同一張雲豹（App Store 準則 2.3.8）",
-          "body": "build 1.0.0 (3) 於 2026-11-13 被退：App 圖示看起來像預留位置、彼此不一致。\nApp 圖示本身沒有漏換，可疑的是 App 內用了通用書本圖示、啟動畫面仍是範本空白圖。\n\n- 登入頁、過場畫面的書本圖示換成雲豹（assets/images/，與 App 圖示同一來源）\n- iOS 啟動畫面換成綠底雲豹，storyboard 底色改 #42B883\n- 過場畫面底色對齊圖示的綠色\n- 版本 1.0.0+4；退件紀錄補上處理與回覆草稿\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "6ca8f8d0",
-          "date": "2026-11-16",
-          "message": "合併 MR !59: docs(ios): 送審歷程與退件原因總整理；第四次退件（2.3.8）",
-          "body": "docs(ios): 送審歷程與退件原因總整理；第四次退件（2.3.8）\n\nSee merge request ucl/officialwebsites/uclcloud-app!59",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "6e9a449f",
-          "date": "2026-11-16",
-          "message": "docs(ios): 送審歷程與退件原因總整理；記錄第四次退件（準則 2.3.8 圖示）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "551cce12",
-          "date": "2026-11-17",
-          "message": "合併 MR !64: docs(ios): 更正 build 4 重送時間（11-17 12:13 才重新提交）",
-          "body": "docs(ios): 更正 build 4 重送時間（11-17 12:13 才重新提交）\n\nSee merge request ucl/officialwebsites/uclcloud-app!64",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "058cd363",
-          "date": "2026-11-17",
-          "message": "docs(ios): 更正 build 4 重送時間：11-16 只送了回覆，11-17 12:13 才重新提交",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c705337d",
-          "date": "2026-11-17",
-          "message": "合併 MR !63: docs: 慢性疾病風險值整合改寫成三條路線總覽",
-          "body": "docs: 慢性疾病風險值整合改寫成三條路線總覽\n\nSee merge request ucl/officialwebsites/uclcloud-app!63",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "3c8e90d0",
-          "date": "2026-11-17",
-          "message": "docs: 慢性疾病風險值整合改寫成三條路線總覽（網站試算已上線）",
-          "body": "- 路線 A 網站試算 2026-11-17 上線，細節移到 cloudedleopard docs/慢性病風險試算.md\n- 路線 B App 試算待國健署答覆；列出 App 端要補的事\n- 路線 C 報告顯示 LIS 8831–8835 擱置，保留資料盤點與待主任決定事項\n- 帳號、正式機對外 IP、國健署提問清單\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "912c1d9b",
-          "date": "2026-11-20",
-          "message": "合併 MR !67: docs(ios): 5.1.1(v) 已回覆並重新提交審查（2026-11-20）",
-          "body": "docs(ios): 5.1.1(v) 已回覆並重新提交審查（2026-11-20）\n\nSee merge request ucl/officialwebsites/uclcloud-app!67",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "c60c645c",
-          "date": "2026-11-20",
-          "message": "docs(ios): 5.1.1(v) 已回覆並重新提交審查（2026-11-20 07:25，第 6 輪）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5c1a001f",
-          "date": "2026-11-20",
-          "message": "合併 MR !66: docs(ios): 註冊頁身分證字號說明已上線",
-          "body": "docs(ios): 註冊頁身分證字號說明已上線\n\nSee merge request ucl/officialwebsites/uclcloud-app!66",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "3284b19c",
-          "date": "2026-11-20",
-          "message": "docs(ios): 註冊頁身分證字號說明已上線（cloudedleopard !46）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9911532a",
-          "date": "2026-11-20",
-          "message": "合併 MR !65: docs(ios): 第五次退件（5.1.1(v) 註冊必填身分證字號）",
-          "body": "docs(ios): 第五次退件（5.1.1(v) 註冊必填身分證字號）\n\nSee merge request ucl/officialwebsites/uclcloud-app!65",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "10db7202",
-          "date": "2026-11-20",
-          "message": "docs(ios): 第五次退件（準則 5.1.1(v) 註冊必填身分證字號）：判斷、處理與回覆草稿",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "1c3bcbdb",
-          "date": "2026-11-23",
-          "message": "docs(ios): 11-23 通過當天已按發佈",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "108e497d",
-          "date": "2026-11-23",
-          "message": "docs(ios): 第六輪通過審查（2026-11-23），列出上架後待辦",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5715b0ef",
-          "date": "2026-11-24",
-          "message": "docs: 分部通知訊息、上架後待辦補齊",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "822972bc",
-          "date": "2026-11-24",
-          "message": "docs: README 與 Android 發版紀錄的 iOS 狀態改為已上架",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f200560e",
-          "date": "2026-11-24",
-          "message": "docs(ios): Firebase 已回填 App Store ID",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "7b680456",
-          "date": "2026-11-24",
-          "message": "docs(ios): 大章魚 iOS 物件已建，.p8 附件待從 Mac 上傳",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "85aa8165",
-          "date": "2026-11-24",
-          "message": "docs(ios): 11-23 App Store 上架，下載頁 iPhone 連結已接上",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "bfa4f332",
-          "date": "2026-11-25",
-          "message": "docs: App 使用狀況加 11-25 中午的數字",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f6b3f6e9",
-          "date": "2026-11-25",
-          "message": "docs: 同仁用的註冊流程說明（含畫面截圖）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9318fdd5",
-          "date": "2026-11-25",
-          "message": "docs: 同仁來電應對說明與 md 轉 Word 腳本",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9e638678",
-          "date": "2026-11-25",
-          "message": "feat(tool): App 使用狀況統計腳本與宣傳前基準數字",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "156692fd",
-          "date": "2026-11-26",
-          "message": "docs: App 使用狀況加註冊人數基準",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f32bc930",
-          "date": "2026-11-26",
-          "message": "docs: App 使用狀況加 11-26 數字",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "32fb5245",
-          "date": "2026-11-27",
-          "message": "合併 MR !82: docs: 記錄 11-24 已發 LINE 通知各分部",
-          "body": "docs: 記錄 11-24 已發 LINE 通知各分部\n\nSee merge request ucl/officialwebsites/uclcloud-app!82",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "01dd2261",
-          "date": "2026-11-27",
-          "message": "docs: 記錄 11-24 已發 LINE 通知各分部，更正使用狀況的宣傳前基準",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "bd6a47b4",
-          "date": "2026-11-27",
-          "message": "docs: App 使用狀況加 11-27 數字",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "470810c5",
-          "date": "2026-11-30",
-          "message": "docs: Android 6 (1.1.0) 正式版送審",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "29bbe020",
-          "date": "2026-11-30",
-          "message": "docs: Android 6 (1.1.0) 內部測試驗證、資料安全性與交易商確認",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "19e7b371",
-          "date": "2026-11-30",
-          "message": "store: Play 資料安全性表單健康資訊加勾分享（慢性病風險試算），附匯出 CSV",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "ca0ff086",
-          "date": "2026-11-30",
-          "message": "chore: 版本 1.1.0+6（Android 正式版，含收鍵盤修正）",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "0915da89",
-          "date": "2026-11-30",
-          "message": "docs: Android 正式版需重新打包 1.1.0 (6)",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "10ff89e3",
-          "date": "2026-11-30",
-          "message": "fix(chronic-risk): 點欄位外或捲動時收起鍵盤（iOS 數字鍵盤沒有完成鍵）",
-          "body": "iOS 的 decimal/number pad 沒有 return 鍵，Flutter 在手機上預設點外面也不收鍵盤，\n輸入完可能擋住「試算風險」。TextField 加 onTapOutside、ListView 加 onDrag 收鍵盤。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "a271a55e",
-          "date": "2026-11-30",
-          "message": "docs: Android 5 (1.1.0) Play 版試算驗證通過",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "dd53a56e",
-          "date": "2026-11-30",
-          "message": "docs: Android 5 (1.1.0) 從 Play 內部測試安裝確認",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "df6a8885",
-          "date": "2026-11-30",
-          "message": "docs: 國健署回信不發新帳號、沿用 UCL；使用者判斷授權用途可以",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "4fbd90fd",
-          "date": "2026-11-30",
-          "message": "docs: Android 5 (1.1.0) 內部測試發布紀錄與推正式版條件",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9966e97a",
-          "date": "2026-11-30",
-          "message": "chore: 版本 1.1.0+5（慢性病風險試算）",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "bb8da345",
-          "date": "2026-11-30",
-          "message": "fix(chronic-risk): 數值超出範圍時不記在手機、不引導去國健署",
-          "body": "實機把收縮壓填 300：舊版一按試算就記，下次帶入又被擋；錯誤框也叫人去國健署平台。\n改成試算成功或服務端錯誤（連不上、次數用完）才記；400 與必填檢查只提示要改什麼，\n國健署平台連結只在服務端錯誤時出現。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "24ab63b9",
-          "date": "2026-11-30",
-          "message": "docs: 國健署平台已改名「科學算病館」，來源標示名稱列入提問",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "3cfaf2e6",
-          "date": "2026-11-30",
-          "message": "fix(chronic-risk): 健康指引收合時卡片底部留白過多",
-          "body": "實機看到指引那一列收合時下方空一大塊；改成 dense／compact，卡片底部 padding 收小。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "d3a7d9ed",
-          "date": "2026-11-30",
-          "message": "feat(chronic-risk): 自填的身高體重、血壓、病史記在手機上；單位寫進欄位名稱",
-          "body": "- 身高、體重、腰圍、收縮壓、吸菸、兩項病史按試算時存進 SecureStore（Keystore/Keychain），\n  下次開頁帶入並提示；只認同一位會員；clearSession（登出、刪除帳號、逾時）一併清除\n- 不上傳；試算頁說明改為「會記在這支手機上，登出後清除」\n- 實機發現 suffixText 在空欄位看不到，單位改寫進欄位名稱\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "6a3fd516",
-          "date": "2026-11-30",
-          "message": "feat(chronic-risk): App 加入十年慢性病風險試算（國健署模型，路線 B）",
-          "body": "- 首頁存摺加入口，新頁 /chronic-risk；接網站同一支後端 API\n  （GET /api/ChronicRisk/prefill、POST /api/ChronicRisk/calculate，ClientType=app）\n- 帶入會員性別年齡與最近一次報告的血糖血脂，註明檢驗日期\n- 結果原值呈現、不分級；文字與網站健康小幫手一致，附免責聲明與國健署來源\n- 國健署連結用 App 內瀏覽頁開（準則 4）；503 時保留後端說明\n- 參考資料頁加試算說明與國健署平台（準則 1.4.1）\n- 示範模式補假資料；docs 更新路線 B 進度\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "4f65044e",
-          "date": "2026-11-30",
-          "message": "docs: 慢性疾病風險路線 B 的分工（Windows 開發、Mac 上架）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f983bc2b",
-          "date": "2026-11-30",
-          "message": "docs: 記錄賴主任與 ChatGPT 的亞健康標準值討論",
-          "body": "對照現行判讀標準後不用修正；eGFR 60–89 是否繼續提醒、\n是否新增 HbA1c 仍待主任決定。盤點文件 §10 加上連結。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "dc5397cd",
-          "date": "2026-11-30",
-          "message": "docs: App 使用狀況加 11-30 數字",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
           "tags": []
         }
       ],
@@ -31515,7 +31643,7 @@
     },
     {
       "name": "Management\\AuditIntegration",
-      "totalCommits": 90,
+      "totalCommits": 96,
       "commits": [
         {
           "hash": "a46fcee3",
@@ -32234,6 +32362,54 @@
           "date": "2026-11-30",
           "message": "2026 內稽：總結報告加改善情形表、謝文軒外訓證書入表",
           "body": "- 總結報告伍-3 新增 OFI001～005 改善情形表（12/11 依當下狀態填黃底，未完成者列入 116/01 管審）\n- 外訓證書對照表：謝文軒 ISO 27001 LA（AiTC 2026/09）、IVD GCP（2026/05/25）證書已收\n- TODO 同步\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "97e69c1a",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑：進度表精簡後放回第 1 頁，不再空半頁",
+          "body": "- 表格內容改為摘要（完整經過在「四、執行說明」），字級 10pt、儲存格留白縮小\n- 欄寬調整：編號、日期欄加寬，表頭與 M7 日期不再斷字\n- 整張表接在「二、專案範圍」後、留在第 1 頁；全文 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8f9c162d",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑：進度表同一頁、頁尾改定位點、縮段距回 3 頁",
+          "body": "- 進度表整張（含「三、」標題）keepNext，不再跨頁；欄寬調整讓表矮一點\n- 頁尾範本用空白排「檔名 頁碼 版次」，檔名一長版次就掉到第二行；\n  改成定位點（靠左／置中 4706／靠右 9412），清掉樣式內建的 4153／8306\n- 內文與條列段前段後由 0.5 行縮為 0.2 行，大標題維持；整份維持 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a34a720c",
+          "date": "2026-12-01",
+          "message": "TODO：檢驗雲存摺里程碑改指向正式版檔名",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "06947c5b",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑出正式版（去「_草稿」，附列印用 PDF）",
+          "body": "- 輸出改為「XRS0602002 里程碑進度管理_檢驗雲存摺.docx」，頁尾檔名同步\n- M7 日期欄「其餘追蹤中」，避免換行斷字\n- 重產前 guard 確認草稿未被手改\n- 簽核前仍須成真：APNs .p8 存大章魚、TestFlight 推播實測（(三)(四) 兩句）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ecb605fd",
+          "date": "2026-12-01",
+          "message": "TODO：檢驗雲存摺里程碑更新到 12-01，只差 .p8 與 TestFlight 推播",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0e9dcf75",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑：M5 上架 10/10、M7 日期改「其餘持續追蹤」",
+          "body": "- M5 上架日依 IARC Live Rating Notice（Rating Date 2026-10-10）\n- M7 決定維持進行中直接簽核，日期欄不留空白\n- 表內已無待填欄位；檔名維持「_草稿」，等 .p8 上傳大章魚與 TestFlight\n  推播實測完成後出正式版\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
@@ -33528,7 +33704,7 @@
     },
     {
       "name": "LIS\\Schedule\\Chronos",
-      "totalCommits": 68,
+      "totalCommits": 73,
       "commits": [
         {
           "hash": "6441418f",
@@ -34072,6 +34248,597 @@
           "message": "docs(README): 補 Chronos 跟底下排程的關係、跟工作排程器的差別；狀態列更新到 11-04",
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f000d00c",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿補 56.210 首次驗證結果",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "52b0ed0a",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿整合重排，補機器設定檔與進度",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2d6fe721",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿補 56.210 唯讀摸底結果（build 與冒煙環境都已具備）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d3c5c454",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿補發佈機方向（留在 56.210，自己讀預約，Chronos 只登記）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8a5d64ac",
+          "date": "2026-12-01",
+          "message": "docs: LISWeb 發佈預約設計草稿（Chronos 當預約與紀錄層）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
+      "name": "OfficialWebsites\\uclcloud",
+      "totalCommits": 68,
+      "commits": [
+        {
+          "hash": "a8d8d68f",
+          "date": "2026-10-01",
+          "message": "docs: 新增檢驗雲存摺 App 規劃",
+          "body": "給一般會員的 Flutter 報告查詢 App 規劃定案（2026-10-01）：\n- 定位 B2C、MVP 功能列表、Android 先上\n- 後端擴充：報告 API 修 IDOR、refresh token、推播、刪除雲端報告／帳號\n- 推播只在 08:00–21:00 發送、保留雲端上傳同意選項、檢驗所四字簡稱規則\n- 里程碑 M0–M5 與驗收標準、上架準備清單、待確認事項\n\nCLAUDE.md 加上指向規劃文件的段落。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "08292bb0",
+          "date": "2026-10-01",
+          "message": "docs: 更新專案本機路徑為 D:\\Gitlab\\OfficialWebsites\\uclcloud",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "6617be65",
+          "date": "2026-10-02",
+          "message": "docs: 列出檢驗雲與 Data2Cloud 以 sa 連線資料庫的問題 [skip ci]",
+          "body": "2026-10-02 查證：uclw2w 上檢驗雲豹後端（156.223）與 Data2Cloud（56.231）都用 sa，\n公司官網則用低權限的 uclWebsite。文件記錄現況、風險（對外服務＋sa、固定金鑰加密\n等於密碼在 repo、git 歷史已有）、建議修法（各建專用帳號、帳密移出 repo、改 sa 密碼）\n與查證 SQL。Data2Cloud 會建實體暫存表，低權限帳號需建表權限或改用 # 暫存表。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5667b025",
+          "date": "2026-10-02",
+          "message": "test: 報告測試其餘 UserList 也明確指定 Id，修正 CI 偶發 cannot be tracked",
+          "body": "MR !12 修了一部分，GetReportDetail_WithAgeCalculationEdgeCases 與 complex 那組\n還是用 InMemory 自動配號，偶爾撞到 seed 的 Id，CI 報\n「UserList cannot be tracked」（2026-10-02 pipeline #1910 又遇到一次）。\n改用 9101–9103、9201–9203，不與 seed（1–4）及其他測試（9001–9017）重疊。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b3f84efb",
+          "date": "2026-10-02",
+          "message": "chore: 正式環境的 Firebase 憑證路徑指向 uclit 家目錄",
+          "body": "正式機的服務以 uclit 身分執行，/var/www 屬 root、改 systemd 要 sudo 密碼，\n所以金鑰改放 /home/uclit/secrets/firebase-sa.json（目錄 700、檔案 600），\n路徑寫在 appsettings.Production.json。路徑不是機密；金鑰本身不進 repo，\n不在部署目錄內，CI 部署不會覆蓋。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "aced6a0c",
+          "date": "2026-10-02",
+          "message": "feat: 新報告推播（裝置登記、掃描佇列、FCM 發送）",
+          "body": "照「檢驗雲存摺 App 規劃」C/D 節實作，Firebase 憑證還沒拿到也能先上：\n\n- UserDevices：App 登入後 PUT api/Device/push-token 依 DeviceId 登記 FCM token，\n  登出 DELETE 移除；換帳號登入整筆改掛新帳號\n- ReportNotificationScanner（BackgroundService，每 30 分鐘）：\n  偵測掃 Memhealth_main.Id > 水位，依（會員, 報告）登記到 ReportNotifications；\n  同一張單的項目分批進來只登記一次；CheckDate 超過 14 天視為補傳、標 skipped 不推\n- 發送只在台灣時間 08:00–21:00，時窗外偵測到的留 pending 等下一個時窗內的 tick；\n  同一會員同一輪多份合成一則；推播文字不放健康內容；沒裝置的標 no_device 不留\n- FcmPushSender：FirebaseAdmin，Firebase:CredentialPath 沒設或檔案不存在時 no-op，\n  pending 會被標 failed 而不是累積到設定好那天一次轟出去；FCM 回 Unregistered 就刪裝置\n- POST api/internal/notifications/scan（X-Internal-Api-Key）供人工補跑；沒設 key 端點不存在\n- Testing 環境不啟動排程；Notifications:Enabled 可整個關掉\n\n部署前先在 uclw2w 跑 backend/Scripts/06_create_push_notification_tables.sql\n（建三張表、Memhealth_main.Id 索引，水位從現在的 MAX(Id) 起算）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "de5601c0",
+          "date": "2026-10-02",
+          "message": "feat: 報告 API 補存摺 App 需要的欄位（歷次參考區間、項目數、檢驗所簡稱）",
+          "body": "item-detail 的 HistoricalData 每一點帶當次的 LBound/UBound/LDangerous/UDangerous/Abnormal。\n參考區間會隨檢驗所、儀器、年齡調整，趨勢圖不能拿「現在這份」的區間去重判歷次\n（賴主任 2026-10-02 回饋）。\n\nlist 每份報告帶 ItemCount / AbnormalCount / SignificantCount / LabShortName：\n- 異常判讀抽成 Utils/AbnormalFlags（H/HH/L/LL/A 算異常、S 算差異顯著），與 App 端規則相同\n- LabShortName 取 UserList.AliasName，沒設定時為 null，前端退回全名\n- 拿掉原本的 TOP 500：項目數要算得準，截在中間會讓最後一份報告的項目數變少\n\n純新增欄位，網站前端不受影響。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3e3c1195",
+          "date": "2026-10-02",
+          "message": "docs: 隱私權政策補檢驗雲存摺 App 段落與資料刪除方式",
+          "body": "- 新增「十一、行動應用程式」：App 額外蒐集的推播識別碼與裝置資料、推播只在 08–21 發且不含健康內容、報告不落地手機、Firebase Cloud Messaging 第三方說明\n- 新增資料刪除方式（錨點 #data-deletion，給 Play 資料安全表單用）：自助刪雲端報告、停止上傳、來信申請刪帳號；註明刪的是雲端副本、檢驗所原始紀錄依法保存\n- 蒐集項目補身分證字號與推播識別碼\n- 營運主體比照服務條款改為大安聯合醫事檢驗所（原寫聯合生技股份有限公司），最後更新改 2026-10-02\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "cbdd7546",
+          "date": "2026-10-02",
+          "message": "feat: 會員中心新增「刪除雲端報告」",
+          "body": "一般會員中心（有填身分證者）多一張「雲端報告管理」卡片，按下後在對話框說明\n後果（全部刪除、無法復原、同時停止上傳、帳號保留、檢驗所原始報告不受影響、\n重新開啟上傳會補回），輸入登入密碼並勾選確認才能送出；成功後重抓會員資料，\n讓「雲端上傳」狀態同步變成未同意。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "d7c8f534",
+          "date": "2026-10-02",
+          "message": "feat: 會員可自行刪除雲端檢驗報告",
+          "body": "新增 POST /api/report/delete-all：一般會員再輸入一次密碼後，刪除自己在\n檢驗雲的全部報告（Memhealth_main、OPDSubhealth），並同時把 Ifupload 設為 0。\n\n- 依 Person_ID 以 SQL 整批刪除，與報告列表的查詢條件一致；不用 EF Remove，\n  因為 DbContext 把 Memhealth_main 主鍵設成 UclChkPri_ID，會誤刪同單號的他人資料\n- 一定要關閉上傳：Data2Cloud 01:00 補傳模式會把 7 天內登入、ifUpload=1 的會員\n  歷史報告補回來；之後會員重新開啟上傳，歷史報告會被補回（預期行為）\n- 帳號保留、可繼續登入；分部 LIS 原始紀錄不受影響\n- 稽核紀錄寫入新表 ReportDeletionLogs（不存身分證與報告內容）\n  部署前需在 uclw2w 執行 backend/Scripts/05_create_report_deletion_logs.sql\n- 密碼比對抽成 Utils/PasswordVerifier，規則與登入相同（BCrypt → 舊 BCrypt → 舊明文）\n\n測試：端點的身分與密碼把關（Moq），以及刪除 SQL 在本機 LocalDB 上實跑，\n確認另一位會員同單號的報告不會被刪到（CI 無 LocalDB，該項跳過）。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "0f900563",
+          "date": "2026-10-02",
+          "message": "docs: 刪除帳號不可沿用 IsDisable=0 標記，改設 DeletedAt",
+          "body": "正式庫有報告的一般會員 1,830 人中 1,702 人 IsDisable=0（舊註冊流程寫入），\n皆為正常使用中帳號。原規劃以 IsDisable=0 表示已刪除、並在報告查詢與登入擋 IsDisable=0，\n會讓這些會員全部看不到報告。改為新增 DeletedAt 欄位，並取消「一般會員登入檢查 IsDisable」的小修。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "84fdcc2e",
+          "date": "2026-10-02",
+          "message": "合併 MR !12: test: 報告測試明確指定 Id，修正 CI 不穩定",
+          "body": "test: 報告測試明確指定 Id，修正 CI 不穩定\n\nSee merge request ucl/officialwebsites/cloudedleopard!12",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "62965d60",
+          "date": "2026-10-02",
+          "message": "test: 報告測試的 UserList/GGoodsKind 明確指定 Id，修正 CI 不穩定",
+          "body": "測試中新增的 UserList 與 GGoodsKind 未指定 Id，由 InMemory 自動產生，\n在 CI 上偶發與已追蹤的種子資料 Id 衝突（pipeline #1897 重跑時\nGetTestItemDetail_WithNonNumericValues、GetReportDetail_WithMultipleCategories 失敗）。\n改為明確指定 9001 起的 UserList Id 與 9501 起的 GGoodsKind Id。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "39ed0180",
+          "date": "2026-10-02",
+          "message": "docs: 新增檢驗雲存摺 App 賴主任回饋整理",
+          "body": "賴主任看過企劃示意頁後提出三點：報告存 PDF、參考區間變動時的趨勢圖、\n顯示項目範圍。逐點對照規劃與程式碼，並列出待辦與負責階段。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "48f2de03",
+          "date": "2026-10-02",
+          "message": "feat: 登入續期（refresh token），App 30 天、網站 7 天免重新登入",
+          "body": "登入憑證（JWT）維持 30 分鐘，另發續期憑證無感換發，App 不必每半小時重登。\n\n後端\n- 新表 UserRefreshTokens（Scripts/04_create_user_refresh_tokens.sql，部署前需先執行）\n  只存 SHA-256 雜湊；App 憑證綁定裝置\n- RefreshTokenService：簽發、輪替、撤銷\n  - 每次續期換發新的一組並撤銷舊的\n  - 輪替掉的舊憑證超過 60 秒又被使用 → 視為外洩，撤銷該會員全部憑證\n    （60 秒內視為多分頁競態；登出撤銷的憑證再用只回無效，不連坐其他登入）\n  - 續期時重新檢查帳號：檢驗所待審/停用不可續期，規則與登入一致\n- 登入與註冊：ClientType=app 時續期憑證放回應內容；網站寫入 HttpOnly、Secure、\n  SameSite=Strict、Path=/api/Auth 的 cookie，JavaScript 讀不到\n  簽發失敗（例如資料表尚未建立）不影響登入\n- POST api/Auth/refresh、api/Auth/logout、api/Auth/logout-all\n- 改密碼撤銷其他裝置、目前瀏覽器換發新憑證；重設密碼撤銷全部\n\n前端\n- API 遇到 401 先續期一次並重送原請求，失敗才導回登入頁；同時多個 401 只續期一次\n- 路由守衛發現登入憑證過期時先嘗試續期\n- 登出時通知後端撤銷續期憑證並清除 cookie\n\n測試：後端新增 32 個（服務與完整流程），前端新增 5 個\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "6da26c1c",
+          "date": "2026-10-02",
+          "message": "fix: 報告查詢改以登入身分驗證，修補可查他人報告的漏洞",
+          "body": "報告列表、明細、項目詳解三支 API 原本沒有授權（[Authorize] 被註解），\n且以 query string 的 memId/personId/pid（Base64 身分證）決定查誰，\n知道他人身分證即可查到其報告。\n\n後端\n- 三支端點加 [Authorize]，改由 JWT 解析登入者，取其 Memid 與身分證查詢；\n  query string 的 memId/personId/pid 保留為可選參數但一律忽略（相容舊連結）\n- 檢驗所帳號或無身分證的會員回 403；登入者不存在回 401\n- JWT 新增 uid claim（UserList.Id）；舊 token 以 userId（Memid）回退解析\n\n前端\n- 報告網址與 API 呼叫不再帶會員編號與 Base64 身分證（含舊 ASP 轉址）\n- API 帶 token 卻收到 401 時清除登入資訊並導回登入頁\n- 登入頁支援 redirect 參數，重新登入後回到原頁，並提示登入逾時\n\n測試\n- 改寫 14 個測舊行為的測試；新增未登入 401、檢驗所 403、\n  帶他人身分證查他人報告 404、本人可查、舊 token 相容等測試\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "a91dc33d",
+          "date": "2026-10-02",
+          "message": "fix: 修正會員服務條款營運主體為大安聯合醫事檢驗所",
+          "body": "經濟部商工登記查無「聯合檢驗雲股份有限公司」，服務條款簽約主體寫錯。\n改為與聯絡資訊一致的「大安聯合醫事檢驗所」，簡稱「本公司」統一改為「本所」，\n最後更新日期改為 2026年10月2日。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "43b4bf2a",
+          "date": "2026-10-02",
+          "message": "docs: 檢驗報告傳入檢驗雲文件更新當日上傳排程",
+          "body": "- 新增 15/18/21 當日上傳排程（\\內部排程\\檢驗雲當日上傳）與 log 位置\n- 修正：01:00 正常模式是逐項上傳，不是整張單審完才傳\n- 修正部署路徑錯字 Schdeule → Schedule；記錄舊 V2 排程現況\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "cd4c6d45",
+          "date": "2026-10-02",
+          "message": "docs: 規劃新增原始報告功能（F17）",
+          "body": "會員可在檢驗雲看到檢驗所正式核發的報告版面：\n- 來源為各分部 HCLABx pat_resulth.htmlContent（網路報告查詢用的報告 HTML）\n- 由 Data2Cloud 同步時一併帶上雲端、清理成自足 HTML，存新表 ReportOriginals\n- 檢驗雲 API 以登入身分查詢，Web/App 於 sandbox iframe / 關閉 JS 的 WebView 顯示\n- 台北先做 POC，再推到其他分部；之後可直接轉 PDF（F14）\n- 刪除雲端報告一併刪除 ReportOriginals\n- 風險補記：LISWeb PrintReport/LT274Pdf 為 AllowAnonymous，token 可推算\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b04b6065",
+          "date": "2026-10-03",
+          "message": "docs: 新增檢驗雲存摺 2.0 候選功能清單 [skip ci]",
+          "body": "1.0 送審後把後續功能用「打不打 P1 註冊量／P2 留存／P3 分部覆蓋」重新篩過：\nA 通知補完（Email 給沒裝 App 的人、未讀提醒、生物辨識）、B 進人（App 內註冊、\n櫃檯 QR、其他分部原始報告）、C 內容（歷史 PDF 補齊、家人帳號、常規項目摺疊）、\nD 送審前技術債；另列不建議放 2.0 的項目、可量化目標與建議開工順序。\n是否開 2.0 尚未決定，App 可能停在 1.0；App 規劃文件加上指向本文的註記。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "78cb7895",
+          "date": "2026-10-03",
+          "message": "docs: 原始報告 F17 專節改成實際上線的做法 [skip ci]",
+          "body": "- 標註 2026-10-03 上線（台北＋四個分部），Data2Cloud 端細節改連 Data2Cloud docs/9. 原始報告 PDF.md\n- 流程改成 --report-pdf sync 依 missing 撈單、AORD 與單號回收檢查、各分部 LISWeb\n- missing 端點補 oldest／personId 參數與 MinCheckDate\n- 金鑰位置改成 secrets 檔；分階段與待確認更新現況\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a1d970b0",
+          "date": "2026-10-03",
+          "message": "docs: 帳號與金鑰清單的本機路徑改為 D:\\Private\\uclcloud-app\\ [skip ci]",
+          "body": "D:\\Private 依 App 分資料夾，避免與離心機配平的檔案混在一起。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9844df4d",
+          "date": "2026-10-03",
+          "message": "fix: 對外名稱改用「檢驗雲」，隱私權政策與 SEO 不再出現內部名稱「檢驗雲豹」",
+          "body": "隱私權政策第十一節（App 段落）改為「檢驗雲網站」；SEO 的 og:site_name、\n預設標題與描述改為「聯合檢驗雲」，跟 index.html 的網站標題一致。\n「檢驗雲豹」是內部名稱，Google Play 商店資訊與 App 畫面同步改掉。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "e91ccd48",
+          "date": "2026-10-03",
+          "message": "docs: 檢驗雲存摺 App 帳號與金鑰清單，並記錄 Firebase 備援擁有者擱置的決定 [skip ci]",
+          "body": "列出 Play 開發者帳號、上傳金鑰、Play App Signing、Firebase 專案與服務帳號、\ngoogle-services.json、審核測試帳號各自在哪、誰保管、備援狀態；不含任何密碼。\nFirebase 目前只有一個擁有者，2026-10-03 決定先擱置，寫明風險、何時回頭補與暫時緩解。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e364404a",
+          "date": "2026-10-03",
+          "message": "feat: 原始報告 PDF 待產清單加 2021 下限、最舊優先與指定會員",
+          "body": "補歷史用。missing 端點：\n- days=0 表示不限天數，但一律不早於 ReportPdf:MinCheckDate（預設 2021-01-01，\n  與 ReportHtmlSync 相同）。2021 以前分部 Oracle 已封存，而且單號每 10 年回收、\n  2016 的單號跟 2026 一樣，拿舊單號去 LISWeb 會產到別人的新報告\n- oldest=true 從等最久的開始列，Data2Cloud 用來做混合制撈單（新的優先、留額度給舊的）\n- personId 只列某個人的，先替特定會員整批開通\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3f2130cc",
+          "date": "2026-10-03",
+          "message": "chore: Google Play 審核用測試會員與虛構報告的建立腳本（script 07）",
+          "body": "Play Console「應用程式存取權」要給審核員一組能登入的帳號。腳本在 uclw2w 建\nUserLevel=1 的 playreview 會員（身分證第二碼用 0，不會撞到真人），並寫入四份\n與 App 示範模式同一組的虛構報告，掛在大安聯合底下；可重複執行，審核員按了\n「刪除雲端報告」後重跑即可復原。密碼雜湊不進 repo，執行前自行代入。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d795db8d",
+          "date": "2026-10-03",
+          "message": "docs: 原始報告 F17 專節改成定案的 LISWeb 產 PDF 方案 [skip ci]",
+          "body": "原本寫的是「HTML 經 Data2Cloud 帶上雲、建 ReportOriginals 表、Playwright 轉 PDF」，\n2026-10-02 已改為 Data2Cloud 向 lisweb2 LT274Pdf 取 PDF、存 156.223 檔案、\nApp 經後端下載（issue #1、MR !21）。本次同步文件：\n\n- F17 與 F14 合併成同一件，功能列表與刪除機制表一併更新\n- 端點表、選擇理由、安全設計照 issue #1 與 MR !21\n- 新增「調查過的其他來源」：HCLABx pat_resulth、新版 webreport（含台北主機\n  56.227:8080 與其內網 PDF 端點，列為備案）、舊版 hclab2 其實是代理轉呼叫新版\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "21699e01",
+          "date": "2026-10-03",
+          "message": "chore: 正式機機密設定改讀 /home/uclit/secrets/uclcloud-secrets.json",
+          "body": "上傳金鑰這類機密不進 repo，也不想每次都要 sudo 改 systemd。後端多讀一個放在\n服務帳號家目錄的 JSON（optional），uclit 自己就能建、CI 部署不會覆蓋。\n開發機沒有這個檔，照常跳過。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c248b3bc",
+          "date": "2026-10-03",
+          "message": "feat: 原始報告 PDF 的存放與 API（issue #1 後端）",
+          "body": "會員在 App 看檢驗所正式版面的報告。PDF 由 Data2Cloud 在內網向 LISWeb 取得後\n經內部端點上傳，存成 156.223 上的檔案（網站目錄外），不進 SQL Express。\n\n- ReportPdfStore：路徑 {SHA256(身分證)}/{檢驗所}_{yyyyMMdd}_{單號}.pdf。\n  單號每 10 年回收重用、各分部各自編號，所以不能只用單號；身分證那段只從\n  登入者本人取，授權寫錯也只讀得到自己的資料夾。單號、檢驗所代碼只收路徑安全\n  字元，組出來的路徑再驗一次在根目錄下。先寫暫存檔再改名，重傳覆蓋\n- POST/PUT api/internal/report-pdfs（X-Internal-Api-Key＝ReportPdf:UploadKey）：\n  missing 列出雲端有資料但沒 PDF 的報告；上傳只收雲端真的有的（身分證＋單號）、\n  檢查 %PDF- 檔頭與大小上限。金鑰沒設端點不存在\n- GET api/report/pdf/{單號}（登入）：回本人的 PDF；列表與明細多 HasPdf\n- 刪除雲端報告時一併刪該會員的 PDF 資料夾（DB 交易成功後才刪檔）\n- ReportPdf:RootPath 空＝功能關閉；正式機設 /home/uclit/report-pdfs，\n  UploadKey 走環境變數 ReportPdf__UploadKey 不進 repo\n\n測試 14 個：路徑規則與路徑注入、金鑰把關、非 PDF／未知報告／超大檔拒收、\nmissing→上傳→下載來回、重傳覆蓋、只刪該會員、同單號不同人各拿各的（LocalDB）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c3c0a450",
+          "date": "2026-10-03",
+          "message": "test: 會員測試不共用 EF 服務快取，根治 Register 偶發 cannot be tracked",
+          "body": "EF InMemory 的自動配號器被快取在共用的內部服務提供者裡，綁在「整個測試程序\n第一個要號碼的資料庫」上。只要別的測試類別先跑，MemberControllerTests 的\nRegister 新增會員就會配到 1～6 之間、跟種子資料撞號，回 500\n（實測：tracked=[5:testnophone, …, 5:admin, …]）。\n\n單獨跑會員測試一定過、與任何其他測試一起跑則穩定失敗 2～3 個，結果只取決於執行\n順序；過去在個別測試補明確 Id（MR !12、!17）只是改變誰先跑，問題一直都在。\n2026-10-03 master pipeline #1917–#1919 因此全數卡在 test-backend，相容性修正\n（!19）、隱私權政策（!16）都沒部署出去。\n\n修法：MemberControllerTests 的 DbContext 加 EnableServiceProviderCaching(false)，\n每個測試有自己的配號器。完整測試本機連跑 3 次全過（1126）。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d9681ff7",
+          "date": "2026-10-03",
+          "message": "合併 MR !7: docs: 新增檢驗雲存摺 App 規劃",
+          "body": "docs: 新增檢驗雲存摺 App 規劃\n\nSee merge request ucl/officialwebsites/cloudedleopard!7",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "fa5a4b91",
+          "date": "2026-10-03",
+          "message": "合併 MR !16: docs: 隱私權政策補檢驗雲存摺 App 段落與資料刪除方式",
+          "body": "docs: 隱私權政策補檢驗雲存摺 App 段落與資料刪除方式\n\nSee merge request ucl/officialwebsites/cloudedleopard!16",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "0c38a509",
+          "date": "2026-10-03",
+          "message": "fix: EF 指定 SQL Server 相容性層級 100，修推播發送每輪失敗",
+          "body": "正式庫 uclw2w 的相容性層級是 100（SQL Server 2008），EF Core 9 預設把\n「清單.Contains(欄位)」翻成 OPENJSON(...) WITH (... '$')，在層級 100 報\n「接近 '$' 之處的語法不正確」。2026-10-02 起推播的發送步驟每輪都失敗\n（偵測正常，20:35 的 22 份新報告卡在 pending）。\n\n- AddDbContext 加 UseCompatibilityLevel(100)，EF 改用 IN (@p0, @p1, ...)\n- 層級寫成 UclDbContext.SqlServerCompatibilityLevel 常數，測試共用\n- 同樣受影響、但被 try/catch 吃掉的：報告列表檢驗類別名稱\n  （ReportController.GetAllTestNamesForReports，失敗時回空字串）\n- 新增 LocalDB 測試：把測試庫設成層級 100，先證明不設定會丟同樣的 SqlException，\n  再用正式設定跑一次推播偵測＋發送（CI 無 LocalDB 跳過）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "e65672b7",
+          "date": "2026-10-03",
+          "message": "合併 MR !18: docs: 列出檢驗雲與 Data2Cloud 以 sa 連線資料庫的問題 [skip ci]",
+          "body": "docs: 列出檢驗雲與 Data2Cloud 以 sa 連線資料庫的問題 [skip ci]\n\nSee merge request ucl/officialwebsites/cloudedleopard!18",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "4b421db8",
+          "date": "2026-10-21",
+          "message": "docs: Scripts/10 清掉已上雲的套組母項列與醣化白蛋白中間值（草稿，未執行）",
+          "body": "Data2Cloud MR !5 之後只上傳 OD_ITEM_TYPE='U' 並排除 9238/9339，但既有髒資料後端只擋顯示沒刪。\nPart A 唯讀預覽；Part B 預設 @DryRun=1 只回報並 ROLLBACK，確認後改 0，連帶清受影響報告的 OPDSubhealth 快取。\n要在 Data2Cloud 新版部署後（2026-10-21 已部署）、使用者在場時執行。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "0f2356f8",
+          "date": "2026-10-21",
+          "message": "docs(privacy): 說明聯合生技受託開發維運並發行 iOS 版 App",
+          "body": "Apple 開發者組織帳號只收法人，大安聯合醫事檢驗所在鄧白氏登記為獨資而被拒，\niOS 版改以聯合生技股份有限公司名義申請。政策主體維持大安聯合（與 Google Play\n開發者名稱一致），補上兩者為委託關係：\n\n- 前言加一段：聯合生技受本所委託開發維運、於 App Store 發行 iOS 版，本所仍為蒐集者\n- 4.3 第三方服務提供商加「系統開發及維運服務商（聯合生技）」\n- 最後更新日改 2026-10-21\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2ef9e51a",
+          "date": "2026-10-21",
+          "message": "fix: 推播一份報告一筆、報告明細照紙本順序並濾掉套組母項、亞健康算不出來不再回「健康」",
+          "body": "琦如 2026-10-19/20 實機測試＋陳明輝主任回饋，四件事：\n\n1. 推播「您有 43 份新的檢驗報告」：ReportNotificationService.DetectAsync 分組含 GoodsProvider，\n   但 Memhealth_main.goodsProvider 是每個項目的 testcode，一份 43 項就 43 筆通知；隔天補進的\n   套組母項又多推一次「2 份」。改成依（PersonId, UclChkPriId, Memid）一份一筆，去重也不看 testcode。\n   Scripts/08 把 UX_ReportNotifications_Report 改成不含 GoodsProvider，並把既有重複列收成一筆。\n2. 報告明細順序與紙本一致：Data2Cloud 照 LIS 紙本順序逐列寫入，Id 就是紙本順序。\n   GetReportDetail 改依 Id 排、類別依第一個項目出現位置排，不再 OrderBy(CategoryName)。\n3. 空白項目：套組母項（P801/P803…）名稱與數值都空，列表計數與明細都濾掉；\n   新資料由 Data2Cloud MR !5 不再上傳，這裡擋已經上雲的舊列。\n4. 「18 項異常卻顯示健康」：成人健檢判讀只拿血糖、血脂、肝腎功能、尿蛋白 10 項對亞健康標準，\n   和異常項目數是兩套標準。(a) 後端查不到會員／沒資料／例外時改回空字串，不再假裝「健康」；\n   (b) 網站判讀區加一段評估範圍說明，空字串顯示「無法評估」（灰）而非「健康」（綠）。\n   App 端同主題在 uclcloud-app 另一支 MR。\n\n另附 Scripts/09（尚未執行）：subhealth_chk 補 9005 飯前血糖（大安/聯合/高雄/新竹共 46 份 2026 報告）\n與 9615 肌酸酐（新竹全部）的標準，並清 OPDSubhealth 快取。跑了之後網站上這些報告的判讀會改變，\n先知會陳主任再執行；9540 定量尿蛋白門檻待主任決定。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "cb908104",
+          "date": "2026-10-22",
+          "message": "fix: FCM Android 通知明確給 event_time，不再送 0001-01-01 讓鎖定畫面顯示「2032 年」",
+          "body": "琦如 2026-10-19 實機（Android 13，小米）鎖定畫面的推播標頭顯示「檢驗雲存摺 • 2032 年」。\n根因：FirebaseAdmin .NET 的 AndroidNotification.EventTimestamp 是非 nullable 的 DateTime，\n沒設值也會序列化成 event_time=\"0001-01-01T00:00:00Z\"（實測 3.7.0），Android 把它當通知的\nwhen，OEM 鎖定畫面格式化出荒謬年份。App 端與後端都沒碰時間欄位，所以之前查不到來源。\n改為送出時 EventTimestamp = DateTime.UtcNow，通知時間＝送達時間。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "33e427d6",
+          "date": "2026-10-22",
+          "message": "feat(report): 明細依紙本順序 SortSeq 排，Id 只當退路",
+          "body": "陳主任回饋明細順序與紙本不同。上一版改依 Memhealth_main.Id 排的前提「Data2Cloud 照紙本\n順序寫入」不成立：上傳 SQL 照開單欄位排、補傳模式還不保序，而紙本順序只有 LISWeb LT274\n算得出來（自訂範本、套餐展開、檢驗群組序）。改由 Data2Cloud 問 LISWeb 一次寫回新欄位\nSortSeq（lisweb !1598、Data2Cloud !6），後端只負責照它排。\n\n- Memhealth_main 加 SortSeq int NULL（Scripts/11，含 filtered index 給 Data2Cloud 撈未排的）\n- 明細排序抽成 Utils/ReportItemOrder：SortSeq 在前、NULL 排最後、同序依 Id；類別分區塊保留，\n  區塊順序照第一個項目出現的位置\n- 測試：ReportItemOrderTests 四條（DbContext 以 UclChkPri_ID 當主鍵，記憶體 DB 放不進同報告第二列，\n  所以排序邏輯單獨驗）\n\n⚠️ 部署順序：先在正式庫跑 Scripts/11，再 merge 本 MR（EF 會 SELECT SortSeq，欄位不在明細會 500）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c9595a8f",
+          "date": "2026-10-22",
+          "message": "fix: 亞健康實時判讀改用 AsNoTracking，不再被錯誤主鍵摺成只看一個項目",
+          "body": "正式機 log：「找到 33 筆檢驗項目 → 去重後剩餘 1 個 → 0 個標準 → 0000000000」。\nDbContext 把 Memhealth_main.UclChkPri_ID 當主鍵，同一份報告所有列同一個鍵，追蹤查詢的\nidentity resolution 把 33 列摺成第一列那個實體，判讀永遠只評估一個項目，所以不管標準表\n補不補，結果都是「健康」（OPDSubhealth 2025 筆快取裡 0000000000 佔絕大多數就是這個原因）。\n\n- CalculateHealthStatusFromTestData 的報告列查詢加 AsNoTracking，並跳過套組母項空白列與\n  9238/9339 中間值（與明細共用 ReportItemFilter）\n- 檢驗日期查詢原本用會員 Memid 篩 Memhealth_main.Memid（那欄是檢驗所），永遠查不到而用今天；改掉\n- 趨勢的同名項目查詢同樣加 AsNoTracking\n- 沒加單元測試：記憶體 DB 同一主鍵放不進第二列，模擬不了摺疊；以正式機 log 與陳主任\n  6101478001 的判讀結果驗證\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "77c12489",
+          "date": "2026-10-22",
+          "message": "fix: 報告列表與明細排除醣化白蛋白中間值 9238/9339，不刪資料改由 API 過濾",
+          "body": "陳主任回饋明細出現重複的白蛋白：9238 Albumin (BCP)、9339 Glycated Albumin 是算醣化白蛋白的\n中間值（無參考區間，紙本不印），Data2Cloud 2026-10-21 起已不再上傳，但之前上雲的舊列還在。\n原本打算用 Scripts/10 刪庫（DryRun 實測 1350 筆、632 份報告），改為後端過濾、資料保留：\n- 新增 ReportItemFilter 集中排除代碼，清單對應 Data2Cloud 的 excludeTestCodes\n- 報告列表 SQL 與明細 LINQ 各加一條排除，與既有的套組母項空白列過濾並列\n- Scripts/10 標記為不執行，留作日後真要清庫的起點\n- 測試：只含 9238 的報告明細不會出現任何項目\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "f0e2d974",
+          "date": "2026-10-22",
+          "message": "feat(push): iOS 推播補 APNs 聲音與優先權",
+          "body": "FCM 送到 iOS 只映射 title/body 成 alert，sound 要在 ApnsConfig 自己給，\n否則 iPhone 收到是無聲通知；apns-priority 10 立即送達。Android 行為不變。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "616c487b",
+          "date": "2026-11-04",
+          "message": "feat(report): eGFR 60–89 於 65 歲以上加註，ALT 落在參考區間內時說明採較嚴標準",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "a02a599e",
+          "date": "2026-11-04",
+          "message": "feat(report): 判讀改用報告原始值與公開標準，納入肝指數與 eGFR 60–89",
+          "body": "直接用報告的值判定，不再經過 subhealth_chk、subhealth_rel 與 OPDSubhealth 快取，\n也一併解決尿蛋白 1+ (Pos) 比對不到、舊代碼被忽略的問題。\nALT、AST 依 ACG 2017，AST 用各檢驗所參考上限的倍數；標籤改用貼近文獻的用語。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b35b97b3",
+          "date": "2026-11-04",
+          "message": "feat(report): 判讀結果附依據與引用來源，並修正部署帶上舊檔",
+          "body": "App Store 準則 1.4.1 要求健康資訊附來源：API 新增 HealthFindings，\n每個判讀發現都帶判定依據與引用連結，網站顯示在結果下方。\n\n2026-11-04 部署曾帶上 repo 內的舊 dll，登入全壞但 pipeline 仍綠燈：\n- backend/publish、backend/obj 移出 repo，打包前先清空\n- 部署後驗證線上 commit 與 /api/Lab，失敗就紅燈\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "dafca376",
+          "date": "2026-11-04",
+          "message": "合併 MR !38: fix(scripts): 審核帳號改用真實檢驗代碼，避免判讀一律顯示健康",
+          "body": "fix(scripts): 審核帳號改用真實檢驗代碼，避免判讀一律顯示健康\n\nSee merge request ucl/officialwebsites/cloudedleopard!38",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "637ccac5",
+          "date": "2026-11-04",
+          "message": "fix(report): 判讀只回報有公開來源的發現，不再一律回傳健康",
+          "body": "沒有比對到判定標準的報告也會回傳「健康」，真實報告中有 8,522 份沒有任何項目比對到標準。\n改成只回報血糖、血脂、eGFR <60、尿蛋白陽性等有來源的發現；沒有發現就回空字串，前端不顯示。\n肝功能、肌酸酐、尿蛋白 +/-、eGFR 60–81.98、亞健康風險找不到來源，不再判讀。\n網站移除風險區塊並附上來源，整體狀態的「健康」改為「全部正常」。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "8fa85098",
+          "date": "2026-11-04",
+          "message": "fix(scripts): 補尿蛋白陽性的實際寫法，避免一律算正常",
+          "body": "subhealth_chk 6226 第 2 級只認 +、Pos 等寫法，實際資料是 1+ (Pos)、\n2+ (Pos)，比對不到就記 0。正式庫有 118 筆陽性（117 份報告、52 人）。\n新增標準列並清掉受影響的快取。\n\n腳本要等不再判讀 subhealth_rel 風險的改動部署後才能執行，否則會讓\n10 條找不到出處的尿蛋白風險規則開始作用。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "ae94495f",
+          "date": "2026-11-04",
+          "message": "fix(scripts): 審核帳號改用真實檢驗代碼，避免判讀一律顯示健康 [skip ci]",
+          "body": "測試資料把代碼寫成 GLU、CHO 等，比對不到 subhealth_chk，判讀一律算成健康。\nALT、AST 品名改用「轉胺酵素」：ChkName 是 varchar，「酶」字會存成問號。\n正式庫的 playreview 已於 2026-11-04 手動更新，這裡同步腳本，避免重跑後還原。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "3a39c3b2",
+          "date": "2026-11-04",
+          "message": "feat: 新增 /app/ App 下載頁，依手機系統轉到對應商店",
+          "body": "櫃檯看板的 QR Code 固定指向這頁，Android 轉 Google Play、iPhone 轉 App Store，\n電腦或無法判斷時顯示下載按鈕。用靜態檔不走 Vue，掃碼後開得快。\nApp Store 尚未上架，IOS_URL 留空時 iPhone 不轉址、顯示即將推出；上架後填一行即可，看板不用重印。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "1112f2dc",
+          "date": "2026-11-05",
+          "message": "合併 MR !41: feat(report): 判讀結果附依據與引用來源，並修正部署帶上舊檔",
+          "body": "feat(report): 判讀結果附依據與引用來源，並修正部署帶上舊檔\n\nSee merge request ucl/officialwebsites/cloudedleopard!41",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "39080c1a",
+          "date": "2026-11-10",
+          "message": "fix(member): 刪除帳號保留天數改為 29 天，符合「30 天內永久刪除」",
+          "body": "App 確認框與隱私權政策都寫 30 天內刪除，但清除排程每 6 小時才檢查一次，\n保留 30 天會在第 30 天之後才清。改成 29 天，並把隱私權政策 11.5 的用語對齊。\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "784f605f",
+          "date": "2026-11-10",
+          "message": "feat(member): 會員可在 App 內刪除帳號，30 天後自動清除（App Store 準則 5.1.1(v)）",
+          "body": "- POST /api/Member/delete-account：驗證密碼後只標記（AccountDeletionRequests），\n  關閉同意上傳、撤銷全部續期憑證、移除推播裝置；重複呼叫回成功、不重設申請時間\n- 待刪除帳號登入時回「此帳號已申請刪除」（密碼正確才告知）\n- AccountDeletionPurger：隨網站啟動的背景工作，申請滿 30 天後刪雲端報告、清空個人資料；\n  同一身分證還掛在別的帳號上時不刪報告\n- 審核帳號 playreview 受保護：回成功但不變更\n- 狀態不用 IsDisable：一般會員的 IsDisable='0' 不代表停用\n- 隱私權政策 11.5 改寫；維運手冊加查詢與復原 SOP\n- 部署前要先在 uclw2w 執行 backend/Scripts/12_create_account_deletion_requests.sql\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "02f26f29",
+          "date": "2026-11-17",
+          "message": "合併 MR !45: docs: 慢性病風險試算文件與維運指引",
+          "body": "docs: 慢性病風險試算文件與維運指引\n\nSee merge request ucl/officialwebsites/cloudedleopard!45",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "a68d27d1",
+          "date": "2026-11-17",
+          "message": "docs: 新增慢性病風險試算文件；維運手冊、資料庫說明與 CLAUDE.md 加指引 [skip ci]",
+          "body": "- docs/慢性病風險試算.md：功能、架構、設定、使用紀錄、故障排除、國健署 API 摘要、待辦\n- 維運手冊：國健署帳密位置、失敗時先查 ChronicRiskLogs；維運紀錄補 2026-11-17 建表\n- 資料庫結構說明：新增 ChronicRiskLogs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "6c74028a",
+          "date": "2026-11-17",
+          "message": "test(chronic-risk): 整合測試走完整後端；隱私權政策補慢性病風險試算",
+          "body": "- ChronicRiskEndpointTests 把後端跑起來打 /api/ChronicRisk：路由、JWT、DI、JSON 格式；\n  設 HPA_RISK_ACCOUNT／HPA_RISK_PASSWORD 時另實打國健署\n- 隱私權政策 4.4：試算數值傳送國健署計算、本站不保存\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8e3ca539",
+          "date": "2026-11-17",
+          "message": "feat(health-assistant): 健康小幫手加入十年慢性病風險試算（國健署模型）",
+          "body": "- 後端 ChronicRiskController 代為呼叫國健署 Web API allmodel，原值回傳不分級\n- 僅登入的一般會員可試算，頁面其餘功能維持免登入\n- 帶入會員性別年齡與最近一次報告的血糖血脂\n- 已有病史的項目不顯示風險值；35–70 歲以外加註並拿掉同齡平均\n- ChronicRiskLogs 只記使用紀錄（不存健康數值），並限制每位會員每日次數\n- 帳密由 ChronicRisk:Account／Password 設定，未設定時回 503\n\n部署前需在 uclw2w 執行 backend/Scripts/13_create_chronic_risk_logs.sql\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "33603ab3",
+          "date": "2026-11-20",
+          "message": "feat(register): 註冊頁說明為什麼需要身分證字號（App Store 準則 5.1.1(v)）",
+          "body": "iOS build 1.0.0 (4) 於 2026-11-19 被退：註冊必填身分證字號，Apple 認為與核心功能無關。\n報告是以身分證字號比對的，沒有它帳號裡不會有任何報告，所以維持必填，\n在欄位下方說明用途。註冊頁在 App 內以網頁開啟，審核員看得到。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "48cf6ef2",
+          "date": "2026-11-23",
+          "message": "feat(app): 下載頁填上 App Store 連結（iOS 版 2026-11-23 過審）",
+          "body": "iPhone 掃櫃檯 QR 會直接轉到 App Store，不再顯示「即將推出」。\n要等 App Store 商店頁上線後才合併，否則連結會是 404。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "40379c39",
+          "date": "2026-11-24",
+          "message": "合併 MR !47: feat(app): 下載頁填上 App Store 連結",
+          "body": "feat(app): 下載頁填上 App Store 連結\n\nSee merge request ucl/officialwebsites/cloudedleopard!47",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "518d517e",
+          "date": "2026-11-26",
+          "message": "chore: uclw2w 盤點腳本",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "bf3534ad",
+          "date": "2026-11-26",
+          "message": "docs: uclw2w 資料表收斂計畫與盤點清單",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7472521a",
+          "date": "2026-11-30",
+          "message": "docs: sa 問題單改已修（11-17）並列收尾；todo 加 M7 剩餘兩項 [skip ci]",
+          "body": "2026-11-30 查正式機：sa 已停用、uclcloud_api／data2cloud 權限符合建議，\n後端與 Data2Cloud 已不用 sa；但 192.168.169.53（UCL18603）仍持續用 sa 登入。\ntodo 高優先級加上登入次數限制、JWT 金鑰移出（里程碑 M7）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1c5f9266",
+          "date": "2026-12-01",
+          "message": "合併 MR !50: feat: 註冊頁可用居留證號註冊，並接受檢驗所建檔用的手機號碼",
+          "body": "feat: 註冊頁可用居留證號註冊，並接受檢驗所建檔用的手機號碼\n\nSee merge request ucl/officialwebsites/cloudedleopard!50",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "2c63a9fa",
+          "date": "2026-12-01",
+          "message": "docs: 會員中心與隱私權政策的文字補上居留證號",
+          "body": "- 會員中心：身分證字號欄位標題與「不可修改」提示\n- 隱私權政策：蒐集的基本資料、不傳送給國健署的項目、App 遮罩說明；最後更新日改為 2026-12-01\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8551abea",
+          "date": "2026-12-01",
+          "message": "feat: 註冊頁可用居留證號註冊",
+          "body": "格式檢查加入新式（1 英文字母 + 8/9 + 8 位數字）與舊式（2 英文字母、第二碼 A–D + 8 位數字）\n居留證號；欄位標題、提示、說明、錯誤訊息改為「身分證字號／居留證號」。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "6b44c364",
+          "date": "2026-12-01",
+          "message": "fix: 註冊頁畫面文字不提手機號碼（保留為不公開的用法）",
+          "body": "錯誤訊息與欄位說明改回只講身分證字號；格式檢查仍接受 09 開頭 10 碼手機。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "ff72a6de",
+          "date": "2026-12-01",
+          "message": "feat: 註冊頁的身分證字號欄位可填檢驗所建檔用的手機號碼",
+          "body": "有些檢驗所沒有留客戶的身分證字號，是把手機號碼建在 LIS 的身分證欄位。\n報告是用該欄位與會員註冊值字串相等去對的，這些客戶要用同一支手機號碼\n註冊才看得到報告，但註冊頁只收本國身分證格式，註冊不了。\n\n- 格式檢查放寬為「身分證字號」或「09 開頭 10 碼手機」\n- 送出前統一去掉空白、連字號並轉大寫（原本送出的是使用者原始輸入）\n- 欄位說明補一句手機號碼的情況；maxlength 10 → 15 以容納帶連字號的輸入\n\n後端 IsValidIdCard 本來就收 5–15 碼英數字，不用改。App 的註冊是開這一頁，\n不用改版送審。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
           "tags": []
         }
       ],
@@ -34623,517 +35390,6 @@
           "message": "修正：有人靜音或進出會議時，所有畫面（含分享的螢幕）會被重掛而黑一下",
           "body": "原本每次清單更新都把每一格的影像與聲音先卸下再掛上，卸下時 srcObject 被清空。\n改成軌道物件沒換就不動。\n\n11/30 業務月會回報分部分享時畫面一陣子黑一下；本機重現：別人靜音、開關鏡頭、\n進出會議時，觀看端的分享畫面修正前被清空 1～4 次，修正後 0 次。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "錯誤修正",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
-      "name": "OfficialWebsites\\uclcloud",
-      "totalCommits": 63,
-      "commits": [
-        {
-          "hash": "a8d8d68f",
-          "date": "2026-10-01",
-          "message": "docs: 新增檢驗雲存摺 App 規劃",
-          "body": "給一般會員的 Flutter 報告查詢 App 規劃定案（2026-10-01）：\n- 定位 B2C、MVP 功能列表、Android 先上\n- 後端擴充：報告 API 修 IDOR、refresh token、推播、刪除雲端報告／帳號\n- 推播只在 08:00–21:00 發送、保留雲端上傳同意選項、檢驗所四字簡稱規則\n- 里程碑 M0–M5 與驗收標準、上架準備清單、待確認事項\n\nCLAUDE.md 加上指向規劃文件的段落。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "08292bb0",
-          "date": "2026-10-01",
-          "message": "docs: 更新專案本機路徑為 D:\\Gitlab\\OfficialWebsites\\uclcloud",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "6617be65",
-          "date": "2026-10-02",
-          "message": "docs: 列出檢驗雲與 Data2Cloud 以 sa 連線資料庫的問題 [skip ci]",
-          "body": "2026-10-02 查證：uclw2w 上檢驗雲豹後端（156.223）與 Data2Cloud（56.231）都用 sa，\n公司官網則用低權限的 uclWebsite。文件記錄現況、風險（對外服務＋sa、固定金鑰加密\n等於密碼在 repo、git 歷史已有）、建議修法（各建專用帳號、帳密移出 repo、改 sa 密碼）\n與查證 SQL。Data2Cloud 會建實體暫存表，低權限帳號需建表權限或改用 # 暫存表。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5667b025",
-          "date": "2026-10-02",
-          "message": "test: 報告測試其餘 UserList 也明確指定 Id，修正 CI 偶發 cannot be tracked",
-          "body": "MR !12 修了一部分，GetReportDetail_WithAgeCalculationEdgeCases 與 complex 那組\n還是用 InMemory 自動配號，偶爾撞到 seed 的 Id，CI 報\n「UserList cannot be tracked」（2026-10-02 pipeline #1910 又遇到一次）。\n改用 9101–9103、9201–9203，不與 seed（1–4）及其他測試（9001–9017）重疊。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b3f84efb",
-          "date": "2026-10-02",
-          "message": "chore: 正式環境的 Firebase 憑證路徑指向 uclit 家目錄",
-          "body": "正式機的服務以 uclit 身分執行，/var/www 屬 root、改 systemd 要 sudo 密碼，\n所以金鑰改放 /home/uclit/secrets/firebase-sa.json（目錄 700、檔案 600），\n路徑寫在 appsettings.Production.json。路徑不是機密；金鑰本身不進 repo，\n不在部署目錄內，CI 部署不會覆蓋。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "aced6a0c",
-          "date": "2026-10-02",
-          "message": "feat: 新報告推播（裝置登記、掃描佇列、FCM 發送）",
-          "body": "照「檢驗雲存摺 App 規劃」C/D 節實作，Firebase 憑證還沒拿到也能先上：\n\n- UserDevices：App 登入後 PUT api/Device/push-token 依 DeviceId 登記 FCM token，\n  登出 DELETE 移除；換帳號登入整筆改掛新帳號\n- ReportNotificationScanner（BackgroundService，每 30 分鐘）：\n  偵測掃 Memhealth_main.Id > 水位，依（會員, 報告）登記到 ReportNotifications；\n  同一張單的項目分批進來只登記一次；CheckDate 超過 14 天視為補傳、標 skipped 不推\n- 發送只在台灣時間 08:00–21:00，時窗外偵測到的留 pending 等下一個時窗內的 tick；\n  同一會員同一輪多份合成一則；推播文字不放健康內容；沒裝置的標 no_device 不留\n- FcmPushSender：FirebaseAdmin，Firebase:CredentialPath 沒設或檔案不存在時 no-op，\n  pending 會被標 failed 而不是累積到設定好那天一次轟出去；FCM 回 Unregistered 就刪裝置\n- POST api/internal/notifications/scan（X-Internal-Api-Key）供人工補跑；沒設 key 端點不存在\n- Testing 環境不啟動排程；Notifications:Enabled 可整個關掉\n\n部署前先在 uclw2w 跑 backend/Scripts/06_create_push_notification_tables.sql\n（建三張表、Memhealth_main.Id 索引，水位從現在的 MAX(Id) 起算）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "de5601c0",
-          "date": "2026-10-02",
-          "message": "feat: 報告 API 補存摺 App 需要的欄位（歷次參考區間、項目數、檢驗所簡稱）",
-          "body": "item-detail 的 HistoricalData 每一點帶當次的 LBound/UBound/LDangerous/UDangerous/Abnormal。\n參考區間會隨檢驗所、儀器、年齡調整，趨勢圖不能拿「現在這份」的區間去重判歷次\n（賴主任 2026-10-02 回饋）。\n\nlist 每份報告帶 ItemCount / AbnormalCount / SignificantCount / LabShortName：\n- 異常判讀抽成 Utils/AbnormalFlags（H/HH/L/LL/A 算異常、S 算差異顯著），與 App 端規則相同\n- LabShortName 取 UserList.AliasName，沒設定時為 null，前端退回全名\n- 拿掉原本的 TOP 500：項目數要算得準，截在中間會讓最後一份報告的項目數變少\n\n純新增欄位，網站前端不受影響。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "3e3c1195",
-          "date": "2026-10-02",
-          "message": "docs: 隱私權政策補檢驗雲存摺 App 段落與資料刪除方式",
-          "body": "- 新增「十一、行動應用程式」：App 額外蒐集的推播識別碼與裝置資料、推播只在 08–21 發且不含健康內容、報告不落地手機、Firebase Cloud Messaging 第三方說明\n- 新增資料刪除方式（錨點 #data-deletion，給 Play 資料安全表單用）：自助刪雲端報告、停止上傳、來信申請刪帳號；註明刪的是雲端副本、檢驗所原始紀錄依法保存\n- 蒐集項目補身分證字號與推播識別碼\n- 營運主體比照服務條款改為大安聯合醫事檢驗所（原寫聯合生技股份有限公司），最後更新改 2026-10-02\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "cbdd7546",
-          "date": "2026-10-02",
-          "message": "feat: 會員中心新增「刪除雲端報告」",
-          "body": "一般會員中心（有填身分證者）多一張「雲端報告管理」卡片，按下後在對話框說明\n後果（全部刪除、無法復原、同時停止上傳、帳號保留、檢驗所原始報告不受影響、\n重新開啟上傳會補回），輸入登入密碼並勾選確認才能送出；成功後重抓會員資料，\n讓「雲端上傳」狀態同步變成未同意。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "d7c8f534",
-          "date": "2026-10-02",
-          "message": "feat: 會員可自行刪除雲端檢驗報告",
-          "body": "新增 POST /api/report/delete-all：一般會員再輸入一次密碼後，刪除自己在\n檢驗雲的全部報告（Memhealth_main、OPDSubhealth），並同時把 Ifupload 設為 0。\n\n- 依 Person_ID 以 SQL 整批刪除，與報告列表的查詢條件一致；不用 EF Remove，\n  因為 DbContext 把 Memhealth_main 主鍵設成 UclChkPri_ID，會誤刪同單號的他人資料\n- 一定要關閉上傳：Data2Cloud 01:00 補傳模式會把 7 天內登入、ifUpload=1 的會員\n  歷史報告補回來；之後會員重新開啟上傳，歷史報告會被補回（預期行為）\n- 帳號保留、可繼續登入；分部 LIS 原始紀錄不受影響\n- 稽核紀錄寫入新表 ReportDeletionLogs（不存身分證與報告內容）\n  部署前需在 uclw2w 執行 backend/Scripts/05_create_report_deletion_logs.sql\n- 密碼比對抽成 Utils/PasswordVerifier，規則與登入相同（BCrypt → 舊 BCrypt → 舊明文）\n\n測試：端點的身分與密碼把關（Moq），以及刪除 SQL 在本機 LocalDB 上實跑，\n確認另一位會員同單號的報告不會被刪到（CI 無 LocalDB，該項跳過）。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "0f900563",
-          "date": "2026-10-02",
-          "message": "docs: 刪除帳號不可沿用 IsDisable=0 標記，改設 DeletedAt",
-          "body": "正式庫有報告的一般會員 1,830 人中 1,702 人 IsDisable=0（舊註冊流程寫入），\n皆為正常使用中帳號。原規劃以 IsDisable=0 表示已刪除、並在報告查詢與登入擋 IsDisable=0，\n會讓這些會員全部看不到報告。改為新增 DeletedAt 欄位，並取消「一般會員登入檢查 IsDisable」的小修。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "84fdcc2e",
-          "date": "2026-10-02",
-          "message": "合併 MR !12: test: 報告測試明確指定 Id，修正 CI 不穩定",
-          "body": "test: 報告測試明確指定 Id，修正 CI 不穩定\n\nSee merge request ucl/officialwebsites/cloudedleopard!12",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "62965d60",
-          "date": "2026-10-02",
-          "message": "test: 報告測試的 UserList/GGoodsKind 明確指定 Id，修正 CI 不穩定",
-          "body": "測試中新增的 UserList 與 GGoodsKind 未指定 Id，由 InMemory 自動產生，\n在 CI 上偶發與已追蹤的種子資料 Id 衝突（pipeline #1897 重跑時\nGetTestItemDetail_WithNonNumericValues、GetReportDetail_WithMultipleCategories 失敗）。\n改為明確指定 9001 起的 UserList Id 與 9501 起的 GGoodsKind Id。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "39ed0180",
-          "date": "2026-10-02",
-          "message": "docs: 新增檢驗雲存摺 App 賴主任回饋整理",
-          "body": "賴主任看過企劃示意頁後提出三點：報告存 PDF、參考區間變動時的趨勢圖、\n顯示項目範圍。逐點對照規劃與程式碼，並列出待辦與負責階段。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "48f2de03",
-          "date": "2026-10-02",
-          "message": "feat: 登入續期（refresh token），App 30 天、網站 7 天免重新登入",
-          "body": "登入憑證（JWT）維持 30 分鐘，另發續期憑證無感換發，App 不必每半小時重登。\n\n後端\n- 新表 UserRefreshTokens（Scripts/04_create_user_refresh_tokens.sql，部署前需先執行）\n  只存 SHA-256 雜湊；App 憑證綁定裝置\n- RefreshTokenService：簽發、輪替、撤銷\n  - 每次續期換發新的一組並撤銷舊的\n  - 輪替掉的舊憑證超過 60 秒又被使用 → 視為外洩，撤銷該會員全部憑證\n    （60 秒內視為多分頁競態；登出撤銷的憑證再用只回無效，不連坐其他登入）\n  - 續期時重新檢查帳號：檢驗所待審/停用不可續期，規則與登入一致\n- 登入與註冊：ClientType=app 時續期憑證放回應內容；網站寫入 HttpOnly、Secure、\n  SameSite=Strict、Path=/api/Auth 的 cookie，JavaScript 讀不到\n  簽發失敗（例如資料表尚未建立）不影響登入\n- POST api/Auth/refresh、api/Auth/logout、api/Auth/logout-all\n- 改密碼撤銷其他裝置、目前瀏覽器換發新憑證；重設密碼撤銷全部\n\n前端\n- API 遇到 401 先續期一次並重送原請求，失敗才導回登入頁；同時多個 401 只續期一次\n- 路由守衛發現登入憑證過期時先嘗試續期\n- 登出時通知後端撤銷續期憑證並清除 cookie\n\n測試：後端新增 32 個（服務與完整流程），前端新增 5 個\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "6da26c1c",
-          "date": "2026-10-02",
-          "message": "fix: 報告查詢改以登入身分驗證，修補可查他人報告的漏洞",
-          "body": "報告列表、明細、項目詳解三支 API 原本沒有授權（[Authorize] 被註解），\n且以 query string 的 memId/personId/pid（Base64 身分證）決定查誰，\n知道他人身分證即可查到其報告。\n\n後端\n- 三支端點加 [Authorize]，改由 JWT 解析登入者，取其 Memid 與身分證查詢；\n  query string 的 memId/personId/pid 保留為可選參數但一律忽略（相容舊連結）\n- 檢驗所帳號或無身分證的會員回 403；登入者不存在回 401\n- JWT 新增 uid claim（UserList.Id）；舊 token 以 userId（Memid）回退解析\n\n前端\n- 報告網址與 API 呼叫不再帶會員編號與 Base64 身分證（含舊 ASP 轉址）\n- API 帶 token 卻收到 401 時清除登入資訊並導回登入頁\n- 登入頁支援 redirect 參數，重新登入後回到原頁，並提示登入逾時\n\n測試\n- 改寫 14 個測舊行為的測試；新增未登入 401、檢驗所 403、\n  帶他人身分證查他人報告 404、本人可查、舊 token 相容等測試\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "a91dc33d",
-          "date": "2026-10-02",
-          "message": "fix: 修正會員服務條款營運主體為大安聯合醫事檢驗所",
-          "body": "經濟部商工登記查無「聯合檢驗雲股份有限公司」，服務條款簽約主體寫錯。\n改為與聯絡資訊一致的「大安聯合醫事檢驗所」，簡稱「本公司」統一改為「本所」，\n最後更新日期改為 2026年10月2日。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "43b4bf2a",
-          "date": "2026-10-02",
-          "message": "docs: 檢驗報告傳入檢驗雲文件更新當日上傳排程",
-          "body": "- 新增 15/18/21 當日上傳排程（\\內部排程\\檢驗雲當日上傳）與 log 位置\n- 修正：01:00 正常模式是逐項上傳，不是整張單審完才傳\n- 修正部署路徑錯字 Schdeule → Schedule；記錄舊 V2 排程現況\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "cd4c6d45",
-          "date": "2026-10-02",
-          "message": "docs: 規劃新增原始報告功能（F17）",
-          "body": "會員可在檢驗雲看到檢驗所正式核發的報告版面：\n- 來源為各分部 HCLABx pat_resulth.htmlContent（網路報告查詢用的報告 HTML）\n- 由 Data2Cloud 同步時一併帶上雲端、清理成自足 HTML，存新表 ReportOriginals\n- 檢驗雲 API 以登入身分查詢，Web/App 於 sandbox iframe / 關閉 JS 的 WebView 顯示\n- 台北先做 POC，再推到其他分部；之後可直接轉 PDF（F14）\n- 刪除雲端報告一併刪除 ReportOriginals\n- 風險補記：LISWeb PrintReport/LT274Pdf 為 AllowAnonymous，token 可推算\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "b04b6065",
-          "date": "2026-10-03",
-          "message": "docs: 新增檢驗雲存摺 2.0 候選功能清單 [skip ci]",
-          "body": "1.0 送審後把後續功能用「打不打 P1 註冊量／P2 留存／P3 分部覆蓋」重新篩過：\nA 通知補完（Email 給沒裝 App 的人、未讀提醒、生物辨識）、B 進人（App 內註冊、\n櫃檯 QR、其他分部原始報告）、C 內容（歷史 PDF 補齊、家人帳號、常規項目摺疊）、\nD 送審前技術債；另列不建議放 2.0 的項目、可量化目標與建議開工順序。\n是否開 2.0 尚未決定，App 可能停在 1.0；App 規劃文件加上指向本文的註記。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "78cb7895",
-          "date": "2026-10-03",
-          "message": "docs: 原始報告 F17 專節改成實際上線的做法 [skip ci]",
-          "body": "- 標註 2026-10-03 上線（台北＋四個分部），Data2Cloud 端細節改連 Data2Cloud docs/9. 原始報告 PDF.md\n- 流程改成 --report-pdf sync 依 missing 撈單、AORD 與單號回收檢查、各分部 LISWeb\n- missing 端點補 oldest／personId 參數與 MinCheckDate\n- 金鑰位置改成 secrets 檔；分階段與待確認更新現況\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "a1d970b0",
-          "date": "2026-10-03",
-          "message": "docs: 帳號與金鑰清單的本機路徑改為 D:\\Private\\uclcloud-app\\ [skip ci]",
-          "body": "D:\\Private 依 App 分資料夾，避免與離心機配平的檔案混在一起。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9844df4d",
-          "date": "2026-10-03",
-          "message": "fix: 對外名稱改用「檢驗雲」，隱私權政策與 SEO 不再出現內部名稱「檢驗雲豹」",
-          "body": "隱私權政策第十一節（App 段落）改為「檢驗雲網站」；SEO 的 og:site_name、\n預設標題與描述改為「聯合檢驗雲」，跟 index.html 的網站標題一致。\n「檢驗雲豹」是內部名稱，Google Play 商店資訊與 App 畫面同步改掉。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "e91ccd48",
-          "date": "2026-10-03",
-          "message": "docs: 檢驗雲存摺 App 帳號與金鑰清單，並記錄 Firebase 備援擁有者擱置的決定 [skip ci]",
-          "body": "列出 Play 開發者帳號、上傳金鑰、Play App Signing、Firebase 專案與服務帳號、\ngoogle-services.json、審核測試帳號各自在哪、誰保管、備援狀態；不含任何密碼。\nFirebase 目前只有一個擁有者，2026-10-03 決定先擱置，寫明風險、何時回頭補與暫時緩解。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e364404a",
-          "date": "2026-10-03",
-          "message": "feat: 原始報告 PDF 待產清單加 2021 下限、最舊優先與指定會員",
-          "body": "補歷史用。missing 端點：\n- days=0 表示不限天數，但一律不早於 ReportPdf:MinCheckDate（預設 2021-01-01，\n  與 ReportHtmlSync 相同）。2021 以前分部 Oracle 已封存，而且單號每 10 年回收、\n  2016 的單號跟 2026 一樣，拿舊單號去 LISWeb 會產到別人的新報告\n- oldest=true 從等最久的開始列，Data2Cloud 用來做混合制撈單（新的優先、留額度給舊的）\n- personId 只列某個人的，先替特定會員整批開通\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "3f2130cc",
-          "date": "2026-10-03",
-          "message": "chore: Google Play 審核用測試會員與虛構報告的建立腳本（script 07）",
-          "body": "Play Console「應用程式存取權」要給審核員一組能登入的帳號。腳本在 uclw2w 建\nUserLevel=1 的 playreview 會員（身分證第二碼用 0，不會撞到真人），並寫入四份\n與 App 示範模式同一組的虛構報告，掛在大安聯合底下；可重複執行，審核員按了\n「刪除雲端報告」後重跑即可復原。密碼雜湊不進 repo，執行前自行代入。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d795db8d",
-          "date": "2026-10-03",
-          "message": "docs: 原始報告 F17 專節改成定案的 LISWeb 產 PDF 方案 [skip ci]",
-          "body": "原本寫的是「HTML 經 Data2Cloud 帶上雲、建 ReportOriginals 表、Playwright 轉 PDF」，\n2026-10-02 已改為 Data2Cloud 向 lisweb2 LT274Pdf 取 PDF、存 156.223 檔案、\nApp 經後端下載（issue #1、MR !21）。本次同步文件：\n\n- F17 與 F14 合併成同一件，功能列表與刪除機制表一併更新\n- 端點表、選擇理由、安全設計照 issue #1 與 MR !21\n- 新增「調查過的其他來源」：HCLABx pat_resulth、新版 webreport（含台北主機\n  56.227:8080 與其內網 PDF 端點，列為備案）、舊版 hclab2 其實是代理轉呼叫新版\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "21699e01",
-          "date": "2026-10-03",
-          "message": "chore: 正式機機密設定改讀 /home/uclit/secrets/uclcloud-secrets.json",
-          "body": "上傳金鑰這類機密不進 repo，也不想每次都要 sudo 改 systemd。後端多讀一個放在\n服務帳號家目錄的 JSON（optional），uclit 自己就能建、CI 部署不會覆蓋。\n開發機沒有這個檔，照常跳過。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "c248b3bc",
-          "date": "2026-10-03",
-          "message": "feat: 原始報告 PDF 的存放與 API（issue #1 後端）",
-          "body": "會員在 App 看檢驗所正式版面的報告。PDF 由 Data2Cloud 在內網向 LISWeb 取得後\n經內部端點上傳，存成 156.223 上的檔案（網站目錄外），不進 SQL Express。\n\n- ReportPdfStore：路徑 {SHA256(身分證)}/{檢驗所}_{yyyyMMdd}_{單號}.pdf。\n  單號每 10 年回收重用、各分部各自編號，所以不能只用單號；身分證那段只從\n  登入者本人取，授權寫錯也只讀得到自己的資料夾。單號、檢驗所代碼只收路徑安全\n  字元，組出來的路徑再驗一次在根目錄下。先寫暫存檔再改名，重傳覆蓋\n- POST/PUT api/internal/report-pdfs（X-Internal-Api-Key＝ReportPdf:UploadKey）：\n  missing 列出雲端有資料但沒 PDF 的報告；上傳只收雲端真的有的（身分證＋單號）、\n  檢查 %PDF- 檔頭與大小上限。金鑰沒設端點不存在\n- GET api/report/pdf/{單號}（登入）：回本人的 PDF；列表與明細多 HasPdf\n- 刪除雲端報告時一併刪該會員的 PDF 資料夾（DB 交易成功後才刪檔）\n- ReportPdf:RootPath 空＝功能關閉；正式機設 /home/uclit/report-pdfs，\n  UploadKey 走環境變數 ReportPdf__UploadKey 不進 repo\n\n測試 14 個：路徑規則與路徑注入、金鑰把關、非 PDF／未知報告／超大檔拒收、\nmissing→上傳→下載來回、重傳覆蓋、只刪該會員、同單號不同人各拿各的（LocalDB）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "c3c0a450",
-          "date": "2026-10-03",
-          "message": "test: 會員測試不共用 EF 服務快取，根治 Register 偶發 cannot be tracked",
-          "body": "EF InMemory 的自動配號器被快取在共用的內部服務提供者裡，綁在「整個測試程序\n第一個要號碼的資料庫」上。只要別的測試類別先跑，MemberControllerTests 的\nRegister 新增會員就會配到 1～6 之間、跟種子資料撞號，回 500\n（實測：tracked=[5:testnophone, …, 5:admin, …]）。\n\n單獨跑會員測試一定過、與任何其他測試一起跑則穩定失敗 2～3 個，結果只取決於執行\n順序；過去在個別測試補明確 Id（MR !12、!17）只是改變誰先跑，問題一直都在。\n2026-10-03 master pipeline #1917–#1919 因此全數卡在 test-backend，相容性修正\n（!19）、隱私權政策（!16）都沒部署出去。\n\n修法：MemberControllerTests 的 DbContext 加 EnableServiceProviderCaching(false)，\n每個測試有自己的配號器。完整測試本機連跑 3 次全過（1126）。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d9681ff7",
-          "date": "2026-10-03",
-          "message": "合併 MR !7: docs: 新增檢驗雲存摺 App 規劃",
-          "body": "docs: 新增檢驗雲存摺 App 規劃\n\nSee merge request ucl/officialwebsites/cloudedleopard!7",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "fa5a4b91",
-          "date": "2026-10-03",
-          "message": "合併 MR !16: docs: 隱私權政策補檢驗雲存摺 App 段落與資料刪除方式",
-          "body": "docs: 隱私權政策補檢驗雲存摺 App 段落與資料刪除方式\n\nSee merge request ucl/officialwebsites/cloudedleopard!16",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "0c38a509",
-          "date": "2026-10-03",
-          "message": "fix: EF 指定 SQL Server 相容性層級 100，修推播發送每輪失敗",
-          "body": "正式庫 uclw2w 的相容性層級是 100（SQL Server 2008），EF Core 9 預設把\n「清單.Contains(欄位)」翻成 OPENJSON(...) WITH (... '$')，在層級 100 報\n「接近 '$' 之處的語法不正確」。2026-10-02 起推播的發送步驟每輪都失敗\n（偵測正常，20:35 的 22 份新報告卡在 pending）。\n\n- AddDbContext 加 UseCompatibilityLevel(100)，EF 改用 IN (@p0, @p1, ...)\n- 層級寫成 UclDbContext.SqlServerCompatibilityLevel 常數，測試共用\n- 同樣受影響、但被 try/catch 吃掉的：報告列表檢驗類別名稱\n  （ReportController.GetAllTestNamesForReports，失敗時回空字串）\n- 新增 LocalDB 測試：把測試庫設成層級 100，先證明不設定會丟同樣的 SqlException，\n  再用正式設定跑一次推播偵測＋發送（CI 無 LocalDB 跳過）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "e65672b7",
-          "date": "2026-10-03",
-          "message": "合併 MR !18: docs: 列出檢驗雲與 Data2Cloud 以 sa 連線資料庫的問題 [skip ci]",
-          "body": "docs: 列出檢驗雲與 Data2Cloud 以 sa 連線資料庫的問題 [skip ci]\n\nSee merge request ucl/officialwebsites/cloudedleopard!18",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "4b421db8",
-          "date": "2026-10-21",
-          "message": "docs: Scripts/10 清掉已上雲的套組母項列與醣化白蛋白中間值（草稿，未執行）",
-          "body": "Data2Cloud MR !5 之後只上傳 OD_ITEM_TYPE='U' 並排除 9238/9339，但既有髒資料後端只擋顯示沒刪。\nPart A 唯讀預覽；Part B 預設 @DryRun=1 只回報並 ROLLBACK，確認後改 0，連帶清受影響報告的 OPDSubhealth 快取。\n要在 Data2Cloud 新版部署後（2026-10-21 已部署）、使用者在場時執行。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "0f2356f8",
-          "date": "2026-10-21",
-          "message": "docs(privacy): 說明聯合生技受託開發維運並發行 iOS 版 App",
-          "body": "Apple 開發者組織帳號只收法人，大安聯合醫事檢驗所在鄧白氏登記為獨資而被拒，\niOS 版改以聯合生技股份有限公司名義申請。政策主體維持大安聯合（與 Google Play\n開發者名稱一致），補上兩者為委託關係：\n\n- 前言加一段：聯合生技受本所委託開發維運、於 App Store 發行 iOS 版，本所仍為蒐集者\n- 4.3 第三方服務提供商加「系統開發及維運服務商（聯合生技）」\n- 最後更新日改 2026-10-21\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "2ef9e51a",
-          "date": "2026-10-21",
-          "message": "fix: 推播一份報告一筆、報告明細照紙本順序並濾掉套組母項、亞健康算不出來不再回「健康」",
-          "body": "琦如 2026-10-19/20 實機測試＋陳明輝主任回饋，四件事：\n\n1. 推播「您有 43 份新的檢驗報告」：ReportNotificationService.DetectAsync 分組含 GoodsProvider，\n   但 Memhealth_main.goodsProvider 是每個項目的 testcode，一份 43 項就 43 筆通知；隔天補進的\n   套組母項又多推一次「2 份」。改成依（PersonId, UclChkPriId, Memid）一份一筆，去重也不看 testcode。\n   Scripts/08 把 UX_ReportNotifications_Report 改成不含 GoodsProvider，並把既有重複列收成一筆。\n2. 報告明細順序與紙本一致：Data2Cloud 照 LIS 紙本順序逐列寫入，Id 就是紙本順序。\n   GetReportDetail 改依 Id 排、類別依第一個項目出現位置排，不再 OrderBy(CategoryName)。\n3. 空白項目：套組母項（P801/P803…）名稱與數值都空，列表計數與明細都濾掉；\n   新資料由 Data2Cloud MR !5 不再上傳，這裡擋已經上雲的舊列。\n4. 「18 項異常卻顯示健康」：成人健檢判讀只拿血糖、血脂、肝腎功能、尿蛋白 10 項對亞健康標準，\n   和異常項目數是兩套標準。(a) 後端查不到會員／沒資料／例外時改回空字串，不再假裝「健康」；\n   (b) 網站判讀區加一段評估範圍說明，空字串顯示「無法評估」（灰）而非「健康」（綠）。\n   App 端同主題在 uclcloud-app 另一支 MR。\n\n另附 Scripts/09（尚未執行）：subhealth_chk 補 9005 飯前血糖（大安/聯合/高雄/新竹共 46 份 2026 報告）\n與 9615 肌酸酐（新竹全部）的標準，並清 OPDSubhealth 快取。跑了之後網站上這些報告的判讀會改變，\n先知會陳主任再執行；9540 定量尿蛋白門檻待主任決定。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "cb908104",
-          "date": "2026-10-22",
-          "message": "fix: FCM Android 通知明確給 event_time，不再送 0001-01-01 讓鎖定畫面顯示「2032 年」",
-          "body": "琦如 2026-10-19 實機（Android 13，小米）鎖定畫面的推播標頭顯示「檢驗雲存摺 • 2032 年」。\n根因：FirebaseAdmin .NET 的 AndroidNotification.EventTimestamp 是非 nullable 的 DateTime，\n沒設值也會序列化成 event_time=\"0001-01-01T00:00:00Z\"（實測 3.7.0），Android 把它當通知的\nwhen，OEM 鎖定畫面格式化出荒謬年份。App 端與後端都沒碰時間欄位，所以之前查不到來源。\n改為送出時 EventTimestamp = DateTime.UtcNow，通知時間＝送達時間。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "33e427d6",
-          "date": "2026-10-22",
-          "message": "feat(report): 明細依紙本順序 SortSeq 排，Id 只當退路",
-          "body": "陳主任回饋明細順序與紙本不同。上一版改依 Memhealth_main.Id 排的前提「Data2Cloud 照紙本\n順序寫入」不成立：上傳 SQL 照開單欄位排、補傳模式還不保序，而紙本順序只有 LISWeb LT274\n算得出來（自訂範本、套餐展開、檢驗群組序）。改由 Data2Cloud 問 LISWeb 一次寫回新欄位\nSortSeq（lisweb !1598、Data2Cloud !6），後端只負責照它排。\n\n- Memhealth_main 加 SortSeq int NULL（Scripts/11，含 filtered index 給 Data2Cloud 撈未排的）\n- 明細排序抽成 Utils/ReportItemOrder：SortSeq 在前、NULL 排最後、同序依 Id；類別分區塊保留，\n  區塊順序照第一個項目出現的位置\n- 測試：ReportItemOrderTests 四條（DbContext 以 UclChkPri_ID 當主鍵，記憶體 DB 放不進同報告第二列，\n  所以排序邏輯單獨驗）\n\n⚠️ 部署順序：先在正式庫跑 Scripts/11，再 merge 本 MR（EF 會 SELECT SortSeq，欄位不在明細會 500）。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "c9595a8f",
-          "date": "2026-10-22",
-          "message": "fix: 亞健康實時判讀改用 AsNoTracking，不再被錯誤主鍵摺成只看一個項目",
-          "body": "正式機 log：「找到 33 筆檢驗項目 → 去重後剩餘 1 個 → 0 個標準 → 0000000000」。\nDbContext 把 Memhealth_main.UclChkPri_ID 當主鍵，同一份報告所有列同一個鍵，追蹤查詢的\nidentity resolution 把 33 列摺成第一列那個實體，判讀永遠只評估一個項目，所以不管標準表\n補不補，結果都是「健康」（OPDSubhealth 2025 筆快取裡 0000000000 佔絕大多數就是這個原因）。\n\n- CalculateHealthStatusFromTestData 的報告列查詢加 AsNoTracking，並跳過套組母項空白列與\n  9238/9339 中間值（與明細共用 ReportItemFilter）\n- 檢驗日期查詢原本用會員 Memid 篩 Memhealth_main.Memid（那欄是檢驗所），永遠查不到而用今天；改掉\n- 趨勢的同名項目查詢同樣加 AsNoTracking\n- 沒加單元測試：記憶體 DB 同一主鍵放不進第二列，模擬不了摺疊；以正式機 log 與陳主任\n  6101478001 的判讀結果驗證\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "77c12489",
-          "date": "2026-10-22",
-          "message": "fix: 報告列表與明細排除醣化白蛋白中間值 9238/9339，不刪資料改由 API 過濾",
-          "body": "陳主任回饋明細出現重複的白蛋白：9238 Albumin (BCP)、9339 Glycated Albumin 是算醣化白蛋白的\n中間值（無參考區間，紙本不印），Data2Cloud 2026-10-21 起已不再上傳，但之前上雲的舊列還在。\n原本打算用 Scripts/10 刪庫（DryRun 實測 1350 筆、632 份報告），改為後端過濾、資料保留：\n- 新增 ReportItemFilter 集中排除代碼，清單對應 Data2Cloud 的 excludeTestCodes\n- 報告列表 SQL 與明細 LINQ 各加一條排除，與既有的套組母項空白列過濾並列\n- Scripts/10 標記為不執行，留作日後真要清庫的起點\n- 測試：只含 9238 的報告明細不會出現任何項目\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "f0e2d974",
-          "date": "2026-10-22",
-          "message": "feat(push): iOS 推播補 APNs 聲音與優先權",
-          "body": "FCM 送到 iOS 只映射 title/body 成 alert，sound 要在 ApnsConfig 自己給，\n否則 iPhone 收到是無聲通知；apns-priority 10 立即送達。Android 行為不變。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "616c487b",
-          "date": "2026-11-04",
-          "message": "feat(report): eGFR 60–89 於 65 歲以上加註，ALT 落在參考區間內時說明採較嚴標準",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "a02a599e",
-          "date": "2026-11-04",
-          "message": "feat(report): 判讀改用報告原始值與公開標準，納入肝指數與 eGFR 60–89",
-          "body": "直接用報告的值判定，不再經過 subhealth_chk、subhealth_rel 與 OPDSubhealth 快取，\n也一併解決尿蛋白 1+ (Pos) 比對不到、舊代碼被忽略的問題。\nALT、AST 依 ACG 2017，AST 用各檢驗所參考上限的倍數；標籤改用貼近文獻的用語。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "b35b97b3",
-          "date": "2026-11-04",
-          "message": "feat(report): 判讀結果附依據與引用來源，並修正部署帶上舊檔",
-          "body": "App Store 準則 1.4.1 要求健康資訊附來源：API 新增 HealthFindings，\n每個判讀發現都帶判定依據與引用連結，網站顯示在結果下方。\n\n2026-11-04 部署曾帶上 repo 內的舊 dll，登入全壞但 pipeline 仍綠燈：\n- backend/publish、backend/obj 移出 repo，打包前先清空\n- 部署後驗證線上 commit 與 /api/Lab，失敗就紅燈\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "dafca376",
-          "date": "2026-11-04",
-          "message": "合併 MR !38: fix(scripts): 審核帳號改用真實檢驗代碼，避免判讀一律顯示健康",
-          "body": "fix(scripts): 審核帳號改用真實檢驗代碼，避免判讀一律顯示健康\n\nSee merge request ucl/officialwebsites/cloudedleopard!38",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "637ccac5",
-          "date": "2026-11-04",
-          "message": "fix(report): 判讀只回報有公開來源的發現，不再一律回傳健康",
-          "body": "沒有比對到判定標準的報告也會回傳「健康」，真實報告中有 8,522 份沒有任何項目比對到標準。\n改成只回報血糖、血脂、eGFR <60、尿蛋白陽性等有來源的發現；沒有發現就回空字串，前端不顯示。\n肝功能、肌酸酐、尿蛋白 +/-、eGFR 60–81.98、亞健康風險找不到來源，不再判讀。\n網站移除風險區塊並附上來源，整體狀態的「健康」改為「全部正常」。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "8fa85098",
-          "date": "2026-11-04",
-          "message": "fix(scripts): 補尿蛋白陽性的實際寫法，避免一律算正常",
-          "body": "subhealth_chk 6226 第 2 級只認 +、Pos 等寫法，實際資料是 1+ (Pos)、\n2+ (Pos)，比對不到就記 0。正式庫有 118 筆陽性（117 份報告、52 人）。\n新增標準列並清掉受影響的快取。\n\n腳本要等不再判讀 subhealth_rel 風險的改動部署後才能執行，否則會讓\n10 條找不到出處的尿蛋白風險規則開始作用。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "ae94495f",
-          "date": "2026-11-04",
-          "message": "fix(scripts): 審核帳號改用真實檢驗代碼，避免判讀一律顯示健康 [skip ci]",
-          "body": "測試資料把代碼寫成 GLU、CHO 等，比對不到 subhealth_chk，判讀一律算成健康。\nALT、AST 品名改用「轉胺酵素」：ChkName 是 varchar，「酶」字會存成問號。\n正式庫的 playreview 已於 2026-11-04 手動更新，這裡同步腳本，避免重跑後還原。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "3a39c3b2",
-          "date": "2026-11-04",
-          "message": "feat: 新增 /app/ App 下載頁，依手機系統轉到對應商店",
-          "body": "櫃檯看板的 QR Code 固定指向這頁，Android 轉 Google Play、iPhone 轉 App Store，\n電腦或無法判斷時顯示下載按鈕。用靜態檔不走 Vue，掃碼後開得快。\nApp Store 尚未上架，IOS_URL 留空時 iPhone 不轉址、顯示即將推出；上架後填一行即可，看板不用重印。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "1112f2dc",
-          "date": "2026-11-05",
-          "message": "合併 MR !41: feat(report): 判讀結果附依據與引用來源，並修正部署帶上舊檔",
-          "body": "feat(report): 判讀結果附依據與引用來源，並修正部署帶上舊檔\n\nSee merge request ucl/officialwebsites/cloudedleopard!41",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "39080c1a",
-          "date": "2026-11-10",
-          "message": "fix(member): 刪除帳號保留天數改為 29 天，符合「30 天內永久刪除」",
-          "body": "App 確認框與隱私權政策都寫 30 天內刪除，但清除排程每 6 小時才檢查一次，\n保留 30 天會在第 30 天之後才清。改成 29 天，並把隱私權政策 11.5 的用語對齊。\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "784f605f",
-          "date": "2026-11-10",
-          "message": "feat(member): 會員可在 App 內刪除帳號，30 天後自動清除（App Store 準則 5.1.1(v)）",
-          "body": "- POST /api/Member/delete-account：驗證密碼後只標記（AccountDeletionRequests），\n  關閉同意上傳、撤銷全部續期憑證、移除推播裝置；重複呼叫回成功、不重設申請時間\n- 待刪除帳號登入時回「此帳號已申請刪除」（密碼正確才告知）\n- AccountDeletionPurger：隨網站啟動的背景工作，申請滿 30 天後刪雲端報告、清空個人資料；\n  同一身分證還掛在別的帳號上時不刪報告\n- 審核帳號 playreview 受保護：回成功但不變更\n- 狀態不用 IsDisable：一般會員的 IsDisable='0' 不代表停用\n- 隱私權政策 11.5 改寫；維運手冊加查詢與復原 SOP\n- 部署前要先在 uclw2w 執行 backend/Scripts/12_create_account_deletion_requests.sql\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "02f26f29",
-          "date": "2026-11-17",
-          "message": "合併 MR !45: docs: 慢性病風險試算文件與維運指引",
-          "body": "docs: 慢性病風險試算文件與維運指引\n\nSee merge request ucl/officialwebsites/cloudedleopard!45",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "a68d27d1",
-          "date": "2026-11-17",
-          "message": "docs: 新增慢性病風險試算文件；維運手冊、資料庫說明與 CLAUDE.md 加指引 [skip ci]",
-          "body": "- docs/慢性病風險試算.md：功能、架構、設定、使用紀錄、故障排除、國健署 API 摘要、待辦\n- 維運手冊：國健署帳密位置、失敗時先查 ChronicRiskLogs；維運紀錄補 2026-11-17 建表\n- 資料庫結構說明：新增 ChronicRiskLogs\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "6c74028a",
-          "date": "2026-11-17",
-          "message": "test(chronic-risk): 整合測試走完整後端；隱私權政策補慢性病風險試算",
-          "body": "- ChronicRiskEndpointTests 把後端跑起來打 /api/ChronicRisk：路由、JWT、DI、JSON 格式；\n  設 HPA_RISK_ACCOUNT／HPA_RISK_PASSWORD 時另實打國健署\n- 隱私權政策 4.4：試算數值傳送國健署計算、本站不保存\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "8e3ca539",
-          "date": "2026-11-17",
-          "message": "feat(health-assistant): 健康小幫手加入十年慢性病風險試算（國健署模型）",
-          "body": "- 後端 ChronicRiskController 代為呼叫國健署 Web API allmodel，原值回傳不分級\n- 僅登入的一般會員可試算，頁面其餘功能維持免登入\n- 帶入會員性別年齡與最近一次報告的血糖血脂\n- 已有病史的項目不顯示風險值；35–70 歲以外加註並拿掉同齡平均\n- ChronicRiskLogs 只記使用紀錄（不存健康數值），並限制每位會員每日次數\n- 帳密由 ChronicRisk:Account／Password 設定，未設定時回 503\n\n部署前需在 uclw2w 執行 backend/Scripts/13_create_chronic_risk_logs.sql\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "33603ab3",
-          "date": "2026-11-20",
-          "message": "feat(register): 註冊頁說明為什麼需要身分證字號（App Store 準則 5.1.1(v)）",
-          "body": "iOS build 1.0.0 (4) 於 2026-11-19 被退：註冊必填身分證字號，Apple 認為與核心功能無關。\n報告是以身分證字號比對的，沒有它帳號裡不會有任何報告，所以維持必填，\n在欄位下方說明用途。註冊頁在 App 內以網頁開啟，審核員看得到。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "48cf6ef2",
-          "date": "2026-11-23",
-          "message": "feat(app): 下載頁填上 App Store 連結（iOS 版 2026-11-23 過審）",
-          "body": "iPhone 掃櫃檯 QR 會直接轉到 App Store，不再顯示「即將推出」。\n要等 App Store 商店頁上線後才合併，否則連結會是 404。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "40379c39",
-          "date": "2026-11-24",
-          "message": "合併 MR !47: feat(app): 下載頁填上 App Store 連結",
-          "body": "feat(app): 下載頁填上 App Store 連結\n\nSee merge request ucl/officialwebsites/cloudedleopard!47",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "518d517e",
-          "date": "2026-11-26",
-          "message": "chore: uclw2w 盤點腳本",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "bf3534ad",
-          "date": "2026-11-26",
-          "message": "docs: uclw2w 資料表收斂計畫與盤點清單",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "7472521a",
-          "date": "2026-11-30",
-          "message": "docs: sa 問題單改已修（11-17）並列收尾；todo 加 M7 剩餘兩項 [skip ci]",
-          "body": "2026-11-30 查正式機：sa 已停用、uclcloud_api／data2cloud 權限符合建議，\n後端與 Data2Cloud 已不用 sa；但 192.168.169.53（UCL18603）仍持續用 sa 登入。\ntodo 高優先級加上登入次數限制、JWT 金鑰移出（里程碑 M7）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
           "tags": []
         }
       ],
@@ -39538,7 +39794,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 871,
+      "totalCommits": 873,
       "commits": [
         {
           "hash": "4bdff543",
@@ -46505,6 +46761,22 @@
           "date": "2026-11-30",
           "message": "docs: 每日工作紀錄 2026-11-29 (2 commits)",
           "body": "🤖 自動生成於 2026-11-30 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "75d9ef8f",
+          "date": "2026-12-01",
+          "message": "docs: 更新彙整資料 2026-12-01",
+          "body": "🤖 自動生成於 2026-12-01 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1be5df74",
+          "date": "2026-12-01",
+          "message": "docs: 每日工作紀錄 2026-11-30 (61 commits)",
+          "body": "🤖 自動生成於 2026-12-01 07:05",
           "category": "文檔",
           "tags": []
         }
