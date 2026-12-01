@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-01",
+  "weekday": "二",
+  "work_projects": [
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "a9250e6f",
+          "time": "10:17",
+          "message": "memory: Android 6 與 main lib 一致，不用出 7",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "c45fb6c8",
+          "time": "09:49",
+          "message": "memory(lisweb): 自動發佈搬到發佈機 56.210 的進度",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "8641c15e",
+          "time": "09:48",
+          "message": "chore: memory 更新 ORD_DECLARE 重複筆處理 2026-12-01",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "270c6402",
+          "time": "09:47",
+          "message": "chore: session 收尾備份 2026-12-01",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "72298931",
+          "time": "09:31",
+          "message": "lisweb-deploy: verify-site 偵測到可攜版內附瀏覽器時自動設 PLAYWRIGHT_BROWSERS_PATH=0",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "db8e2cd7",
+          "time": "08:50",
+          "message": "lisweb-deploy: 腳本路徑改由 deploy-machine.json 設定，方便搬到發佈機 56.210",
+          "body": "沒有設定檔時沿用本機原本的路徑。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "2a4fb7f1",
+          "time": "08:23",
+          "message": "lisweb-deploy: 冒煙自動多跑一輪；桃園版號正確但冒煙沒過時繼續發下一站（exit 22）",
+          "body": "12-01 發佈戰績與 lisweb memory 狀態更新。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "bcb87ddb",
+          "time": "07:12",
+          "message": "chore: session 收尾備份 2026-12-01",
+          "body": "",
+          "category": "其他"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "name": "Management\\AuditIntegration",
+      "commits": [
+        {
+          "hash": "97e69c1a",
+          "time": "11:03",
+          "message": "檢驗雲存摺里程碑：進度表精簡後放回第 1 頁，不再空半頁",
+          "body": "- 表格內容改為摘要（完整經過在「四、執行說明」），字級 10pt、儲存格留白縮小\n- 欄寬調整：編號、日期欄加寬，表頭與 M7 日期不再斷字\n- 整張表接在「二、專案範圍」後、留在第 1 頁；全文 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "8f9c162d",
+          "time": "10:46",
+          "message": "檢驗雲存摺里程碑：進度表同一頁、頁尾改定位點、縮段距回 3 頁",
+          "body": "- 進度表整張（含「三、」標題）keepNext，不再跨頁；欄寬調整讓表矮一點\n- 頁尾範本用空白排「檔名 頁碼 版次」，檔名一長版次就掉到第二行；\n  改成定位點（靠左／置中 4706／靠右 9412），清掉樣式內建的 4153／8306\n- 內文與條列段前段後由 0.5 行縮為 0.2 行，大標題維持；整份維持 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "a34a720c",
+          "time": "10:35",
+          "message": "TODO：檢驗雲存摺里程碑改指向正式版檔名",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "06947c5b",
+          "time": "10:31",
+          "message": "檢驗雲存摺里程碑出正式版（去「_草稿」，附列印用 PDF）",
+          "body": "- 輸出改為「XRS0602002 里程碑進度管理_檢驗雲存摺.docx」，頁尾檔名同步\n- M7 日期欄「其餘追蹤中」，避免換行斷字\n- 重產前 guard 確認草稿未被手改\n- 簽核前仍須成真：APNs .p8 存大章魚、TestFlight 推播實測（(三)(四) 兩句）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "ecb605fd",
+          "time": "10:28",
+          "message": "TODO：檢驗雲存摺里程碑更新到 12-01，只差 .p8 與 TestFlight 推播",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "0e9dcf75",
+          "time": "10:23",
+          "message": "檢驗雲存摺里程碑：M5 上架 10/10、M7 日期改「其餘持續追蹤」",
+          "body": "- M5 上架日依 IARC Live Rating Notice（Rating Date 2026-10-10）\n- M7 決定維持進行中直接簽核，日期欄不留空白\n- 表內已無待填欄位；檔名維持「_草稿」，等 .p8 上傳大章魚與 TestFlight\n  推播實測完成後出正式版\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 6
+    },
+    {
+      "name": "LIS\\Schedule\\Chronos",
+      "commits": [
+        {
+          "hash": "f000d00c",
+          "time": "09:31",
+          "message": "docs: 發佈預約草稿補 56.210 首次驗證結果",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "52b0ed0a",
+          "time": "08:50",
+          "message": "docs: 發佈預約草稿整合重排，補機器設定檔與進度",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "2d6fe721",
+          "time": "08:36",
+          "message": "docs: 發佈預約草稿補 56.210 唯讀摸底結果（build 與冒煙環境都已具備）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "d3c5c454",
+          "time": "08:32",
+          "message": "docs: 發佈預約草稿補發佈機方向（留在 56.210，自己讀預約，Chronos 只登記）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "8a5d64ac",
+          "time": "08:23",
+          "message": "docs: LISWeb 發佈預約設計草稿（Chronos 當預約與紀錄層）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "OfficialWebsites\\uclcloud",
+      "commits": [
+        {
+          "hash": "1c5f9266",
+          "time": "10:54",
+          "message": "合併 MR !50: feat: 註冊頁可用居留證號註冊，並接受檢驗所建檔用的手機號碼",
+          "body": "feat: 註冊頁可用居留證號註冊，並接受檢驗所建檔用的手機號碼\n\nSee merge request ucl/officialwebsites/cloudedleopard!50",
+          "category": "合併MR"
+        },
+        {
+          "hash": "2c63a9fa",
+          "time": "10:50",
+          "message": "docs: 會員中心與隱私權政策的文字補上居留證號",
+          "body": "- 會員中心：身分證字號欄位標題與「不可修改」提示\n- 隱私權政策：蒐集的基本資料、不傳送給國健署的項目、App 遮罩說明；最後更新日改為 2026-12-01\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "8551abea",
+          "time": "10:48",
+          "message": "feat: 註冊頁可用居留證號註冊",
+          "body": "格式檢查加入新式（1 英文字母 + 8/9 + 8 位數字）與舊式（2 英文字母、第二碼 A–D + 8 位數字）\n居留證號；欄位標題、提示、說明、錯誤訊息改為「身分證字號／居留證號」。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "6b44c364",
+          "time": "10:46",
+          "message": "fix: 註冊頁畫面文字不提手機號碼（保留為不公開的用法）",
+          "body": "錯誤訊息與欄位說明改回只講身分證字號；格式檢查仍接受 09 開頭 10 碼手機。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "ff72a6de",
+          "time": "10:45",
+          "message": "feat: 註冊頁的身分證字號欄位可填檢驗所建檔用的手機號碼",
+          "body": "有些檢驗所沒有留客戶的身分證字號，是把手機號碼建在 LIS 的身分證欄位。\n報告是用該欄位與會員註冊值字串相等去對的，這些客戶要用同一支手機號碼\n註冊才看得到報告，但註冊頁只收本國身分證格式，註冊不了。\n\n- 格式檢查放寬為「身分證字號」或「09 開頭 10 碼手機」\n- 送出前統一去掉空白、連字號並轉大寫（原本送出的是使用者原始輸入）\n- 欄位說明補一句手機號碼的情況；maxlength 10 → 15 以容納帶連字號的輸入\n\n後端 IsValidIdCard 本來就收 5–15 碼英數字，不用改。App 的註冊是開這一頁，\n不用改版送審。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "OfficialWebsites\\uclcloud-app",
+      "commits": [
+        {
+          "hash": "b7e5ed31",
+          "time": "10:35",
+          "message": "docs: 里程碑回補待辦改指向正式版（12-01 已出）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "bb874594",
+          "time": "10:29",
+          "message": "docs(ios): APNs .p8 已於 11-24 上傳大章魚",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "679bfb7e",
+          "time": "10:17",
+          "message": "docs: App 使用狀況加 12-01 數字",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "e2ed49da",
+          "time": "10:17",
+          "message": "docs: 里程碑回補待辦更新到 12-01（M5=10/10、M6 已完成、M7 進行中）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "aaf6e2d1",
+          "time": "07:20",
+          "message": "docs: iOS 1.1.0 (6) 通過審查並發佈（一次通過）",
+          "body": "- 慢性病整合：路線 B 狀態、過審勾選、更新記錄 12-01\n- Android 發版紀錄：現況表 iOS 列\n- iOS 送審歷程：新增「後續版本」表，1.1.0 照送審前檢查清單一次通過\n- 商店頁顯示 1.1.0 還沒用 iPhone 確認，留待辦\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "f530b02e",
+          "time": "10:34",
+          "message": "fix(BT402): 地址條大字版補上「急」藍底白字，修正沒印地址時漏印「回郵」紅字",
+          "body": "- 「急」藍底白字：比照舊版，只標帳單貼紙收件那段，單位名稱裡的「急診」等不標\n- 「回郵」紅字：沒勾郵寄、貼紙收件含「回郵信封」的單位，大字版原本只在有地址時才印紅字，改為與舊版一致\n- 本機以 2026-11 月底批次 279 格實測：兩版列距皆 112px、列印皆 10 頁，「急」8 處、紅字 24 處、角碼 96 處一致，大字版無內容溢出格子\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "f97fd491",
+          "time": "09:09",
+          "message": "fix(LT274): LT274Order 問項目順序時不再把報告標成已列印",
+          "body": "Data2Cloud 每天 01/15/18/21 點呼叫 LT274Order 問紙本項目順序，\n該端點重用 GetPrintLT274，連帶更新最後列印時間、把 PLOG 標成已列印、\n寫 BBS 列印紀錄（帳號 SYSTEM），報告因此從 LT274「未列印」清單消失\n（新竹 6112705048，2026-11-27）。\n\nGetPrintLT274 加 markPrinted 參數（預設 true），LT274Order 傳 false。\n補追查文件第六節與盤點結果。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "0af858d3",
+          "time": "07:12",
+          "message": "docs(帳別): Oracle 日期過濾補上限，避開 ID_TRX_DT 的 2062～9999 年佔位值",
+          "body": "12/1 驗收實測：台北 BLG_TX_HDR.ID_TRX_DT >= 12/1 有 61,930 張，其中 61,922 張是\n2062 年以後到 9999-12-31 的佔位值，真正 12/1 開單只有 8 張。\n- 佳特驗證查詢加 ID_TRX_DT < TRUNC(SYSDATE)+1，避免誤報\n- 帳別自動切換.md 欄位表加警示，歷史回溯 UPDATE 範例補上限（否則會改到佔位單）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 3
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "75d9ef8f",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-01",
+          "body": "🤖 自動生成於 2026-12-01 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "1be5df74",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-11-30 (61 commits)",
+          "body": "🤖 自動生成於 2026-12-01 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "summary": {
+    "workCommits": 32,
+    "sideCommits": 2,
+    "totalCommits": 34
+  }
+}
