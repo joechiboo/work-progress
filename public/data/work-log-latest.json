@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-02",
-    "days": 577,
-    "weeks": 82.4
+    "end": "2026-12-03",
+    "days": 578,
+    "weeks": 82.6
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 7961,
+    "totalCommits": 7992,
     "projectCount": 114,
     "dailyAverage": 13.8
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1611,
+      "totalCommits": 1617,
       "commits": [
         {
           "hash": "a207ff46",
@@ -12903,6 +12903,54 @@
           "body": "12/1 驗收時查明：BLG_TX_HDR.ID_TRX_DT 是 9999-12-31 的不只舊資料，也包含當天新開的單\n（12/1 單號 61201% 有 402 張是 9999、233 張是正常日期），只用 ID_TRX_DT 篩會漏掉一大半，\n!1731 補的「加上限」不夠。\n- 欄位表：ID_TNO 前 5 碼＝年份尾碼＋MMDD，要搭配 ID_UPDATE_ON 排除十年前同前綴的單\n- 回溯 UPDATE 範例改用單號前綴＋ID_UPDATE_ON；帳別比對改 NVL 避免漏空值\n- 佳特驗證查詢同步修正，案例補 12/2 驗收結果\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "64262a7f",
+          "date": "2026-12-03",
+          "message": "fix(發佈預約): 綁定 MR 的順延只在發佈日前一天傍晚判斷",
+          "body": "發佈機改成每天傍晚替最近一個有預約的日期打 tag，同一天會被問好幾次；更早問的時候 MR 還可能趕上下一個流水號，不該先順延。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "d5afb514",
+          "date": "2026-12-03",
+          "message": "docs(LT270): 補 F10 清除快捷鍵與二審者顯示的說明",
+          "body": "- Documents/Pages/LT270：快捷鍵表補 F2/F8/F10、下一筆更正為 Alt+PageDown；\n  新增畫面下方檢驗師/Authorised by/Ref. Range 的資料來源與 withAuthoriseBy 參數說明\n- 操作手冊 md 正本：LT270 操作重點補二審人員顯示與 F10 清除\n\n對應程式 MR!1752。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "fe62477a",
+          "date": "2026-12-03",
+          "message": "feat(發佈預約): 功能選單節點腳本（系統管理 > 其他，權限比照版本紀錄管理）",
+          "body": "台北 2026-12-03 已執行。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "222b2ffb",
+          "date": "2026-12-03",
+          "message": "feat(LT270): F10 清除並回到實驗室編號；畫面下方顯示項目的二審者",
+          "body": "新竹需求：\n1. F10 = 清除（等同右上角「清除」），游標直接回到實驗室編號。\n   擋掉瀏覽器預設的 F10（Chrome 會把焦點移到瀏覽器選單），按一次就到位。\n   有視窗開著或正在讀取/審核中不動作，避免誤觸。\n2. 游標所在項目已二審時，畫面下方顯示「Authorised by 帳號」（比照原廠 HCLAB）。\n   二審者 = OD_CTL_FLAG2='A' 的 OD_UPDATE_BY；GetReportDetails 預存程序沒回這欄，\n   另外查一次，只有 LT270 帶 withAuthoriseBy=true 時才查，不必各分部改預存程序。\n\n順帶：換單號 / 清除時，把畫面下方殘留的檢驗師、參考區間一併清掉。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "f689bf9a",
+          "date": "2026-12-03",
+          "message": "feat(BT403): 帳別預設帶「月結帳」",
+          "body": "進頁面與按「清除條件」後，帳別預選代碼 0（月結帳）；該站沒有代碼 0 則維持空白。\n新竹反映每次都要手選。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "a18d42db",
+          "date": "2026-12-03",
+          "message": "feat(發佈預約): 預約可綁定 MR（合併才發，沒合併自動順延）；預設發佈日跳過週五與週末",
+          "body": "- 預約多一欄「等這支 MR 合併才發」，從還沒合併的 MR 選\n- 發佈機前一天 18:00 問預約時，綁定的 MR 還沒合併就順延到下一個發佈日；當天 07:00 再確認 MR 有進版號\n- 從第一次預約的發佈日起超過 7 天等不到自動取消；下一個發佈日同站已有預約則取消不重複\n- 原則上週五不上版：預設發佈日跳過週五、週六、週日（週四預設下週一），手動選仍可預約並提醒\n- BBS.DeployBooking 加 WaitMrIid、PostponeCount、OrigDate 三欄\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
         }
       ],
       "type": "work"
@@ -17780,7 +17828,7 @@
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 589,
+      "totalCommits": 598,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -22493,6 +22541,78 @@
           "body": "",
           "category": "其他",
           "tags": []
+        },
+        {
+          "hash": "5c96f499",
+          "date": "2026-12-03",
+          "message": "memory(lisweb): 210 自動打 tag 首次實跑成功",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a1930418",
+          "date": "2026-12-03",
+          "message": "chore: session 收尾備份 2026-12-03（uclcloud-app：iOS 確效、實機測試、補轉教訓）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "6da1ad04",
+          "date": "2026-12-03",
+          "message": "chore: session 收尾備份 2026-12-03（新增 gdoc-coedit skill、bordeaux-ii 大廳辦法草案 memory）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "79cc50d7",
+          "date": "2026-12-03",
+          "message": "bordeaux-ii memory：11 月財報待追事項更新（北國霖已說明）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "dcd0b8bb",
+          "date": "2026-12-03",
+          "message": "lisweb-deploy: 自動打 tag 改成替最近一個有預約的發佈日打，main 有新 commit 就補流水號",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "6ed15c56",
+          "date": "2026-12-03",
+          "message": "chore: session 收尾備份 2026-12-03（lisweb LT270 F10/二審者）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "60ce3de9",
+          "date": "2026-12-03",
+          "message": "chore: session 收尾備份 2026-12-03（BT403 帳別預設月結帳）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "b3972cd0",
+          "date": "2026-12-03",
+          "message": "memory: 發佈預約列第一順位、週五不上版、綁 MR",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "45bb8d54",
+          "date": "2026-12-03",
+          "message": "lisweb-deploy: 發佈預約為第一順位；book-deploy.ps1 代登記預約（可綁 MR、預設跳過週五）；每站發完即回報預約頁",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
         }
       ],
       "type": "work"
@@ -26976,7 +27096,7 @@
     },
     {
       "name": "OfficialWebsites\\uclcloud-app",
-      "totalCommits": 144,
+      "totalCommits": 149,
       "commits": [
         {
           "hash": "8d8e4a75",
@@ -28127,6 +28247,46 @@
           "date": "2026-12-02",
           "message": "docs: App 使用狀況加 12-02 數字與判讀",
           "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e40972da",
+          "date": "2026-12-03",
+          "message": "docs: iPhone 7 實機測試五項全過，記下刪除後補轉的結果",
+          "body": "刪除雲端報告成功面用使用者帳號測過；補轉只帶回 10 份中的 3 份，使用者決定不追。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "39d9731e",
+          "date": "2026-12-03",
+          "message": "合併 MR !100: docs/iphone7 test results",
+          "body": "docs/iphone7 test results\n\nSee merge request ucl/officialwebsites/uclcloud-app!100",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "76f05579",
+          "date": "2026-12-03",
+          "message": "docs: 更正推播觸發方式，記下刪除雲端報告成功面的測法",
+          "body": "- 推播不是補轉觸發，是在正式庫 ReportNotifications 新增一筆待發通知，後端 12:32 照正式流程發出\n- 刪除成功那一面改用使用者自己的帳號測，之後補轉回來；刪除前基準 10 份、208 筆\n- 四項結果已寫進 iOS 確效報告（audit-integration !65）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "54f58146",
+          "date": "2026-12-03",
+          "message": "docs: iPhone 7 實機測試結果（五項過四項，刪除成功待測試帳號）",
+          "body": "2026-12-03 用 iPhone 7／iOS 15.8／App Store 版 1.1.0 實測：\n原始報告 PDF、推播（含完全關閉後點通知直達報告）、推播內容、身分證遮罩通過；\n刪除雲端報告密碼打錯通過，成功那一面等 Windows 線準備一次性測試帳號。\n另記兩件事：確認框的勾選框會被鍵盤擠到看不到；Xcode 27.2 不支援直接裝到 iOS 15。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "0634d94b",
+          "date": "2026-12-03",
+          "message": "docs: 加 iPhone 實機測試清單（里程碑與 iOS 確效報告都在等這一輪）",
+          "body": "iOS 確效報告 2026-12-03 已出（audit-integration !65），五項留空待實機：\n原始報告 PDF、刪除雲端報告、新報告推播、推播內容、身分證遮罩。\n清單給 Mac 這條線照著測，結果填回表內。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
         }
@@ -32051,7 +32211,7 @@
     },
     {
       "name": "Management\\AuditIntegration",
-      "totalCommits": 96,
+      "totalCommits": 100,
       "commits": [
         {
           "hash": "a46fcee3",
@@ -32820,6 +32980,717 @@
           "body": "- M5 上架日依 IARC Live Rating Notice（Rating Date 2026-10-10）\n- M7 決定維持進行中直接簽核，日期欄不留空白\n- 表內已無待填欄位；檔名維持「_草稿」，等 .p8 上傳大章魚與 TestFlight\n  推播實測完成後出正式版\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
+        },
+        {
+          "hash": "d928bcb1",
+          "date": "2026-12-03",
+          "message": "iOS 確效報告：刪除雲端報告實機通過，全部項目完成",
+          "body": "2026-12-03 iPhone 7 以使用者帳號實測：存摺清空、同意上傳自動關閉；\n後端確認 208 筆雲端報告刪除。確效表已無留空項目。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3d32a2df",
+          "date": "2026-12-03",
+          "message": "檢驗雲存摺里程碑：推播驗證改寫為「以 iPhone 實機驗證」",
+          "body": "實際是 2026-12-03 用 App Store 正式版 1.1.0 在 iPhone 7 上驗的，不是 TestFlight。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0d9e9ae0",
+          "date": "2026-12-03",
+          "message": "iOS 確效報告：補上 2026-12-03 iPhone 7 實機測試結果",
+          "body": "PDF、新報告推播、推播內容、身分證遮罩四項通過並打勾；\n刪除雲端報告只測了密碼錯誤，成功那一面待測試帳號確認，仍留空。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ebaa4ebd",
+          "date": "2026-12-03",
+          "message": "檢驗雲存摺：新增 iOS 版軟體確效報告（XRM0401001）",
+          "body": "Android 版確效報告寫明 iOS 版於第二階段另行確效，這份補上。\n- 版本 iOS 1.1.0 (6)，首次上架 1.0.0 (4)\n- 自動化測試 2026-12-03 重跑：App 58 項通過；後端 1,258 項中 1,253 項通過，\n  5 項需本機 LocalDB、這台沒裝而未能執行\n- 功能、安全、上架驗證各列驗證方式；只有查得到紀錄的才打勾\n- TestFlight 實機未做的留空：原始報告 PDF、刪除雲端報告、新報告推播、身分證遮罩\n- 腳本：build_one 加 suffix，只產這份用 `python build_app_design_docs.py iOS`\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
+      "name": "LIS\\Schedule\\Chronos",
+      "totalCommits": 84,
+      "commits": [
+        {
+          "hash": "6441418f",
+          "date": "2026-10-09",
+          "message": "docs: 第一支工作改每 20 分鐘",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c0e10ff4",
+          "date": "2026-10-09",
+          "message": "docs: BaseUrl 一律 localhost（站台 NAT IP 自連不通）；第一支工作已啟用、首次排程觸發整鏈驗證",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "86f35d48",
+          "date": "2026-10-09",
+          "message": "feat(runner): 已部署台中 33.229；設定階段失敗也寫 log；task XML 進版控（Repetition 必帶 Duration）；docs 補雙網段 DB 主機與 33.229 實機排程資料夾",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c8d33bf7",
+          "date": "2026-10-09",
+          "message": "fix(runner): Oracle 11g 改用 ODP.NET Core 3.21.x（23.x ORA-28040）；docs: 部署指南、執行計畫改為「GUI 在 lisweb／執行器在 Chronos」、README 狀態與待決更新",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "7f2bd58d",
+          "date": "2026-10-09",
+          "message": "feat(runner): Chronos 執行器第一版（HTTP 型）",
+          "body": "- 每分鐘跑一輪（工作排程器叫起；loop 模式可常駐）：讀 SCHEDULE_JOB 啟用中的工作，NCrontab 算到期\n- NO_OVERLAP 用 RUNNING_SINCE 鎖，殭屍鎖（超過兩倍逾時）自動釋放\n- HTTP 型：帶 X-Schedule-Key 打 TARGET（相對路徑補 BaseUrl）＋ PARAMS 當 body，逾時/重試（5xx 或連不上才重試）\n- 結果寫 SCHEDULE_JOB_LOG、更新 LAST_*／NEXT_RUN_AT；logs/chronos.log 每輪一行心跳給 Cerberus LogFreshness\n- 連線字串 DES 密文（同 LISWeb Cipher），金鑰檔 schedule-api.key 不進 git\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "433ff249",
+          "date": "2026-10-09",
+          "message": "Revert \"docs: 階段一不做人工頁面，只留排程端點（使用者 2026-10-09 決定）\"",
+          "body": "This reverts commit 00ab1c734900b4a452cda93ff09123fbe269a2b1.",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "00ab1c73",
+          "date": "2026-10-09",
+          "message": "docs: 階段一不做人工頁面，只留排程端點（使用者 2026-10-09 決定）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e16a1c68",
+          "date": "2026-10-09",
+          "message": "docs: 階段一實作紀錄（lisweb MR、台中實證數據、每小時可接住約 95%）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "71db9529",
+          "date": "2026-10-09",
+          "message": "docs: 執行計畫（階段一台中延誤註解、階段二搬家）＋ 端點驗證定案；scripts: 階段一過渡用工作排程器腳本",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "fc511768",
+          "date": "2026-10-09",
+          "message": "docs: Chronos 統一排程框架 — 設計說明 + 全公司排程盤點總表（第一版）",
+          "body": "- README：問題、設計原則（觸發與邏輯分離、一站一套、常駐程序只登記、看門狗獨立）、\n  註冊表欄位、執行器、維護頁、借 Cerberus 告警、分批順序、不做的事、待決事項\n- docs/排程盤點總表：56.231 實機 77 支（讀 Tasks XML）、其他台北主機、六分部、\n  PHP 體系（168.2 crontab / 168.227 HCLAB2）、疑似退役、共同問題、待實機確認清單\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "565fb769",
+          "date": "2026-10-12",
+          "message": "docs: ORA-01745 修正 MR !1573 已 merge，待打 tag 上台中",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "3fe288c6",
+          "date": "2026-10-12",
+          "message": "docs: 10-12 決策：台中先跑一週、台北不動；觀察週三件事（bind-user MR、Cerberus 跨站讀檔加頭、一週後驗收）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c15c727b",
+          "date": "2026-10-12",
+          "message": "docs: 10-12 台中上版，排程轉 OK；維護頁儲存 ORA-01745 修正中",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b44115b8",
+          "date": "2026-10-13",
+          "message": "fix(task): 補加訊息正確標示已審核/已列印；docs: skipPrinted 台中關閉、:comment 保留字教訓、lisweb 回退路徑同病不修",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "e8bcb6d4",
+          "date": "2026-10-13",
+          "message": "fix(task): EVENTLOG 綁定變數 :comment 是 Oracle 保留字（ORA-01745），改 :evUser/:evText",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "c82fa1e9",
+          "date": "2026-10-13",
+          "message": "docs: README 狀態與執行方式補正",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f0c855b4",
+          "date": "2026-10-13",
+          "message": "feat(runner): 商業邏輯搬進 Chronos——TASK 型內建工作＋維護頁執行請求",
+          "body": "- Tasks/：IChronosTask、TaskRegistry、PARAMS 取值；DelayCommentBackfillTask 自 lisweb 端點搬來，\n  新增 includeCompleted（已審核也補，加註不碰審核狀態）與 skipPrinted（OH_LAST_PRINT 有值不補）\n- 執行器：TASK 型在新連線上跑、逾時取消、例外才重試；每輪先處理 RUN_REQUEST（DRYRUN/RUN），\n  搶請求防重複、試跑不動 LAST_*；HTTP 型金鑰改為選配\n- CLI：run CODE [--apply] [--params json] [--task]，本機對站台 DB 試跑核對用\n- sql/002：JOB_TYPE 允許 TASK、加 RUN_REQUEST 三欄（台中已跑）\n- 台中 10-13 09:00 起由內建工作執行，09:02 試跑請求實測通過；文件更新\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c7570797",
+          "date": "2026-10-13",
+          "message": "docs: 規劃階段一點五——工作邏輯移出 lisweb 改 PL/SQL（SQL 型），含台中「已審核未列印也補」規格；不採用 .231 備用站折衷",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "81d7ecd4",
+          "date": "2026-10-14",
+          "message": "docs: 上線切換表——八支逐支切換時點（10-20 下午六支、10-21 驗夜間後切兩支高頻），各支依舊排程實際時點排在兩次執行之間；NHI 已證實只有 56.231 觸發",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8623f90f",
+          "date": "2026-10-14",
+          "message": "sql/005 台北檢驗雲兩筆併一筆 Data2Cloud（--scheduled，已套用）；003 同步改八支；docs 更新",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "90e6ea67",
+          "date": "2026-10-14",
+          "message": "docs: 台北 56.231 新機制 10-14 08:46 整套裝好（停用）；scripts: run-oracle-script.ps1（ODP.NET 跑 sql/ 腳本，sqlplus 會卡死）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "90418202",
+          "date": "2026-10-14",
+          "message": "docs/sql: 台北上線前準備包——001 建表（各站通用，無台中列）、004 選單與金鑰（各站通用，DEFINE 代入）、部署指南加台北七步",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8bec31ed",
+          "date": "2026-10-14",
+          "message": "docs: 本週只做準備不動正式機；10-20 上線日清單六步，10-21 起逐支切（使用者 10-14 確認）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5a28ac0a",
+          "date": "2026-10-14",
+          "message": "feat(runner): 到期工作原子認領（LAST_RUN_AT 先推到現在）、task XML 改 Parallel／PT3H；sql/003 台北批次 3 九支登記（停用）；docs: W2 前置完成紀錄、FalconCopy／ReportHtmlSync 盤點補齊",
+          "body": "- 工作排程器 IgnoreNew 會讓長 EXE 期間完全沒有新一輪，改 Parallel；不重複執行靠 DB：ClaimDue（到期認領）＋ TryLock（NO_OVERLAP）＋ ClaimRequest\n- sql/003：TARGET／PARAMS 取自 56.231 Tasks XML 實值，含 FalconCopy 的 workDir＋TNS_ADMIN、ReportHtmlSync 的 batch 與 workDir、Data2Cloud 當日沿用 run-today.ps1\n- WebOrderArchive、upload-performance 修正版已分別 commit 到各自 repo（未部署）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b172fbc5",
+          "date": "2026-10-14",
+          "message": "feat(runner): EXE 型執行器＋到期工作平行跑；docs: 時程提前一週（批次 3 於 10-20 上線）、PHP 排程接入指南",
+          "body": "- Program.Exe.cs：TARGET 路徑＋參數；PARAMS args／dryRunArgs／workDir（預設 exe 資料夾）／stdin／encoding（預設 big5）／okExitCodes／env；\n  沒設 dryRunArgs 的工作試跑不啟動程式；逾時 Kill(entireProcessTree)；只有啟動失敗才重試\n- Tick：到期判斷與上鎖仍在同一連線依序做，執行與寫紀錄各自一條 Task、各自開連線；Log 加鎖\n- run NAME --type EXE --target ... [--timeout]：不查表不連 DB 的 ad-hoc 試跑；連線字串改第一次用到才解密\n- 本機 7 項行為驗過（exit code、okExitCodes、試跑不啟動、逾時、stdin、找不到檔、工作目錄、Big5 輸出）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "a04dc82e",
+          "date": "2026-10-14",
+          "message": "docs: 計劃書簡化為一頁——正文只留現況、目標、時程、驗收；SOP／風險／元件／候選盤點收進摺疊區",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5e135c50",
+          "date": "2026-10-14",
+          "message": "docs: 階段二計劃書（HTML，給同仁／主管）——3 週時程 10-20～11-07、搬遷 SOP、風險與先決、批次 3 候選技術盤點；執行計畫與 README 連結",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "970ee455",
+          "date": "2026-10-16",
+          "message": "docs: CmvSync 改隨 10-20 發佈一起上（使用者 10-16 決定），登記後先試跑",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e998e5de",
+          "date": "2026-10-16",
+          "message": "docs: CmvSync 連線註記措辞修正",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "8635d42a",
+          "date": "2026-10-16",
+          "message": "docs: 階段二之後新增工作 CmvSync（新生兒 CMV 結果同步家長平台）——做成 TASK 型、不擠進 10-20、走平台 API、PARAMS 列單位",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "566c20c0",
+          "date": "2026-10-17",
+          "message": "docs: 部署包改放開發機固定位置 D:\\tmp\\chronos-deploy-20261020（scratchpad 換 session 就找不到）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7aebdbe4",
+          "date": "2026-10-17",
+          "message": "docs/scripts: 上線日操作清單（照抄可跑的指令）；remote-task.ps1 免 RDP 遠端啟停／匯入工作排程（中文名稱假排程驗過）；腳本存成 UTF-8 BOM（PS 5.1）",
+          "body": "10-17 再次就緒檢查：Cerberus MR !54 rebase 到最新 main（另一 session 已加血型／NHI 兩顆頭，舊分支部署會蓋掉）；\nblood-type-sync 新版 --dry-run 不寫 run-history.log；到 33.229 的跨站 SMB 閒置會斷，每步前重連。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "73905e6c",
+          "date": "2026-10-17",
+          "message": "docs/sql: NHI 自費上傳排除在整合計畫外（使用者 10-17）——寫明原因與重新納入條件；台北註冊表改 REGISTER 型（sql/006 已套用）；003 改七支",
+          "body": "原因：NHI 要把 XML 複製到 168.227 共用，Chronos 以 SYSTEM 執行會被 56.231 網域信任問題擋下（1789），\n且 NHI 複製失敗仍回 0，交給 Chronos 會無聲漏傳。維持原工作排程（Administrator），Chronos 只登記。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "180a52e3",
+          "date": "2026-10-17",
+          "message": "docs: 給 IT 的 56.231 網域信任問題說明（證據、兩個可能方向、診斷與修復步驟、時段限制）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b6b86139",
+          "date": "2026-10-17",
+          "message": "docs: upload-performance 不換版——比對 7～9 月台北已上傳值與 Oracle 新算法差 0.16～0.22%（使用者 10-17：不一致就不換）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d2fdfcb9",
+          "date": "2026-10-17",
+          "message": "docs: 計劃書 W2 同步 10-17 修訂（NHI 不切、五支週一切）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d63e7ee4",
+          "date": "2026-10-17",
+          "message": "docs: 10-17 就緒檢查——56.231 網域信任壞了（SYSTEM 碰不到網路共用）→ NHI 這次不切；WebOrderArchive／UploadPerformance 先只換觸發叫舊 exe、改版另排；兩站都換滾檔版執行器後才上 Cerberus MR !54",
+          "body": "upload-performance 站上 2023 版從 SQL Server bill_detail 算營收，repo 版改從 Oracle BLG_TX_DTL，部署要會計確認。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9146699b",
+          "date": "2026-10-17",
+          "message": "docs: 部署指南 Cerberus 頭與驗證步驟改用按日滾檔的 log",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "ab033e38",
+          "date": "2026-10-17",
+          "message": "feat(runner): log 按日滾檔 chronos-yyyy-MM-dd.log，03:00 清超過保留天數的檔；docs: Cerberus 頭改 FilePattern chronos-*.log、跨站要帶共用帳密",
+          "body": "單一 chronos.log 從不滾檔（台中 8 天 982KB），Cerberus LogFreshness 每 2 分鐘要讀整個檔、台中那顆還是跨站，一年後幾十 MB。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "0980b46f",
+          "date": "2026-10-19",
+          "message": "fix(runner): 寫紀錄前把 Big5 存不了的字換成 ?（U+FFFD 在 .NET 算 1 byte、Oracle 存 2 bytes → ORA-01461）；EXE 輸出保留尾段；寫紀錄失敗也一定解鎖並改寫短紀錄；log 不寫 BOM；sql/003 拿掉錯的 encoding=utf-8",
+          "body": "10-19 15:00 Data2Cloud 首輪 rc=0 但紀錄寫不進去、鎖沒解，18:00 會被跳過。已人工解鎖補記；\n修正版 15:11 上兩站，15:12 立即執行驗證：紀錄 4000 bytes 中文正常、尾段 SUMMARY 全部成功、鎖已解。\n以 ODP.NET Core 3.21 在回滾交易裡重現與驗證（FFFD 3000 字失敗 → ForDb 後 OK）。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "0f0c8df2",
+          "date": "2026-10-19",
+          "message": "docs: 上線日進度（10-19 08:03：前置完成、四支已切）；切換表與操作清單日期改正（10-19 才是週一）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4bd3984b",
+          "date": "2026-10-20",
+          "message": "功能說明欄 DESCRIPTION：維護頁看懂每支排程在做什麼",
+          "body": "可維護性是本專案的另一個目的：在維護頁就能知道各排程在做什麼，不用翻 repo。\n目前 JOB_NAME 只有一句標題、REMARK 是來歷與踩坑、PARAMS_DOC 是逐個參數，\n都回答不了「讀哪裡寫哪裡、壞了誰先發現」。比照 PARAMS_DOC 的分工加一欄：\n\n- sql/009：SCHEDULE_JOB 加 DESCRIPTION VARCHAR2(4000)，固定四段各一行\n  （做什麼：／資料流：／壞了：／文件：）；台北七支 EXE ＋ NhiAutoUpload 先填\n- IChronosTask 加 Description；DelayCommentBackfill、CmvSync 兩支寫好\n- 執行器 SyncParamsDoc 泛化成 SyncTaskDoc，PARAMS_DOC／DESCRIPTION 各自同步、\n  各自吞 ORA-00904（一欄沒加不影響另一欄）；`doc` 指令一併印功能說明\n- lisweb 側（列表名稱下顯示第一段、編輯框顯示全文）疊在 feat/schedule-params-doc\n\n部署順序同 008：各站先跑 009 → 換版執行器 → 上 lisweb，否則維護頁 ORA-00904。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e8770e86",
+          "date": "2026-10-20",
+          "message": "sql/008：AutoAdjustBLG 說明——回溯天數不寫死預設值（台北正式是 1）、排除單位註明整串取代不是追加",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "93258654",
+          "date": "2026-10-20",
+          "message": "docs: 主機間連線已知問題速查表（56.231 信任、56.227→168.227 每日斷線、168.227→56.227 未查）",
+          "body": "把散在 Chronos 與 OrderInSql 兩個 repo 的連線問題收成一張矩陣，附判讀順序與懸而未決項，README 加連結。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "039a1687",
+          "date": "2026-10-20",
+          "message": "參數說明欄 PARAMS_DOC、EXE 型注入 CHRONOS_PARAMS：業務參數改在維護頁改",
+          "body": "同仁問「排程整合進 Chronos 了，參數還是要去各排程 config 改？能不能在維護頁改，例如排除的單位？」\nTASK 型本來就可以（PARAMS），EXE 型不行，而且 PARAMS 沒有說明沒人敢改。設計見 docs/參數整合設計.md。\n\n- sql/008：SCHEDULE_JOB 加 PARAMS_DOC VARCHAR2(4000)；台北七支 EXE 填執行器層鍵說明，AutoAdjustBLG 另填業務鍵\n- IChronosTask 加 ParamsDoc（兩支 TASK 都填）；執行器每輪比對同步到 PARAMS_DOC，不同才 UPDATE；`doc` 子命令印說明\n- 結果加 PARAMS_EFFECTIVE（實際生效值）；PARAMS 有說明裡沒有的鍵標 UNKNOWN_PARAMS（ParamsDocs.Keys/Unknown，有測試）\n- EXE 型啟動固定帶 CHRONOS_PARAMS／CHRONOS_JOB_CODE／CHRONOS_DRYRUN，程式接了就能在維護頁改；沒接的不受影響\n- 對應：lisweb feat/schedule-params-doc（頁面顯示說明、JSON 檢查、最後修改）、autoadjustblg feat/chronos-params（第一支接的 exe）\n- 部署順序：各站先跑 008 → 換版執行器 → 上 lisweb（lisweb 新版 SELECT 有 PARAMS_DOC，沒跑 008 會 ORA-00904）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3ad4d2a2",
+          "date": "2026-10-20",
+          "message": "CmvSync：Invalid 改當放行送（值 Invalid），不再當檢驗中——曹醫師 10-20 定案不給家長看，平台比照陽性",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "400182aa",
+          "date": "2026-10-20",
+          "message": "csproj 不複製 appsettings.Local.json 到輸出（避免 publish 帶出本機設定）；README 註明本機要手動複製",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "339ee5a4",
+          "date": "2026-10-20",
+          "message": "CmvSync 內建工作：7569 結果同步到家長查報告平台（台北，先不登記）",
+          "body": "- Tasks/CmvSyncTask.cs：指定單位近 N 天的 7569 單（簽收／審核／B03 任一在區間），BLG_TX_HDR⟕ORD_HDR⟕ORD_DTL 一次帶出，分批 POST 平台 /api/lis/cases（X-Api-Key）；試跑只分類不送；輸出只有檢驗編號與狀態\n- Tasks/CmvSyncMapper.cs：純轉換——units 參數（字串或 {tenant,physician}）、0→Not detected、二審 R+A 才算放行、Invalid／空值當檢驗中、B03 作廢、ORD 不見又無 B03 略過、同單多列挑放行或最新、DOB 哨兵、MRR 參考區間\n- TaskContext 加 Config（appsettings Tasks:<Code> 區段）與 BaseDir；appsettings.json 加 Tasks:CmvSync（ApiUrl／ApiKeyFile／ConnectTo／TimeoutSec）；ConnectTo 走 ConnectCallback 保留 SNI 與憑證驗證\n- tests/Chronos.Runner.Tests（xunit，19 個測試）：mapper 規則與送平台的 JSON 形狀\n- sql/007 台北登記（ENABLED='N'）；*.key 進 .gitignore；csproj 複製 appsettings.Local.json 到輸出\n- docs/執行計畫.md：改排下一次台北發佈、執行器設定、未定項先保守；README 3-6\n\n本機實測：對台北 HCLAB 試跑 1931 近 30 天 18 筆（放行 14、檢驗中 4、Invalid 1）；本機平台非模擬模式收單 Created→Unchanged。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1f8fa664",
+          "date": "2026-10-20",
+          "message": "docs: 階段二簡報（封面＋三個重點，方向鍵換頁、深淺色、可列印）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "da9487b5",
+          "date": "2026-10-20",
+          "message": "docs: 計劃書更新至 10-20——七支已切完、現況改實際數字（135 次全 OK、0 告警）、時程日期改正（10-19 才是週一）、上線事故說明、風險與候選表標記已解與已切",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d3853b33",
+          "date": "2026-10-20",
+          "message": "docs: 10-20 07:20 七支全部切完（ReportHtmlSync 07:06、FalconCopy 07:15 提前）；夜間首批全 OK；Cerberus !56 加 Chronos 工作結果頭",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e178c546",
+          "date": "2026-10-21",
+          "message": "docs: 規劃 review——文件落差補正、收尾時程重排（階段二＝台北，待確認 15 項改長期）",
+          "body": "- README／執行計畫／盤點總表／參數整合設計：狀態改成實況（EXE 型與執行器 10-19 已部署、Cerberus 頭 !54/!56 已上、維護頁 TASK 支援已 merge、參數整合 10-21 上線、七支已接管）\n- 日期更正：W3 是 10-26 起（10-26 才是週一）、11-01 是週日（11-02 核對）、WebOrderArchive 新版 10-21 → 10-26\n- 收尾時程重排：10-26 週只做 56.231 本機能做的（匯出 XML、刪 7 筆舊定義、除名 32 支、REGISTER 8 類、台中驗收、lisweb 退役舊端點、Cerberus 補「該跑沒跑」）；每月績效舊定義等 11-02 核對上傳值再刪；待確認 15 項、補 exit code、PHP 試點、CmvSync 改不設期限\n- 新增階段三（台中補搬、四個分部上線）與待決（56.231 網域信任說明要不要送 IT）\n- 計劃書 SOP 第 5 步改成實際做法（通用「排程工作」頭，不逐支加頭）；多段時窗結案\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "0be0703b",
+          "date": "2026-10-21",
+          "message": "docs: 主機間連線速查表——56.227→168.227 斷線查明是 SMB session 外洩並已修，10/20「168.227 連不到 56.227」回報即同一事故",
+          "body": "- 第四列：真因（舊 pull bat 每輪 net use 不斷線，168.227 上 session 累積到 WS2003 上限 2,048 → 1130），10/20 11:41 修正、10/21 過夜驗證 0 次\n- 第七列：那則回報方向是反的，就是第四列的事故\n- 判讀順序：「05:40／11:40 先當常態」改成「1130／69 先查 session 數」\n- 懸而未決：斷線原因已查明；修正表格裡被吃掉的 UNC 反斜線\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "66366974",
+          "date": "2026-10-22",
+          "message": "docs: 除名 32 支與登記常駐程式提前到 10-27，台中驗收等改 10-29～30",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e692713d",
+          "date": "2026-10-22",
+          "message": "docs: 收尾時程順延一天——10-26 光復節放假，改 10-27（二）開工",
+          "body": "WebOrderArchive 新版 10-27、刪 7 筆舊定義 10-28、除名／登記 10-28～29、\n台中驗收與退役端點 10-30；11-02 每月績效核對不變。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1189bb38",
+          "date": "2026-10-27",
+          "message": "docs: 10-28 加入刪 D2C-Pdf* 五支、停用檢驗雲舊版 V2",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "04c73097",
+          "date": "2026-10-27",
+          "message": "docs: CmvSync 10-21 已隨台北發佈部署（站上 DLL 確認），還差登記與 56.231 金鑰",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9b034b26",
+          "date": "2026-10-27",
+          "message": "docs: 盤點總表——檢驗雲舊版 V2 與 D2C-Pdf* 五支的盤點結論（建議停用／刪，待使用者決定）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "850beff3",
+          "date": "2026-10-27",
+          "message": "10-27 收尾：除名 32 支、登記常駐程式 9 筆、AutoAdjustBLG 參數搬進 PARAMS",
+          "body": "- 56.231 刪 32 支已停用排程定義（XML 89 份先備份到開發機 D:\\tmp\\chronos-task-backup-20261027）；\n  盤點總表 1-3 改寫替代品對照：OrderInSql 一支都沒取代，多數是 VisionReportHub，4 支是對方已不用\n  （VRH 正式 DB 確認常誠正常、緯創刻意收掉；聯準兩年報告 Appointments 未開待 VRH 專案確認）\n- sql/010：台北登記 9 筆 REGISTER（AuthoriseQueue、VisionReportHub、OrderInSql、NotificationPlatform、\n  HCINI、168.227 共用修補層、Oracle job 兩支、DB 遠端備份），含 DESCRIPTION\n- sql/008：AutoAdjustBLG 參數說明改成給同仁看的精簡版（台北 PARAMS 已由使用者寫入全部 14 個業務鍵，\n  08:20 首輪來源全為 PARAMS、OK）\n- remote-task.ps1：工作名稱有空白時 sc.exe 回 1639，binPath 內層引號改跳脫成 \\\"\n- WebOrderArchive 新版已部署（站上設定檔不動），10-28 02:05 首輪驗收\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "524bc6af",
+          "date": "2026-10-28",
+          "message": "docs: 簡報第一張加上 10 筆 REGISTER，維護頁 17 支全貌",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c0c65b31",
+          "date": "2026-10-28",
+          "message": "docs: 簡報與計劃書更新到 10-28 現況（15,436 次零失敗、56.231 剩 35 支）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e9bc5879",
+          "date": "2026-10-28",
+          "message": "10-28 收尾：刪 7 筆舊定義＋D2C-Pdf* 五支、停用檢驗雲舊版 V2；WebOrderArchive 新版首輪 OK",
+          "body": "- 七支已由 Chronos 接手滿一週，舊工作排程定義刪除（每月績效留 11-02 核對後刪）\n- D2C-Pdf* 五支（10-03 PDF 功能臨時工作，回填已完成）刪除，logs\\pdf-*.cmd 與 mktask.* 備份到\n  D:\\tmp\\chronos-task-backup-20261027\\_d2c-pdf-cmd 後刪（裡面寫死身分證號）\n- \\雙向連線與報告\\檢驗雲上傳（Data2CloudV2）只停用，觀察一週再刪\n- 56.231 自訂排程 79 → 35（Chronos 1、內部排程 12、雙向連線 22）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1a2e2469",
+          "date": "2026-11-02",
+          "message": "docs(連線矩陣): 開發機開 SMB1 用戶端後可直連 168.227",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "765da0a2",
+          "date": "2026-11-04",
+          "message": "docs: 每月績效收尾——台中 2026/10 已補傳、台北舊定義已刪；12-01 前決定告警",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "ac578302",
+          "date": "2026-11-04",
+          "message": "docs: 每月績效 11-04 核對——台北合理、舊定義待刪；台中 2026/10 沒進 BBS 待補傳",
+          "body": "另記：站上程式可能不是從 bill_detail 算（Mode=Oracle）；NHI 複製失敗仍寫 OK 列待辦。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c44ff08d",
+          "date": "2026-11-04",
+          "message": "docs: 11-04 Cerberus 該跑沒跑 config 已上 56.231、PatchNote 653 已翻公開",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "08503419",
+          "date": "2026-11-04",
+          "message": "docs: 11-04 三項收尾——台中驗收通過、lisweb 退役端點 MR !1614、Cerberus 該跑沒跑 MR !68",
+          "body": "- 台中一週驗收：近 14 天 369 筆候選、規則＋批次都沒觸發 0 筆；批次補過 122 張註解仍在\n- lisweb 1.5-7 退役六個檔 MR !1614（Ken review）\n- Cerberus Chronos工作兩顆頭加「執行器沒在排它」「該跑沒跑」MR !68；config 尚未送 56.231\n- PatchNote 653 翻公開待過目措辭\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a3d13257",
+          "date": "2026-11-19",
+          "message": "docs(README): 補 Chronos 跟底下排程的關係、跟工作排程器的差別；狀態列更新到 11-04",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f000d00c",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿補 56.210 首次驗證結果",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "52b0ed0a",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿整合重排，補機器設定檔與進度",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2d6fe721",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿補 56.210 唯讀摸底結果（build 與冒煙環境都已具備）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d3c5c454",
+          "date": "2026-12-01",
+          "message": "docs: 發佈預約草稿補發佈機方向（留在 56.210，自己讀預約，Chronos 只登記）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8a5d64ac",
+          "date": "2026-12-01",
+          "message": "docs: LISWeb 發佈預約設計草稿（Chronos 當預約與紀錄層）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "54ef7a94",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿補台北外網的做法（自動驗連線字串、只驗 warmup）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c12b13e8",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿補自動打 tag 的實作與整條流程時間表",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "14e412b2",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿：自動打 tag 定案（210 前一天 18:00）、預約頁本機實測結果",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "3908cabe",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿補預約頁第一版（lisweb !1739）與自動打 tag 的評估",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5788c7ad",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿補 12-02 冒煙卡死的查證結果與修法",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e8b432bd",
+          "date": "2026-12-02",
+          "message": "docs: 修正發佈預約草稿兩處被跳脫字元弄壞的路徑",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "4179f3a1",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿補 12-02 從 56.210 首次實發結果（發佈成功、冒煙在背景身分下卡死）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "92c95c03",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿補「發佈單＋常駐排程」試行做法與縮短發佈時間的評估",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c5e6ac03",
+          "date": "2026-12-02",
+          "message": "docs: 發佈預約草稿補「從 210 手動發一站」的做法與判讀重點",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7e93344e",
+          "date": "2026-12-03",
+          "message": "docs: 發佈預約：自動打 tag 改為每天替最近一個有預約的發佈日打，有新 commit 補流水號",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "78ce00b4",
+          "date": "2026-12-03",
+          "message": "docs: 發佈預約：優先順序、12-03 首次依預約發五站結果、綁定 MR 與週五不上版",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
@@ -33481,669 +34352,6 @@
           "date": "2026-11-30",
           "message": "docs: 高雄分部網址改為 ks.ucl.com.tw",
           "body": "www.uclks.com.tw 已無法連線；官網 Company_Data（Corp_NO=05）登記的是 ks.ucl.com.tw，實測可連。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
-      "name": "LIS\\Schedule\\Chronos",
-      "totalCommits": 82,
-      "commits": [
-        {
-          "hash": "6441418f",
-          "date": "2026-10-09",
-          "message": "docs: 第一支工作改每 20 分鐘",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c0e10ff4",
-          "date": "2026-10-09",
-          "message": "docs: BaseUrl 一律 localhost（站台 NAT IP 自連不通）；第一支工作已啟用、首次排程觸發整鏈驗證",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "86f35d48",
-          "date": "2026-10-09",
-          "message": "feat(runner): 已部署台中 33.229；設定階段失敗也寫 log；task XML 進版控（Repetition 必帶 Duration）；docs 補雙網段 DB 主機與 33.229 實機排程資料夾",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "c8d33bf7",
-          "date": "2026-10-09",
-          "message": "fix(runner): Oracle 11g 改用 ODP.NET Core 3.21.x（23.x ORA-28040）；docs: 部署指南、執行計畫改為「GUI 在 lisweb／執行器在 Chronos」、README 狀態與待決更新",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "7f2bd58d",
-          "date": "2026-10-09",
-          "message": "feat(runner): Chronos 執行器第一版（HTTP 型）",
-          "body": "- 每分鐘跑一輪（工作排程器叫起；loop 模式可常駐）：讀 SCHEDULE_JOB 啟用中的工作，NCrontab 算到期\n- NO_OVERLAP 用 RUNNING_SINCE 鎖，殭屍鎖（超過兩倍逾時）自動釋放\n- HTTP 型：帶 X-Schedule-Key 打 TARGET（相對路徑補 BaseUrl）＋ PARAMS 當 body，逾時/重試（5xx 或連不上才重試）\n- 結果寫 SCHEDULE_JOB_LOG、更新 LAST_*／NEXT_RUN_AT；logs/chronos.log 每輪一行心跳給 Cerberus LogFreshness\n- 連線字串 DES 密文（同 LISWeb Cipher），金鑰檔 schedule-api.key 不進 git\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "433ff249",
-          "date": "2026-10-09",
-          "message": "Revert \"docs: 階段一不做人工頁面，只留排程端點（使用者 2026-10-09 決定）\"",
-          "body": "This reverts commit 00ab1c734900b4a452cda93ff09123fbe269a2b1.",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "00ab1c73",
-          "date": "2026-10-09",
-          "message": "docs: 階段一不做人工頁面，只留排程端點（使用者 2026-10-09 決定）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e16a1c68",
-          "date": "2026-10-09",
-          "message": "docs: 階段一實作紀錄（lisweb MR、台中實證數據、每小時可接住約 95%）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "71db9529",
-          "date": "2026-10-09",
-          "message": "docs: 執行計畫（階段一台中延誤註解、階段二搬家）＋ 端點驗證定案；scripts: 階段一過渡用工作排程器腳本",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "fc511768",
-          "date": "2026-10-09",
-          "message": "docs: Chronos 統一排程框架 — 設計說明 + 全公司排程盤點總表（第一版）",
-          "body": "- README：問題、設計原則（觸發與邏輯分離、一站一套、常駐程序只登記、看門狗獨立）、\n  註冊表欄位、執行器、維護頁、借 Cerberus 告警、分批順序、不做的事、待決事項\n- docs/排程盤點總表：56.231 實機 77 支（讀 Tasks XML）、其他台北主機、六分部、\n  PHP 體系（168.2 crontab / 168.227 HCLAB2）、疑似退役、共同問題、待實機確認清單\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "565fb769",
-          "date": "2026-10-12",
-          "message": "docs: ORA-01745 修正 MR !1573 已 merge，待打 tag 上台中",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "3fe288c6",
-          "date": "2026-10-12",
-          "message": "docs: 10-12 決策：台中先跑一週、台北不動；觀察週三件事（bind-user MR、Cerberus 跨站讀檔加頭、一週後驗收）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c15c727b",
-          "date": "2026-10-12",
-          "message": "docs: 10-12 台中上版，排程轉 OK；維護頁儲存 ORA-01745 修正中",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b44115b8",
-          "date": "2026-10-13",
-          "message": "fix(task): 補加訊息正確標示已審核/已列印；docs: skipPrinted 台中關閉、:comment 保留字教訓、lisweb 回退路徑同病不修",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "e8bcb6d4",
-          "date": "2026-10-13",
-          "message": "fix(task): EVENTLOG 綁定變數 :comment 是 Oracle 保留字（ORA-01745），改 :evUser/:evText",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "c82fa1e9",
-          "date": "2026-10-13",
-          "message": "docs: README 狀態與執行方式補正",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f0c855b4",
-          "date": "2026-10-13",
-          "message": "feat(runner): 商業邏輯搬進 Chronos——TASK 型內建工作＋維護頁執行請求",
-          "body": "- Tasks/：IChronosTask、TaskRegistry、PARAMS 取值；DelayCommentBackfillTask 自 lisweb 端點搬來，\n  新增 includeCompleted（已審核也補，加註不碰審核狀態）與 skipPrinted（OH_LAST_PRINT 有值不補）\n- 執行器：TASK 型在新連線上跑、逾時取消、例外才重試；每輪先處理 RUN_REQUEST（DRYRUN/RUN），\n  搶請求防重複、試跑不動 LAST_*；HTTP 型金鑰改為選配\n- CLI：run CODE [--apply] [--params json] [--task]，本機對站台 DB 試跑核對用\n- sql/002：JOB_TYPE 允許 TASK、加 RUN_REQUEST 三欄（台中已跑）\n- 台中 10-13 09:00 起由內建工作執行，09:02 試跑請求實測通過；文件更新\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "c7570797",
-          "date": "2026-10-13",
-          "message": "docs: 規劃階段一點五——工作邏輯移出 lisweb 改 PL/SQL（SQL 型），含台中「已審核未列印也補」規格；不採用 .231 備用站折衷",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "81d7ecd4",
-          "date": "2026-10-14",
-          "message": "docs: 上線切換表——八支逐支切換時點（10-20 下午六支、10-21 驗夜間後切兩支高頻），各支依舊排程實際時點排在兩次執行之間；NHI 已證實只有 56.231 觸發",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "8623f90f",
-          "date": "2026-10-14",
-          "message": "sql/005 台北檢驗雲兩筆併一筆 Data2Cloud（--scheduled，已套用）；003 同步改八支；docs 更新",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "90e6ea67",
-          "date": "2026-10-14",
-          "message": "docs: 台北 56.231 新機制 10-14 08:46 整套裝好（停用）；scripts: run-oracle-script.ps1（ODP.NET 跑 sql/ 腳本，sqlplus 會卡死）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "90418202",
-          "date": "2026-10-14",
-          "message": "docs/sql: 台北上線前準備包——001 建表（各站通用，無台中列）、004 選單與金鑰（各站通用，DEFINE 代入）、部署指南加台北七步",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "8bec31ed",
-          "date": "2026-10-14",
-          "message": "docs: 本週只做準備不動正式機；10-20 上線日清單六步，10-21 起逐支切（使用者 10-14 確認）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5a28ac0a",
-          "date": "2026-10-14",
-          "message": "feat(runner): 到期工作原子認領（LAST_RUN_AT 先推到現在）、task XML 改 Parallel／PT3H；sql/003 台北批次 3 九支登記（停用）；docs: W2 前置完成紀錄、FalconCopy／ReportHtmlSync 盤點補齊",
-          "body": "- 工作排程器 IgnoreNew 會讓長 EXE 期間完全沒有新一輪，改 Parallel；不重複執行靠 DB：ClaimDue（到期認領）＋ TryLock（NO_OVERLAP）＋ ClaimRequest\n- sql/003：TARGET／PARAMS 取自 56.231 Tasks XML 實值，含 FalconCopy 的 workDir＋TNS_ADMIN、ReportHtmlSync 的 batch 與 workDir、Data2Cloud 當日沿用 run-today.ps1\n- WebOrderArchive、upload-performance 修正版已分別 commit 到各自 repo（未部署）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "b172fbc5",
-          "date": "2026-10-14",
-          "message": "feat(runner): EXE 型執行器＋到期工作平行跑；docs: 時程提前一週（批次 3 於 10-20 上線）、PHP 排程接入指南",
-          "body": "- Program.Exe.cs：TARGET 路徑＋參數；PARAMS args／dryRunArgs／workDir（預設 exe 資料夾）／stdin／encoding（預設 big5）／okExitCodes／env；\n  沒設 dryRunArgs 的工作試跑不啟動程式；逾時 Kill(entireProcessTree)；只有啟動失敗才重試\n- Tick：到期判斷與上鎖仍在同一連線依序做，執行與寫紀錄各自一條 Task、各自開連線；Log 加鎖\n- run NAME --type EXE --target ... [--timeout]：不查表不連 DB 的 ad-hoc 試跑；連線字串改第一次用到才解密\n- 本機 7 項行為驗過（exit code、okExitCodes、試跑不啟動、逾時、stdin、找不到檔、工作目錄、Big5 輸出）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "a04dc82e",
-          "date": "2026-10-14",
-          "message": "docs: 計劃書簡化為一頁——正文只留現況、目標、時程、驗收；SOP／風險／元件／候選盤點收進摺疊區",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5e135c50",
-          "date": "2026-10-14",
-          "message": "docs: 階段二計劃書（HTML，給同仁／主管）——3 週時程 10-20～11-07、搬遷 SOP、風險與先決、批次 3 候選技術盤點；執行計畫與 README 連結",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "970ee455",
-          "date": "2026-10-16",
-          "message": "docs: CmvSync 改隨 10-20 發佈一起上（使用者 10-16 決定），登記後先試跑",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e998e5de",
-          "date": "2026-10-16",
-          "message": "docs: CmvSync 連線註記措辞修正",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "8635d42a",
-          "date": "2026-10-16",
-          "message": "docs: 階段二之後新增工作 CmvSync（新生兒 CMV 結果同步家長平台）——做成 TASK 型、不擠進 10-20、走平台 API、PARAMS 列單位",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "566c20c0",
-          "date": "2026-10-17",
-          "message": "docs: 部署包改放開發機固定位置 D:\\tmp\\chronos-deploy-20261020（scratchpad 換 session 就找不到）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "7aebdbe4",
-          "date": "2026-10-17",
-          "message": "docs/scripts: 上線日操作清單（照抄可跑的指令）；remote-task.ps1 免 RDP 遠端啟停／匯入工作排程（中文名稱假排程驗過）；腳本存成 UTF-8 BOM（PS 5.1）",
-          "body": "10-17 再次就緒檢查：Cerberus MR !54 rebase 到最新 main（另一 session 已加血型／NHI 兩顆頭，舊分支部署會蓋掉）；\nblood-type-sync 新版 --dry-run 不寫 run-history.log；到 33.229 的跨站 SMB 閒置會斷，每步前重連。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "73905e6c",
-          "date": "2026-10-17",
-          "message": "docs/sql: NHI 自費上傳排除在整合計畫外（使用者 10-17）——寫明原因與重新納入條件；台北註冊表改 REGISTER 型（sql/006 已套用）；003 改七支",
-          "body": "原因：NHI 要把 XML 複製到 168.227 共用，Chronos 以 SYSTEM 執行會被 56.231 網域信任問題擋下（1789），\n且 NHI 複製失敗仍回 0，交給 Chronos 會無聲漏傳。維持原工作排程（Administrator），Chronos 只登記。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "180a52e3",
-          "date": "2026-10-17",
-          "message": "docs: 給 IT 的 56.231 網域信任問題說明（證據、兩個可能方向、診斷與修復步驟、時段限制）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b6b86139",
-          "date": "2026-10-17",
-          "message": "docs: upload-performance 不換版——比對 7～9 月台北已上傳值與 Oracle 新算法差 0.16～0.22%（使用者 10-17：不一致就不換）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "d2fdfcb9",
-          "date": "2026-10-17",
-          "message": "docs: 計劃書 W2 同步 10-17 修訂（NHI 不切、五支週一切）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "d63e7ee4",
-          "date": "2026-10-17",
-          "message": "docs: 10-17 就緒檢查——56.231 網域信任壞了（SYSTEM 碰不到網路共用）→ NHI 這次不切；WebOrderArchive／UploadPerformance 先只換觸發叫舊 exe、改版另排；兩站都換滾檔版執行器後才上 Cerberus MR !54",
-          "body": "upload-performance 站上 2023 版從 SQL Server bill_detail 算營收，repo 版改從 Oracle BLG_TX_DTL，部署要會計確認。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9146699b",
-          "date": "2026-10-17",
-          "message": "docs: 部署指南 Cerberus 頭與驗證步驟改用按日滾檔的 log",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "ab033e38",
-          "date": "2026-10-17",
-          "message": "feat(runner): log 按日滾檔 chronos-yyyy-MM-dd.log，03:00 清超過保留天數的檔；docs: Cerberus 頭改 FilePattern chronos-*.log、跨站要帶共用帳密",
-          "body": "單一 chronos.log 從不滾檔（台中 8 天 982KB），Cerberus LogFreshness 每 2 分鐘要讀整個檔、台中那顆還是跨站，一年後幾十 MB。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "0980b46f",
-          "date": "2026-10-19",
-          "message": "fix(runner): 寫紀錄前把 Big5 存不了的字換成 ?（U+FFFD 在 .NET 算 1 byte、Oracle 存 2 bytes → ORA-01461）；EXE 輸出保留尾段；寫紀錄失敗也一定解鎖並改寫短紀錄；log 不寫 BOM；sql/003 拿掉錯的 encoding=utf-8",
-          "body": "10-19 15:00 Data2Cloud 首輪 rc=0 但紀錄寫不進去、鎖沒解，18:00 會被跳過。已人工解鎖補記；\n修正版 15:11 上兩站，15:12 立即執行驗證：紀錄 4000 bytes 中文正常、尾段 SUMMARY 全部成功、鎖已解。\n以 ODP.NET Core 3.21 在回滾交易裡重現與驗證（FFFD 3000 字失敗 → ForDb 後 OK）。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "0f0c8df2",
-          "date": "2026-10-19",
-          "message": "docs: 上線日進度（10-19 08:03：前置完成、四支已切）；切換表與操作清單日期改正（10-19 才是週一）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "4bd3984b",
-          "date": "2026-10-20",
-          "message": "功能說明欄 DESCRIPTION：維護頁看懂每支排程在做什麼",
-          "body": "可維護性是本專案的另一個目的：在維護頁就能知道各排程在做什麼，不用翻 repo。\n目前 JOB_NAME 只有一句標題、REMARK 是來歷與踩坑、PARAMS_DOC 是逐個參數，\n都回答不了「讀哪裡寫哪裡、壞了誰先發現」。比照 PARAMS_DOC 的分工加一欄：\n\n- sql/009：SCHEDULE_JOB 加 DESCRIPTION VARCHAR2(4000)，固定四段各一行\n  （做什麼：／資料流：／壞了：／文件：）；台北七支 EXE ＋ NhiAutoUpload 先填\n- IChronosTask 加 Description；DelayCommentBackfill、CmvSync 兩支寫好\n- 執行器 SyncParamsDoc 泛化成 SyncTaskDoc，PARAMS_DOC／DESCRIPTION 各自同步、\n  各自吞 ORA-00904（一欄沒加不影響另一欄）；`doc` 指令一併印功能說明\n- lisweb 側（列表名稱下顯示第一段、編輯框顯示全文）疊在 feat/schedule-params-doc\n\n部署順序同 008：各站先跑 009 → 換版執行器 → 上 lisweb，否則維護頁 ORA-00904。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "e8770e86",
-          "date": "2026-10-20",
-          "message": "sql/008：AutoAdjustBLG 說明——回溯天數不寫死預設值（台北正式是 1）、排除單位註明整串取代不是追加",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "93258654",
-          "date": "2026-10-20",
-          "message": "docs: 主機間連線已知問題速查表（56.231 信任、56.227→168.227 每日斷線、168.227→56.227 未查）",
-          "body": "把散在 Chronos 與 OrderInSql 兩個 repo 的連線問題收成一張矩陣，附判讀順序與懸而未決項，README 加連結。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "039a1687",
-          "date": "2026-10-20",
-          "message": "參數說明欄 PARAMS_DOC、EXE 型注入 CHRONOS_PARAMS：業務參數改在維護頁改",
-          "body": "同仁問「排程整合進 Chronos 了，參數還是要去各排程 config 改？能不能在維護頁改，例如排除的單位？」\nTASK 型本來就可以（PARAMS），EXE 型不行，而且 PARAMS 沒有說明沒人敢改。設計見 docs/參數整合設計.md。\n\n- sql/008：SCHEDULE_JOB 加 PARAMS_DOC VARCHAR2(4000)；台北七支 EXE 填執行器層鍵說明，AutoAdjustBLG 另填業務鍵\n- IChronosTask 加 ParamsDoc（兩支 TASK 都填）；執行器每輪比對同步到 PARAMS_DOC，不同才 UPDATE；`doc` 子命令印說明\n- 結果加 PARAMS_EFFECTIVE（實際生效值）；PARAMS 有說明裡沒有的鍵標 UNKNOWN_PARAMS（ParamsDocs.Keys/Unknown，有測試）\n- EXE 型啟動固定帶 CHRONOS_PARAMS／CHRONOS_JOB_CODE／CHRONOS_DRYRUN，程式接了就能在維護頁改；沒接的不受影響\n- 對應：lisweb feat/schedule-params-doc（頁面顯示說明、JSON 檢查、最後修改）、autoadjustblg feat/chronos-params（第一支接的 exe）\n- 部署順序：各站先跑 008 → 換版執行器 → 上 lisweb（lisweb 新版 SELECT 有 PARAMS_DOC，沒跑 008 會 ORA-00904）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "3ad4d2a2",
-          "date": "2026-10-20",
-          "message": "CmvSync：Invalid 改當放行送（值 Invalid），不再當檢驗中——曹醫師 10-20 定案不給家長看，平台比照陽性",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "400182aa",
-          "date": "2026-10-20",
-          "message": "csproj 不複製 appsettings.Local.json 到輸出（避免 publish 帶出本機設定）；README 註明本機要手動複製",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "339ee5a4",
-          "date": "2026-10-20",
-          "message": "CmvSync 內建工作：7569 結果同步到家長查報告平台（台北，先不登記）",
-          "body": "- Tasks/CmvSyncTask.cs：指定單位近 N 天的 7569 單（簽收／審核／B03 任一在區間），BLG_TX_HDR⟕ORD_HDR⟕ORD_DTL 一次帶出，分批 POST 平台 /api/lis/cases（X-Api-Key）；試跑只分類不送；輸出只有檢驗編號與狀態\n- Tasks/CmvSyncMapper.cs：純轉換——units 參數（字串或 {tenant,physician}）、0→Not detected、二審 R+A 才算放行、Invalid／空值當檢驗中、B03 作廢、ORD 不見又無 B03 略過、同單多列挑放行或最新、DOB 哨兵、MRR 參考區間\n- TaskContext 加 Config（appsettings Tasks:<Code> 區段）與 BaseDir；appsettings.json 加 Tasks:CmvSync（ApiUrl／ApiKeyFile／ConnectTo／TimeoutSec）；ConnectTo 走 ConnectCallback 保留 SNI 與憑證驗證\n- tests/Chronos.Runner.Tests（xunit，19 個測試）：mapper 規則與送平台的 JSON 形狀\n- sql/007 台北登記（ENABLED='N'）；*.key 進 .gitignore；csproj 複製 appsettings.Local.json 到輸出\n- docs/執行計畫.md：改排下一次台北發佈、執行器設定、未定項先保守；README 3-6\n\n本機實測：對台北 HCLAB 試跑 1931 近 30 天 18 筆（放行 14、檢驗中 4、Invalid 1）；本機平台非模擬模式收單 Created→Unchanged。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "1f8fa664",
-          "date": "2026-10-20",
-          "message": "docs: 階段二簡報（封面＋三個重點，方向鍵換頁、深淺色、可列印）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "da9487b5",
-          "date": "2026-10-20",
-          "message": "docs: 計劃書更新至 10-20——七支已切完、現況改實際數字（135 次全 OK、0 告警）、時程日期改正（10-19 才是週一）、上線事故說明、風險與候選表標記已解與已切",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "d3853b33",
-          "date": "2026-10-20",
-          "message": "docs: 10-20 07:20 七支全部切完（ReportHtmlSync 07:06、FalconCopy 07:15 提前）；夜間首批全 OK；Cerberus !56 加 Chronos 工作結果頭",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e178c546",
-          "date": "2026-10-21",
-          "message": "docs: 規劃 review——文件落差補正、收尾時程重排（階段二＝台北，待確認 15 項改長期）",
-          "body": "- README／執行計畫／盤點總表／參數整合設計：狀態改成實況（EXE 型與執行器 10-19 已部署、Cerberus 頭 !54/!56 已上、維護頁 TASK 支援已 merge、參數整合 10-21 上線、七支已接管）\n- 日期更正：W3 是 10-26 起（10-26 才是週一）、11-01 是週日（11-02 核對）、WebOrderArchive 新版 10-21 → 10-26\n- 收尾時程重排：10-26 週只做 56.231 本機能做的（匯出 XML、刪 7 筆舊定義、除名 32 支、REGISTER 8 類、台中驗收、lisweb 退役舊端點、Cerberus 補「該跑沒跑」）；每月績效舊定義等 11-02 核對上傳值再刪；待確認 15 項、補 exit code、PHP 試點、CmvSync 改不設期限\n- 新增階段三（台中補搬、四個分部上線）與待決（56.231 網域信任說明要不要送 IT）\n- 計劃書 SOP 第 5 步改成實際做法（通用「排程工作」頭，不逐支加頭）；多段時窗結案\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "0be0703b",
-          "date": "2026-10-21",
-          "message": "docs: 主機間連線速查表——56.227→168.227 斷線查明是 SMB session 外洩並已修，10/20「168.227 連不到 56.227」回報即同一事故",
-          "body": "- 第四列：真因（舊 pull bat 每輪 net use 不斷線，168.227 上 session 累積到 WS2003 上限 2,048 → 1130），10/20 11:41 修正、10/21 過夜驗證 0 次\n- 第七列：那則回報方向是反的，就是第四列的事故\n- 判讀順序：「05:40／11:40 先當常態」改成「1130／69 先查 session 數」\n- 懸而未決：斷線原因已查明；修正表格裡被吃掉的 UNC 反斜線\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "66366974",
-          "date": "2026-10-22",
-          "message": "docs: 除名 32 支與登記常駐程式提前到 10-27，台中驗收等改 10-29～30",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e692713d",
-          "date": "2026-10-22",
-          "message": "docs: 收尾時程順延一天——10-26 光復節放假，改 10-27（二）開工",
-          "body": "WebOrderArchive 新版 10-27、刪 7 筆舊定義 10-28、除名／登記 10-28～29、\n台中驗收與退役端點 10-30；11-02 每月績效核對不變。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "1189bb38",
-          "date": "2026-10-27",
-          "message": "docs: 10-28 加入刪 D2C-Pdf* 五支、停用檢驗雲舊版 V2",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "04c73097",
-          "date": "2026-10-27",
-          "message": "docs: CmvSync 10-21 已隨台北發佈部署（站上 DLL 確認），還差登記與 56.231 金鑰",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9b034b26",
-          "date": "2026-10-27",
-          "message": "docs: 盤點總表——檢驗雲舊版 V2 與 D2C-Pdf* 五支的盤點結論（建議停用／刪，待使用者決定）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "850beff3",
-          "date": "2026-10-27",
-          "message": "10-27 收尾：除名 32 支、登記常駐程式 9 筆、AutoAdjustBLG 參數搬進 PARAMS",
-          "body": "- 56.231 刪 32 支已停用排程定義（XML 89 份先備份到開發機 D:\\tmp\\chronos-task-backup-20261027）；\n  盤點總表 1-3 改寫替代品對照：OrderInSql 一支都沒取代，多數是 VisionReportHub，4 支是對方已不用\n  （VRH 正式 DB 確認常誠正常、緯創刻意收掉；聯準兩年報告 Appointments 未開待 VRH 專案確認）\n- sql/010：台北登記 9 筆 REGISTER（AuthoriseQueue、VisionReportHub、OrderInSql、NotificationPlatform、\n  HCINI、168.227 共用修補層、Oracle job 兩支、DB 遠端備份），含 DESCRIPTION\n- sql/008：AutoAdjustBLG 參數說明改成給同仁看的精簡版（台北 PARAMS 已由使用者寫入全部 14 個業務鍵，\n  08:20 首輪來源全為 PARAMS、OK）\n- remote-task.ps1：工作名稱有空白時 sc.exe 回 1639，binPath 內層引號改跳脫成 \\\"\n- WebOrderArchive 新版已部署（站上設定檔不動），10-28 02:05 首輪驗收\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "524bc6af",
-          "date": "2026-10-28",
-          "message": "docs: 簡報第一張加上 10 筆 REGISTER，維護頁 17 支全貌",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c0c65b31",
-          "date": "2026-10-28",
-          "message": "docs: 簡報與計劃書更新到 10-28 現況（15,436 次零失敗、56.231 剩 35 支）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e9bc5879",
-          "date": "2026-10-28",
-          "message": "10-28 收尾：刪 7 筆舊定義＋D2C-Pdf* 五支、停用檢驗雲舊版 V2；WebOrderArchive 新版首輪 OK",
-          "body": "- 七支已由 Chronos 接手滿一週，舊工作排程定義刪除（每月績效留 11-02 核對後刪）\n- D2C-Pdf* 五支（10-03 PDF 功能臨時工作，回填已完成）刪除，logs\\pdf-*.cmd 與 mktask.* 備份到\n  D:\\tmp\\chronos-task-backup-20261027\\_d2c-pdf-cmd 後刪（裡面寫死身分證號）\n- \\雙向連線與報告\\檢驗雲上傳（Data2CloudV2）只停用，觀察一週再刪\n- 56.231 自訂排程 79 → 35（Chronos 1、內部排程 12、雙向連線 22）\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "1a2e2469",
-          "date": "2026-11-02",
-          "message": "docs(連線矩陣): 開發機開 SMB1 用戶端後可直連 168.227",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "765da0a2",
-          "date": "2026-11-04",
-          "message": "docs: 每月績效收尾——台中 2026/10 已補傳、台北舊定義已刪；12-01 前決定告警",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "ac578302",
-          "date": "2026-11-04",
-          "message": "docs: 每月績效 11-04 核對——台北合理、舊定義待刪；台中 2026/10 沒進 BBS 待補傳",
-          "body": "另記：站上程式可能不是從 bill_detail 算（Mode=Oracle）；NHI 複製失敗仍寫 OK 列待辦。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c44ff08d",
-          "date": "2026-11-04",
-          "message": "docs: 11-04 Cerberus 該跑沒跑 config 已上 56.231、PatchNote 653 已翻公開",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "08503419",
-          "date": "2026-11-04",
-          "message": "docs: 11-04 三項收尾——台中驗收通過、lisweb 退役端點 MR !1614、Cerberus 該跑沒跑 MR !68",
-          "body": "- 台中一週驗收：近 14 天 369 筆候選、規則＋批次都沒觸發 0 筆；批次補過 122 張註解仍在\n- lisweb 1.5-7 退役六個檔 MR !1614（Ken review）\n- Cerberus Chronos工作兩顆頭加「執行器沒在排它」「該跑沒跑」MR !68；config 尚未送 56.231\n- PatchNote 653 翻公開待過目措辭\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "a3d13257",
-          "date": "2026-11-19",
-          "message": "docs(README): 補 Chronos 跟底下排程的關係、跟工作排程器的差別；狀態列更新到 11-04",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f000d00c",
-          "date": "2026-12-01",
-          "message": "docs: 發佈預約草稿補 56.210 首次驗證結果",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "52b0ed0a",
-          "date": "2026-12-01",
-          "message": "docs: 發佈預約草稿整合重排，補機器設定檔與進度",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "2d6fe721",
-          "date": "2026-12-01",
-          "message": "docs: 發佈預約草稿補 56.210 唯讀摸底結果（build 與冒煙環境都已具備）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "d3c5c454",
-          "date": "2026-12-01",
-          "message": "docs: 發佈預約草稿補發佈機方向（留在 56.210，自己讀預約，Chronos 只登記）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "8a5d64ac",
-          "date": "2026-12-01",
-          "message": "docs: LISWeb 發佈預約設計草稿（Chronos 當預約與紀錄層）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "54ef7a94",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿補台北外網的做法（自動驗連線字串、只驗 warmup）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c12b13e8",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿補自動打 tag 的實作與整條流程時間表",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "14e412b2",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿：自動打 tag 定案（210 前一天 18:00）、預約頁本機實測結果",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "3908cabe",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿補預約頁第一版（lisweb !1739）與自動打 tag 的評估",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5788c7ad",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿補 12-02 冒煙卡死的查證結果與修法",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e8b432bd",
-          "date": "2026-12-02",
-          "message": "docs: 修正發佈預約草稿兩處被跳脫字元弄壞的路徑",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "4179f3a1",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿補 12-02 從 56.210 首次實發結果（發佈成功、冒煙在背景身分下卡死）",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "92c95c03",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿補「發佈單＋常駐排程」試行做法與縮短發佈時間的評估",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c5e6ac03",
-          "date": "2026-12-02",
-          "message": "docs: 發佈預約草稿補「從 210 手動發一站」的做法與判讀重點",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
         }
@@ -39534,7 +39742,7 @@
     },
     {
       "name": "Management\\OfficeAutomation",
-      "totalCommits": 7,
+      "totalCommits": 8,
       "commits": [
         {
           "hash": "cde4b45b",
@@ -39590,6 +39798,14 @@
           "message": "初始化辦公室自動化專案：品質指標月報骨架",
           "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
           "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5053b3b5",
+          "date": "2026-12-03",
+          "message": "docs(hr): 新增 HR 資料夾，備份 AI／資料應用工程師 104 職缺內容",
+          "body": "AI 定位改為輔助工具、新增「我們重視的」段落，必要條件 ML 與 LLM／RAG 改任一項。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
           "tags": []
         }
       ],
@@ -40321,7 +40537,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 875,
+      "totalCommits": 877,
       "commits": [
         {
           "hash": "4bdff543",
@@ -47322,13 +47538,29 @@
           "body": "🤖 自動生成於 2026-12-02 07:05",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "21a6be12",
+          "date": "2026-12-03",
+          "message": "docs: 更新彙整資料 2026-12-03",
+          "body": "🤖 自動生成於 2026-12-03 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "cf775967",
+          "date": "2026-12-03",
+          "message": "docs: 每日工作紀錄 2026-12-02 (78 commits)",
+          "body": "🤖 自動生成於 2026-12-03 07:05",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "side"
     },
     {
       "name": "ParkFee",
-      "totalCommits": 525,
+      "totalCommits": 527,
       "commits": [
         {
           "hash": "caa33437",
@@ -51528,6 +51760,22 @@
           "message": "fix(維護頁): 自行車配位不再顯示到同號機車位；版面加寬",
           "body": "- assign-seat list：自行車車位鍵改 B017（地面號碼和機車 1–655 撞號，\n  自行車 17 曾顯示在機車位 17 上，按解除或更新指派會動到自行車）\n- assign-seat assign：查佔用時排除自行車，換位到 1–164 號機車位不再被誤擋\n- 未繳費批次解除清單、抽籤已分格數不含自行車（自行車免費）\n- 已佔用清單的自行車列不可點\n- 維護頁外框放寬到 1600px、右欄 300 → 380px\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "e80c69f3",
+          "date": "2026-12-03",
+          "message": "docs(TODO): 自行車顯示 12/3 已修（維護頁唯讀地圖、住戶頁不顯示待繳費）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "b257fe4e",
+          "date": "2026-12-03",
+          "message": "feat(自行車顯示): 維護頁地圖畫出自行車位（唯讀），住戶頁自行車不再顯示待繳費",
+          "body": "- 維護頁：自行車位 164 格畫在同一張圖，紅＝已配、黑＝鎖定、藍＝空位；點了看戶號／第幾輛／特徵，不能指派、解除、換位\n- assign-seat list 多回傳特徵（自行車沒有車牌，靠特徵認車）\n- 住戶頁（結果確認、我的登記）：自行車有車位顯示「已配位／自行車免費，不用繳費」，不出期限與逾期提醒\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
           "tags": []
         }
       ],
