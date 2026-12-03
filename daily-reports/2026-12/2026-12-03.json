@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-03",
+  "weekday": "四",
+  "work_projects": [
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "5c96f499",
+          "time": "18:13",
+          "message": "memory(lisweb): 210 自動打 tag 首次實跑成功",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "a1930418",
+          "time": "12:56",
+          "message": "chore: session 收尾備份 2026-12-03（uclcloud-app：iOS 確效、實機測試、補轉教訓）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "6da1ad04",
+          "time": "11:41",
+          "message": "chore: session 收尾備份 2026-12-03（新增 gdoc-coedit skill、bordeaux-ii 大廳辦法草案 memory）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "79cc50d7",
+          "time": "10:45",
+          "message": "bordeaux-ii memory：11 月財報待追事項更新（北國霖已說明）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "dcd0b8bb",
+          "time": "08:47",
+          "message": "lisweb-deploy: 自動打 tag 改成替最近一個有預約的發佈日打，main 有新 commit 就補流水號",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "6ed15c56",
+          "time": "08:40",
+          "message": "chore: session 收尾備份 2026-12-03（lisweb LT270 F10/二審者）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "60ce3de9",
+          "time": "08:38",
+          "message": "chore: session 收尾備份 2026-12-03（BT403 帳別預設月結帳）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "b3972cd0",
+          "time": "07:33",
+          "message": "memory: 發佈預約列第一順位、週五不上版、綁 MR",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "45bb8d54",
+          "time": "07:30",
+          "message": "lisweb-deploy: 發佈預約為第一順位；book-deploy.ps1 代登記預約（可綁 MR、預設跳過週五）；每站發完即回報預約頁",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 9
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "64262a7f",
+          "time": "08:47",
+          "message": "fix(發佈預約): 綁定 MR 的順延只在發佈日前一天傍晚判斷",
+          "body": "發佈機改成每天傍晚替最近一個有預約的日期打 tag，同一天會被問好幾次；更早問的時候 MR 還可能趕上下一個流水號，不該先順延。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "d5afb514",
+          "time": "08:39",
+          "message": "docs(LT270): 補 F10 清除快捷鍵與二審者顯示的說明",
+          "body": "- Documents/Pages/LT270：快捷鍵表補 F2/F8/F10、下一筆更正為 Alt+PageDown；\n  新增畫面下方檢驗師/Authorised by/Ref. Range 的資料來源與 withAuthoriseBy 參數說明\n- 操作手冊 md 正本：LT270 操作重點補二審人員顯示與 F10 清除\n\n對應程式 MR!1752。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "fe62477a",
+          "time": "08:37",
+          "message": "feat(發佈預約): 功能選單節點腳本（系統管理 > 其他，權限比照版本紀錄管理）",
+          "body": "台北 2026-12-03 已執行。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "222b2ffb",
+          "time": "07:45",
+          "message": "feat(LT270): F10 清除並回到實驗室編號；畫面下方顯示項目的二審者",
+          "body": "新竹需求：\n1. F10 = 清除（等同右上角「清除」），游標直接回到實驗室編號。\n   擋掉瀏覽器預設的 F10（Chrome 會把焦點移到瀏覽器選單），按一次就到位。\n   有視窗開著或正在讀取/審核中不動作，避免誤觸。\n2. 游標所在項目已二審時，畫面下方顯示「Authorised by 帳號」（比照原廠 HCLAB）。\n   二審者 = OD_CTL_FLAG2='A' 的 OD_UPDATE_BY；GetReportDetails 預存程序沒回這欄，\n   另外查一次，只有 LT270 帶 withAuthoriseBy=true 時才查，不必各分部改預存程序。\n\n順帶：換單號 / 清除時，把畫面下方殘留的檢驗師、參考區間一併清掉。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "f689bf9a",
+          "time": "07:41",
+          "message": "feat(BT403): 帳別預設帶「月結帳」",
+          "body": "進頁面與按「清除條件」後，帳別預選代碼 0（月結帳）；該站沒有代碼 0 則維持空白。\n新竹反映每次都要手選。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "a18d42db",
+          "time": "07:29",
+          "message": "feat(發佈預約): 預約可綁定 MR（合併才發，沒合併自動順延）；預設發佈日跳過週五與週末",
+          "body": "- 預約多一欄「等這支 MR 合併才發」，從還沒合併的 MR 選\n- 發佈機前一天 18:00 問預約時，綁定的 MR 還沒合併就順延到下一個發佈日；當天 07:00 再確認 MR 有進版號\n- 從第一次預約的發佈日起超過 7 天等不到自動取消；下一個發佈日同站已有預約則取消不重複\n- 原則上週五不上版：預設發佈日跳過週五、週六、週日（週四預設下週一），手動選仍可預約並提醒\n- BBS.DeployBooking 加 WaitMrIid、PostponeCount、OrigDate 三欄\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 6
+    },
+    {
+      "name": "OfficialWebsites\\uclcloud-app",
+      "commits": [
+        {
+          "hash": "e40972da",
+          "time": "12:52",
+          "message": "docs: iPhone 7 實機測試五項全過，記下刪除後補轉的結果",
+          "body": "刪除雲端報告成功面用使用者帳號測過；補轉只帶回 10 份中的 3 份，使用者決定不追。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "39d9731e",
+          "time": "12:40",
+          "message": "合併 MR !100: docs/iphone7 test results",
+          "body": "docs/iphone7 test results\n\nSee merge request ucl/officialwebsites/uclcloud-app!100",
+          "category": "合併MR"
+        },
+        {
+          "hash": "76f05579",
+          "time": "12:40",
+          "message": "docs: 更正推播觸發方式，記下刪除雲端報告成功面的測法",
+          "body": "- 推播不是補轉觸發，是在正式庫 ReportNotifications 新增一筆待發通知，後端 12:32 照正式流程發出\n- 刪除成功那一面改用使用者自己的帳號測，之後補轉回來；刪除前基準 10 份、208 筆\n- 四項結果已寫進 iOS 確效報告（audit-integration !65）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "54f58146",
+          "time": "12:36",
+          "message": "docs: iPhone 7 實機測試結果（五項過四項，刪除成功待測試帳號）",
+          "body": "2026-12-03 用 iPhone 7／iOS 15.8／App Store 版 1.1.0 實測：\n原始報告 PDF、推播（含完全關閉後點通知直達報告）、推播內容、身分證遮罩通過；\n刪除雲端報告密碼打錯通過，成功那一面等 Windows 線準備一次性測試帳號。\n另記兩件事：確認框的勾選框會被鍵盤擠到看不到；Xcode 27.2 不支援直接裝到 iOS 15。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "0634d94b",
+          "time": "11:57",
+          "message": "docs: 加 iPhone 實機測試清單（里程碑與 iOS 確效報告都在等這一輪）",
+          "body": "iOS 確效報告 2026-12-03 已出（audit-integration !65），五項留空待實機：\n原始報告 PDF、刪除雲端報告、新報告推播、推播內容、身分證遮罩。\n清單給 Mac 這條線照著測，結果填回表內。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "Management\\AuditIntegration",
+      "commits": [
+        {
+          "hash": "d928bcb1",
+          "time": "12:50",
+          "message": "iOS 確效報告：刪除雲端報告實機通過，全部項目完成",
+          "body": "2026-12-03 iPhone 7 以使用者帳號實測：存摺清空、同意上傳自動關閉；\n後端確認 208 筆雲端報告刪除。確效表已無留空項目。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "3d32a2df",
+          "time": "12:41",
+          "message": "檢驗雲存摺里程碑：推播驗證改寫為「以 iPhone 實機驗證」",
+          "body": "實際是 2026-12-03 用 App Store 正式版 1.1.0 在 iPhone 7 上驗的，不是 TestFlight。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "0d9e9ae0",
+          "time": "12:38",
+          "message": "iOS 確效報告：補上 2026-12-03 iPhone 7 實機測試結果",
+          "body": "PDF、新報告推播、推播內容、身分證遮罩四項通過並打勾；\n刪除雲端報告只測了密碼錯誤，成功那一面待測試帳號確認，仍留空。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "ebaa4ebd",
+          "time": "11:51",
+          "message": "檢驗雲存摺：新增 iOS 版軟體確效報告（XRM0401001）",
+          "body": "Android 版確效報告寫明 iOS 版於第二階段另行確效，這份補上。\n- 版本 iOS 1.1.0 (6)，首次上架 1.0.0 (4)\n- 自動化測試 2026-12-03 重跑：App 58 項通過；後端 1,258 項中 1,253 項通過，\n  5 項需本機 LocalDB、這台沒裝而未能執行\n- 功能、安全、上架驗證各列驗證方式；只有查得到紀錄的才打勾\n- TestFlight 實機未做的留空：原始報告 PDF、刪除雲端報告、新報告推播、身分證遮罩\n- 腳本：build_one 加 suffix，只產這份用 `python build_app_design_docs.py iOS`\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "name": "LIS\\Schedule\\Chronos",
+      "commits": [
+        {
+          "hash": "7e93344e",
+          "time": "08:47",
+          "message": "docs: 發佈預約：自動打 tag 改為每天替最近一個有預約的發佈日打，有新 commit 補流水號",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "78ce00b4",
+          "time": "07:32",
+          "message": "docs: 發佈預約：優先順序、12-03 首次依預約發五站結果、綁定 MR 與週五不上版",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "Management\\OfficeAutomation",
+      "commits": [
+        {
+          "hash": "5053b3b5",
+          "time": "19:25",
+          "message": "docs(hr): 新增 HR 資料夾，備份 AI／資料應用工程師 104 職缺內容",
+          "body": "AI 定位改為輔助工具、新增「我們重視的」段落，必要條件 ML 與 LLM／RAG 改任一項。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "ParkFee",
+      "commits": [
+        {
+          "hash": "e80c69f3",
+          "time": "16:08",
+          "message": "docs(TODO): 自行車顯示 12/3 已修（維護頁唯讀地圖、住戶頁不顯示待繳費）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "b257fe4e",
+          "time": "16:08",
+          "message": "feat(自行車顯示): 維護頁地圖畫出自行車位（唯讀），住戶頁自行車不再顯示待繳費",
+          "body": "- 維護頁：自行車位 164 格畫在同一張圖，紅＝已配、黑＝鎖定、藍＝空位；點了看戶號／第幾輛／特徵，不能指派、解除、換位\n- assign-seat list 多回傳特徵（自行車沒有車牌，靠特徵認車）\n- 住戶頁（結果確認、我的登記）：自行車有車位顯示「已配位／自行車免費，不用繳費」，不出期限與逾期提醒\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "21a6be12",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-03",
+          "body": "🤖 自動生成於 2026-12-03 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "cf775967",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-12-02 (78 commits)",
+          "body": "🤖 自動生成於 2026-12-03 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "summary": {
+    "workCommits": 27,
+    "sideCommits": 4,
+    "totalCommits": 31
+  }
+}
