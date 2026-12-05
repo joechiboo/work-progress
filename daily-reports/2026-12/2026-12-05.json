@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-05",
+  "weekday": "六",
+  "work_projects": [
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "f5778a65",
+          "time": "11:43",
+          "message": "lisweb: 實驗室標籤列印與發佈預約一場多 MR 的 memory；book-deploy 支援掛到既有場次",
+          "body": "- book-deploy.ps1：BBS 有 DeployBookingMr 時同站同日掛到既有場次（沒有就退回舊行為）；List 列出各場 MR；Cancel 一併取消 MR；新增測試用 -ConnectionString\n- SKILL.md：同站同日掛同一場補打下一號、18:00 截止\n- memory：lab_label_print_unification、feedback_deploy_booking_same_day_next_serial；更正 !1750 已 merge\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "23245d94",
+          "time": "11:40",
+          "message": "memory(argus): 2026-12-05 咖歌疑雲與黑盒子紀錄改善",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "82113f73",
+          "time": "09:32",
+          "message": "chore: session 收尾備份 2026-12-05",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "afcc100e",
+          "time": "09:09",
+          "message": "chore: session 收尾備份 2026-12-05（危險數據清單V2 數值+判讀）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "9f68d988",
+          "time": "09:09",
+          "message": "chore: session 收尾備份 2026-12-05（SMA 異常女性清單後續）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "05381f46",
+          "time": "09:08",
+          "message": "chore: session 收尾備份 2026-12-05（SU101 F9 帳號清單、Cathy 休假 reviewer 改 Ken）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "bd18aa4d",
+          "time": "09:08",
+          "message": "chore: session 收尾備份 2026-12-05",
+          "body": "",
+          "category": "其他"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "name": "OfficialWebsites\\uclcloud-app",
+      "commits": [
+        {
+          "hash": "22fec516",
+          "time": "12:05",
+          "message": "docs: 本所 LIS 資料推估個人內變異的可行性，新增 RCV 入門筆記",
+          "body": "- 規劃文件新增「第三條路：用本所 LIS 資料自己算」：台北一年資料 9 項的人數、配對數、粗估 RCV，與 EFLM 對照、判讀與五點修正\n- 新增 docs/RCV與生物變異入門.md：CVA、CVI、CVG、RCV、II、APS 的觀念與算法，直接法與間接法\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "82052953",
+          "time": "11:57",
+          "message": "docs: 同意書簽名區改底線、開頭收一行、第八條保留線上撤回",
+          "body": "- 簽名區照公司既有同意書（XRA118、附件二十一）改用底線，不用表格\n- 「含聯合集團各分所」移到前言，開頭雙方收成一行\n- 第八條改「書面或乙方指定之線上方式」撤回；新增待決第 8 項與線上關閉的做法\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "e880a52a",
+          "time": "11:52",
+          "message": "docs: 同意書條文配合一頁版精簡，記錄 Word／PDF 產生方式",
+          "body": "第五條、第九條、第十條與簽署欄用字精簡，意思不變（Word 版壓在 A4 一頁）。\nWord／PDF 不進 repo，產生腳本在 D:\\tmp\\partner-consent-20261205。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "e7877387",
+          "time": "11:50",
+          "message": "docs: RCV 的 CVI 換成 EFLM 資料庫現行值，補使用授權限制",
+          "body": "- 9 個項目的 CVI／CVG 取自 EFLM Biological Variation Database（2026-12-05 查），取代原本憑印象的概算表\n- 舊站 2016 年用的 ALT、AST、HDL CVI 明顯偏高，註明不能沿用\n- EFLM 條款：放進軟體應用程式或商業用途要書面授權並付費，列出兩條路待主任決定\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "c6a77e31",
+          "time": "11:42",
+          "message": "docs: 外部檢驗所上傳同意書草稿（第 3 階段）",
+          "body": "合作檢驗所委託我們檢驗的報告上傳到檢驗雲前，請對方簽署的同意書。\n含流程定位（同意書 → 開通 DATA2CLOUD）、7 項待主任決定事項、同意書本文與附表。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "2c7df167",
+          "time": "11:42",
+          "message": "feat(發佈預約): 一個場次可掛多支 MR；同站同日掛同一場補打下一號，沒準備好的 MR 個別順延",
+          "body": "主任 2026-12-05 定兩個原則：\n1. 18:00 截止：發佈日前一天 18:00 前合併的才進那一場的 tag\n2. 同站同日已有場次（甚至已打 tag）→ MR 掛到同一場，前一天 18:00 自動補打下一個流水號\n   （.002 → .003），不排到別天；一支 MR 沒準備好不能拖住整站\n\n- 新表 BBS.DeployBookingMr：場次（DeployBooking）底下掛多支 MR，狀態 Active／Moved／Cancelled\n- Create：同站同日已有「已預約」場次且有給 MR → 掛上去（attached），說明接在後面；不再略過\n- RollUnready：逐支 MR 判斷\n  - 場次還有準備好的 MR（或沒掛 MR）→ 照發，沒準備好的移到該站下一個發佈日（沒有場次就自動開）\n  - 掛的 MR 全部沒準備好 → 下一天沒場次就整場順延（保留預約人與說明），有就併過去、這場取消\n  - 超過 7 天自動取消（沿用）\n- 新 API RemoveMr：從場次拿掉一支 MR，場次照發\n- 預約頁：每場列出掛的 MR 與狀態（已進版號／已合併等打 tag／等合併／已移到某天），可拿掉；\n  選了 MR 時已預約的站可以勾（會掛到那一場）\n- 舊欄位 WaitMrIid 保留：讀取時自動補搬進新表，上版前用舊頁登記的也不會漏\n- 發佈機（56.210）用的 Today／Booked／Tagged／Report 輸入輸出不變，210 不用動\n- 本機 SQL Express 用同一份 Repository 與建表 SQL 測 34 個情境全過；建表 SQL 可重複執行\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "a807b8ed",
+          "time": "10:59",
+          "message": "feat(LabLabelPrint): 分部上下相容－建表 SQL 各站通用、未建表友善提示、站別可預設舊版",
+          "body": "- 建表 SQL 改為各站通用（CALIB_LABEL_建表與選單(各站通用).sql）：\n  權限自動＝該站「檢驗試劑標籤」啟用中的群組＋管理群組 1\n  （台北 1、37、81；台中 1、30、34、35；新竹、嘉義只開 1）\n- CalibLabel API：有權限但沒建表（ORA-00942）時回「本站尚未開通儀器校正標籤」，不丟 Oracle 錯誤碼\n- 新增 SYS_PARAMETER LabelTestPrint_DefaultLegacy：設 Y 的站選單預設開舊版畫面，\n  舊版提供「前往新版」(?legacy=0) 試用；站別預設不寫「(舊版)」紀錄。台中先設 Y\n- README：分部開通步驟、上下相容對照、站別預設舊版\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "8694472a",
+          "time": "10:50",
+          "message": "feat(LabLabelPrint): 實驗室標籤列印－新增儀器校正標籤、整合檢驗試劑標籤、共用 labelPrint.js",
+          "body": "台北需求：溫度計（冷藏／常溫 Log Tag、溫度計）與離心機每半年校正後印標籤，\n原本用 Word 一張張改。改在 LISWeb 維護設備、填器差值、批次送標籤機列印。\n\n- 新頁 LabLabelPrint：兩個選單入口導到同一頁，依權限顯示分頁\n  - /Home/LabelTestPrint（檢驗試劑標籤）→ 藥劑分裝／驗收／泡藥／自訂，權限維持原樣\n  - /Home/CalibLabel（儀器校正標籤）→ 儀器校正，PERMISSION 'CalibLabel'\n- 儀器校正：設備主檔 CALIB_LABEL_DEVICE＋校正紀錄 CALIB_LABEL_LOG\n  - 下次查核＝查核日 +6 個月 -1 天，可逐列或批次修改\n  - 預設全選使用中設備；器差空白按 Tab 帶入上次數值\n  - 送列印服務 multiLine=1，需服務 V2026.12.05 以上（舊版會假裝成功，頁面先查版本擋下）\n- 試劑／QC 標籤：送給服務的參數與舊頁相同，版面不變；同時送 col1/col2 與舊參數名，\n  避開 Service 版驗收標籤日期空白的問題；修正網址未編碼\n- 舊版保留在 /Home/LabelTestPrint?legacy=1（原 LabelTestPrint.cshtml 改名 LabelTestPrintLegacy），\n  每次進入寫 EVENTLOG U01「(舊版)」，上線 3 個月後檢討移除\n- 新增 Scripts/labelPrint.js：標籤列印共用程式（服務位址、編碼、狀態／版本檢查、剝紙設定），\n  之後其他標籤頁改版都改用它\n- 快捷鍵：F2 操作說明（Files/Help/LabelHelp.json）、F8 列印\n- 文檔：Documents/Projects/實驗室標籤列印/README.md（設計、標籤頁盤點、舊版移除 SQL、上線步驟）\n- DDL：SchemaModify/儀器校正標籤/CALIB_LABEL_建表與選單(台北).sql（測試機 56.225 已跑，正式未跑）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "a9e10132",
+          "time": "09:21",
+          "message": "feat(BT201): 過期編號改病人資料時提示先回復ORD（Tickit #574）",
+          "body": "超過三個月的單只剩 HORD，BT201 存檔刻意不觸發 HC010（ID_POLL_FLAG=Y），\n改姓名等病人資料只會改到帳務/會員主檔，HORD 與網路查詢報告仍是舊的；\nLT302 列印讀會員主檔看起來正確，使用者不會發現（新竹 Tickit #573）。\n\n- GetSaveConflictInfo 多帶 IS_ARCHIVED（HORD 有、ORD 沒有，與 Create 更新模式同條件）、\n  性別/生日/病歷號，以及登入者是否有「回復ORD」(RestoreORD) 選單權限\n- BT201 存檔前：過期編號且姓名/身分證/生日/性別/病歷號/單位有改才跳確認，\n  列出改了什麼；確定=照樣存檔（只改帳務），取消=不存\n  - 有回復ORD權限：取消時另開回復ORD頁並帶入單號\n  - 沒權限：提示聯絡資訊室\n  - 寫 Seq 事件「BT201過期編號修改病人資料」\n- 存檔前查詢抽成 getSaveConflictInfo 共用，姓名比對抽成 saveCheckNameMatch（行為不變）\n- RestoreORD 頁支援 ?TNO= 自動帶入查詢，回復後提醒回 BT201 分頁再存一次\n\n存檔邏輯（ID_POLL_FLAG 判斷）未改；封存修改需主管審核留待封存案討論。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "name": "Argus",
+      "commits": [
+        {
+          "hash": "092abb94",
+          "time": "11:35",
+          "message": "fix(music): 續攤不撈最近播過的那一半——「老是那幾首」、剛播完又來一次",
+          "body": "2026-12-05 使用者覺得「常播的就那幾首」「隨機好像有問題」，當天也看到〈備胎〉播完 2 秒又播一次。\n亂數本身沒壞，是抽法：每次從全部已撥（242 首）抽、抽完放回去，一天播 120 首左右，\n照機率每天有二、三十首重複，剛播完的也抽得到。\n\n現在記住最近播完的歌（MarkPlayed 時記 SongKey），續攤時最近播過的那一半排除在外；\n那一半都挑不到（全在排隊、被擋）才輪到最近播過的，所以不會撈不出歌。🎲 手動撈也是同一套。\n記憶體裡的名單在服務重啟後，從黑盒子的紀錄檔（昨天、今天的「搬檔:已撥」）補回來。\n\n效能：多一份記憶體名單（上限 1000 筆）；重啟後第一次續攤讀兩天的紀錄檔（幾百行），之後不再讀。\n\n本機實測：10 首歌輪 25 次，任意連續 5 首不重複、每首都輪得到、同一首兩份只算一首；\n重啟後接著輪也不重複；一次撈 10 首照樣撈得出來。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "2cf9d897",
+          "time": "11:31",
+          "message": "feat(music): 黑盒子也記自動續攤與從「播過」點回來的歌",
+          "body": "2026-12-05 上線 !107 後馬上看到〈備胎〉播完 2 秒又播一次：待播清單空了，自動續攤從已撥隨機撈，\n剛好撈到剛播完的那首。黑盒子只看得到「搬到已撥」跟「又開始播」，中間那一步沒有記，看起來像電視出錯。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "5ee3a6c7",
+          "time": "11:25",
+          "message": "feat(music): 黑盒子記下每首為什麼結束、誰按的跳過，存檔留 7 天",
+          "body": "2026-12-05 使用者覺得「一直被咖歌、好像播 5～10 秒就換」，黑盒子卻回答不了：\n- 播完跟 ⏭ 跳過都只記成「搬到已撥」，分不出來\n- 語音、別台面板、遙控器送來的跳過完全沒記，伺服器的來源 IP 只進主控台\n- 時間沒有日期，跨過午夜排錯；只在記憶體留 300 筆（約 16 小時），事後來問早就蓋掉了\n\n現在：\n- 每首結束記原因與播到第幾秒：播完／電視音樂列 ⏭／待播清單卡片 ⏭／遙控器台▲／別台或語音送來的跳過\n  （舊版頁面沒帶原因的標「未回報」）\n- /api/music/skip 記一筆「跳過請求」，含來源 IP 與 User-Agent；/api/music/remove 記來源 IP\n- 電視上音樂暫停與接回去的那一刻也記（牆變黃、午休、靜音……聽起來跟被跳過一樣）\n- 每筆同時寫進 Music\\logs\\diag-日期.jsonl，留 7 天（放 Music 底下，上版不會被清）；\n  GET /api/music/diag?date=yyyy-MM-dd 讀那一天；即時那支的時間欄位帶日期\n\n效能：每筆一行文字，一天幾百行，沒有額外查詢。\n\n本機實測：暫存資料夾起一份、Chrome 實際按，17 項（音樂列 ⏭、遙控器台▲、別台送來的跳過與來源、\n播完、暫停與接回去、從清單拿掉、舊版頁面、寫檔與 ?date=）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "LIS\\LocalPrintHttpService",
+      "commits": [
+        {
+          "hash": "938f9437",
+          "time": "10:51",
+          "message": "feat(多行文字標籤): 新增 multiLine=1 通用多行文字標籤；版次 V2026.12.05.01",
+          "body": "給 LISWeb「實驗室標籤列印」(Home/LabLabelPrint) 的儀器校正標籤使用\n（台北：Log Tag／溫度計／離心機每半年校正後印標籤）。\n\n- multiLine=1，line1～line10，每行靠左、行距平均分配\n- w／h 指定標籤尺寸 (mm)，不帶用 appsettings 的 LabelWidth／LabelHeight\n- fontSize 不帶時自動計算：取「行高 85%」與「最長一行塞得進寬度」較小者\n- 用 UTF-8 重新解析原始 query，內容含 /、℃、全形標點都不會解錯\n- 支援 peel、amounts、font\n- 僅新版 Windows Service；舊版 Console 不支援\n- 未帶新參數時其他標籤版面完全不變\n- 版次 V2026.12.05.01，更新 INSTALL.md 版本紀錄、更新步驟說明、API-SPEC 第 20 節\n\n本機 DT2205（40×25mm）實印 4 行、5 行，剝紙模式 OK。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "b7e3ab1a",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-05",
+          "body": "🤖 自動生成於 2026-12-05 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "0985a101",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-12-04 (42 commits)",
+          "body": "🤖 自動生成於 2026-12-05 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "summary": {
+    "workCommits": 20,
+    "sideCommits": 2,
+    "totalCommits": 22
+  }
+}
