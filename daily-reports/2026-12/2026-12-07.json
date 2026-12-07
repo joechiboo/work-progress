@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-07",
+  "weekday": "一",
+  "work_projects": [
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "576ce1e4",
+          "time": "19:56",
+          "message": "docs(SU101): 帳號載入、停用與異動紀錄說明（含存檔紀錄缺口）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "57024da6",
+          "time": "19:56",
+          "message": "docs(SU101): 帳號載入、停用與異動紀錄說明（含存檔紀錄缺口）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "a27acea3",
+          "time": "16:31",
+          "message": "fix(LT274): 檢體標示過長時縮字並允許折行，避免表頭標籤被擠成兩行",
+          "body": "檢體標示 20 碼（宜蘭對方 HIS 單號）加上 eGFR 單位 mL/min/1.73m2 同時出現時，\n表頭標籤欄被擠到 74.6px（五個全形字需 75px）而折行。\n檢體標示值超過 14 碼縮成 11px，並加 word-break:break-all 當保險。\n測試編號 6112784851。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "9048ad97",
+          "time": "14:36",
+          "message": "fix(SU101): 舊系統建立的帳號載不出資料、停用(HCLAB)無法勾選（新竹）",
+          "body": "1. 載不出資料：GET api/User 讀 BBS 的到職/離職日，BBS 沒有這個帳號時\n   Data 為 null，直接取屬性丟 NullReferenceException → 500，畫面沒反應。\n   舊系統時期建立、沒在 SU101 存過檔的帳號（多半已停用）都會中。\n   改成 BBS 查無資料時日期留空，其餘欄位照常載入。\n2. 停用(HCLAB)：原本只有資訊組能勾，分部沒有資訊組帳號，要停用只能回舊系統。\n   能進 SU101 的人本來就能改帳戶狀態與全部權限，拿掉這個限制。\n3. 載入失敗時跳訊息，不再只寫 console。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "dea5d592",
+          "time": "14:09",
+          "message": "feat(LabLabelPrint): 儀器校正分組標題列可整組帶入溫度與查核日期",
+          "body": "台北回饋：同一組（冷藏/常溫 Log Tag）校正時標準溫度相同，希望輸入一次就整組帶出；\nLog Tag／溫度計／離心機通常分三天校正，希望查核日期按組各自帶。\n\n- 類別標題列加「整組溫度」（Log Tag、溫度計；離心機各台轉速不同不提供）與「整組查核日期」\n- 整組查核日期帶入後下次查核照自動規則（+6 個月 -1 天），手動改過下次查核的列不動\n- 整組溫度清空 → 各列回到設備預設值；帶入後各列仍可個別修改；不改勾選狀態\n- 篩選單一類別時標題列也顯示\n- cshtml 的 CSS/JS 版本號更新（防瀏覽器快取舊檔）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "5227b834",
+          "time": "11:42",
+          "message": "docs(實驗室標籤列印): 選單改放檢驗室管理 > 檢體處理(3060)",
+          "body": "- 建表 SQL：儀器校正標籤建在 3060，並把檢驗試劑標籤從 3080（其他）一起搬過去（編號不變、同編號占用就不搬）；\n  沒有 3060 的站（嘉義）退回放 3080；舊版建在 3080 的 CalibLabel 重跑會搬到 3060\n- README：入口表、上線步驟、分部開通步驟改成 3060；補 12-07 台北正式建表／選單搬移／列印服務上 NAS 測試紀錄\n- 台北正式 DB 已於 12-07 手動搬好；測試機 56.225 實跑新 PL/SQL 兩次（搬移＋冪等）OK\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "d79673a3",
+          "time": "11:09",
+          "message": "fix(LT274): 未列印清單補撈「二審後改醫令卡在 IMP」的單",
+          "body": "二審後在 BT201 改醫令（刪掉最後一個未審項目，或重新存檔後 HC010 刪\nPLOG、HC002S 補回 N），WKSTN_PLOG 的 ALL 旗標不會重算，報告一直顯示\nIMP，自動列印撈不到（台中 6120316737）。\n\n未列印清單除了旗標 U，另外撈「旗標 N、全單已二審、從沒印過」的單，\n清單上顯示 CMP。已印過的單不受影響。補文檔。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "d29b620b",
+          "time": "09:46",
+          "message": "feat(Layout): 黑色導覽列加「報告查詢」(LT302) 快速入口，捷徑拿掉代號",
+          "body": "新竹提出希望導覽列像 BT201 一樣有 LT302 的置頂入口。\n- 順序：功能選單 | 報告查詢 | 檢驗單輸入\n- 「BT201 - 檢驗單輸入」改為「檢驗單輸入」，省略代號\n- 六個 layout 一起改（_Layout / _LayoutClean / _LayoutHiddenTitle / _LayoutBoot5 / _LayoutBoot53 / _Layout.Bootstrap53），\n  顯示條件沿用 BT201 捷徑（JOY/ALICE 不顯示、Bootstrap53 品牌標題覆寫時隱藏）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "efe3527d",
+          "time": "16:50",
+          "message": "memory(argus): !112 !113",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "07d52b38",
+          "time": "16:25",
+          "message": "memory(argus): !111 切回警報畫面",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "4575d075",
+          "time": "16:21",
+          "message": "memory(argus): !110 略過清單帶重跑按鈕",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "d8ff065e",
+          "time": "12:38",
+          "message": "chore: session 收尾備份 2026-12-07（實驗室標籤列印上線、發佈預約一場多MR上線）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "13164833",
+          "time": "11:18",
+          "message": "lisweb-deploy: 分部上版一併約台北; lisweb memory: LT274 IMP",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "de7c4256",
+          "time": "09:46",
+          "message": "chore: session 收尾備份 2026-12-07",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "0adb91d3",
+          "time": "08:31",
+          "message": "chore: session 收尾備份 2026-12-07",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "736b04e1",
+          "time": "07:31",
+          "message": "chore: session 收尾備份 2026-12-07",
+          "body": "",
+          "category": "其他"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "name": "OfficialWebsites\\ucl",
+      "commits": [
+        {
+          "hash": "38747530",
+          "time": "08:41",
+          "message": "feat: 訊息列表頁搜尋列也加上相關訊息／檢驗項目勾選",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "a59e09af",
+          "time": "08:38",
+          "message": "feat: 首頁搜尋列也加上相關訊息／檢驗項目勾選",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "08d8d0fc",
+          "time": "08:36",
+          "message": "style: 搜尋範圍勾選框改成上下排列，少佔橫向空間",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "bd168eac",
+          "time": "08:34",
+          "message": "docs: 備份索引補上 12-07 搜尋範圍勾選原檔",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "bdb3ff97",
+          "time": "08:33",
+          "message": "feat: 站內搜尋加上「相關訊息」「檢驗項目」勾選，勾了才搜",
+          "body": "- ServiceQuery.asp：搜尋按鈕旁加兩個勾選框（scope/sm/si 參數），\n  預設只勾檢驗項目；只勾相關訊息時不出現項目清單與分頁，\n  查無訊息時顯示 0 筆；翻頁保留勾選；兩項都不勾前端擋下\n- ServiceQueryInfo.asp：搜尋列加同樣的勾選框\n- docs：記錄參數與預設行為（news.asp／首頁搜尋照預設只搜檢驗項目）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "Argus",
+      "commits": [
+        {
+          "hash": "347bd5ce",
+          "time": "16:47",
+          "message": "fix(wall): 重跑完還是失敗要看得出來，按鈕也要回來",
+          "body": "2026-12-07 按了「重跑 Data2Cloud」，Chronos 真的跑了、又失敗了（磚上從「FAIL（第一次）」\n變成「FAIL（連續兩次以上）」），但牆上一直寫「成功後這格會自己變綠」，按鈕要等 20 分鐘才回來、\n冷卻 15 分鐘也擋著。使用者：「失敗了畫面上看不出來，也不能再重跑」。\n\n- 按下去時記住那塊磚的說法（數字換成 #，RerunState.Baseline，不送給牆）\n- RerunStore.Evaluate：觸發成功後，地獄犬送來的說法換了、但還是紅／黃 → StillFailing\n  （FeedBuilder 每次組 feed 時、以及收到新的重跑請求前都會評估）\n- 牆上寫「重跑過了（幾點），還是失敗」，按鈕放回來；伺服器不再擋冷卻\n- 只有分鐘數在跳不算新結果；說法一字不差的失敗認不出來，照舊等進度顯示期滿\n\n本機實測：自己扮地獄犬送快照，12 項（觸發成功前後、只有分鐘數變、換了說法、牆上紅字與按鈕、\n結果出來後不擋冷卻、新單從頭來）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "3bf8d956",
+          "time": "16:29",
+          "message": "fix(wall): 「切回正常畫面」鈕更好找——跟「切回警報畫面」成對、底下也放一顆",
+          "body": "!111 的切回鈕寫「收起，回到全部正常」、夾在上方說明列的一行小字裡，使用者一時沒找到。\n- 改名「▼ 切回正常畫面」（跟「▲ 切回警報畫面」成對），黃底\n- 底下那一排（其餘 N 項正常・看清單）也放一顆：看完處置步驟時視線在磚的下面\n\n本機實測：Chrome 載入正式機即時資料，13 項（兩顆都切得回去、切回後不殘留、有別的磚在叫時不出現）；\n重跑與略過的請求一律攔下，沒有送出。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "1ba3726f",
+          "time": "16:24",
+          "message": "feat(wall): 略過中的項目可以「切回警報畫面」看完整的磚",
+          "body": "只剩略過中的磚時，牆回到全部正常、磚收成一行字；要看處置步驟或按重跑時不方便\n（!110 只把重跑按鈕帶進清單，處置步驟還是看不到）。\n\n略過清單底下加「▲ 切回警報畫面」：把略過中的磚照平常的樣子畫回來（處置步驟、重跑、略過資訊），\n上方一行說明與「收起」鈕，3 分鐘後自己收起。只換畫面：牆仍算正常、音樂照播、不響警報，略過不取消。\n有別的磚在叫時照舊（略過中的本來就會出磚），不出現這顆鈕。\n\n本機實測：Chrome 載入正式機即時資料（排程工作・台北 略過中），10 項（切換、收起、自動收起、\n狀態不變、有別的磚在叫時照舊）；重跑與略過的請求一律攔下，沒有送出。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "c9e9c0c8",
+          "time": "16:18",
+          "message": "fix(wall): 略過之後重跑按鈕不見了——略過清單也帶著重跑按鈕",
+          "body": "!99 起只剩略過中的磚時回到「全部正常」那一面，磚收成一行文字，重跑按鈕跟著不見，\n要等略過到期磚回來才按得到。而略過的常見情境正是「先別叫，等一下修好了重跑一次」。\n\n略過清單的每一項，有重跑的照樣帶著同一組按鈕（一樣按兩下才送出）。\n\n本機實測：Chrome 載入正式機即時資料（排程工作・台北 略過中），清單上出現「↻ 重跑 Data2Cloud」，\n第一下變成確認；沒有按第二下，送出重跑的請求也另外攔下，正式站沒有開單。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "name": "LIS\\LocalPrintHttpService",
+      "commits": [
+        {
+          "hash": "b5805e38",
+          "time": "11:48",
+          "message": "feat(install): install.bat 自動清除舊版主控台程式（Console 版）",
+          "body": "舊版 LocalPrintHttpService.exe 不是服務，sc stop 停不到；占住 8686 會讓新服務起不來，開機又會被自動帶起。\n新增 scripts/cleanup-legacy-console.ps1，install.bat 停舊服務後呼叫：\n- 結束執行中的 LocalPrintHttpService.exe，旁邊的 .exe.config（舊版印表機設定）備份\n- 所有使用者＋公用啟動資料夾裡指到舊版的捷徑／bat 搬到備份\n- 動作是舊版 exe（或呼叫它的 bat）的工作排程：匯出 XML 後移除\n- HKLM（含 WOW6432Node）與已載入使用者 HKU\\<SID> 的 Run 值：記錄原值後移除\n只比對檔名 LocalPrintHttpService.exe，新版 Service/Tray 不會誤判；備份與 cleanup.log 在\nC:\\LocalPrintHttpService\\legacy-console-backup\\<日期時間>\\；一律回傳 0 不擋安裝。\n部署包沒放這支 ps1 時 install.bat 退回只 taskkill 舊版程序。\n\n本機實測：假舊版（改名的 ping）程序、啟動捷徑、HKCU Run、工作排程四項皆清除並備份；\n指向 Tray.exe 的 Run 值保留；執行中的新版服務不受影響；乾淨環境重跑只顯示 No legacy console version found.\nINSTALL.md 打包／步驟／NAS 檔案表／版本紀錄、更新步驟說明.txt 同步更新。程式版次不變。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "Management\\AuditIntegration",
+      "commits": [
+        {
+          "hash": "d75984bc",
+          "time": "19:55",
+          "message": "2026 內稽：OFI004 紀錄表刪除部門欄重複的「技術部」",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "TwowayConnection\\分單系統",
+      "commits": [
+        {
+          "hash": "97e3814f",
+          "time": "10:46",
+          "message": "deploy: 台中升 11.24、高雄換版前置（DB、SSO 參數、設定檔範本、分部部署腳本）",
+          "body": "- 台中 33.228 由 9.29 升到 11.24（2026-12-07），DB 前置三項已跑\n- 高雄盤點：139.228 /WebOrder 仍是 1.1 舊版，DLL 與台中舊版同一顆\n- 高雄 DB 前置、Oracle FenDanKH*、D:\\WebOrder3 新版已放好，尚未掛 IIS\n- 新增 deploy/Deploy-FenDanBranch.ps1：推單一分部站台、不動線上 Web.config\n- 新增 alter_ADD_TEST_ITEM_delete_item.sql、kh_sys_parameter_fendan.sql、Web.KH-WebOrder3.config\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "4662500a",
+          "time": "19:56",
+          "message": "docs: 每日工作紀錄 2026-12-06 (2 commits)",
+          "body": "🤖 自動生成於 2026-12-07 19:56",
+          "category": "文檔"
+        },
+        {
+          "hash": "ca653557",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-07",
+          "body": "🤖 自動生成於 2026-12-07 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "7037b031",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-12-06 (2 commits)",
+          "body": "🤖 自動生成於 2026-12-07 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "ParkFee",
+      "commits": [
+        {
+          "hash": "88be2d1e",
+          "time": "12:32",
+          "message": "fix(名冊): 匯入簽約日期改成明顯的按鈕（原本的選檔欄像一般文字）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "059995a2",
+          "time": "12:01",
+          "message": "feat(簽約匯入): 支援秘書的承諾書清冊（門牌格式戶號、用車位號對車）；TODO 記 12/7 查到的事",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "RiskPrediction-3H",
+      "commits": [
+        {
+          "hash": "067268b9",
+          "time": "16:09",
+          "message": "docs(sci): 教授 12/07 語音逐字稿（新 4.4、4.6 紙本可取、再印 p.1–16）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "summary": {
+    "workCommits": 28,
+    "sideCommits": 6,
+    "totalCommits": 34
+  }
+}
