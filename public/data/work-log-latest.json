@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-06",
-    "days": 581,
-    "weeks": 83.0
+    "end": "2026-12-07",
+    "days": 582,
+    "weeks": 83.1
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8058,
+    "totalCommits": 8092,
     "projectCount": 115,
     "dailyAverage": 13.9
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1625,
+      "totalCommits": 1633,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13015,13 +13015,77 @@
           "body": "超過三個月的單只剩 HORD，BT201 存檔刻意不觸發 HC010（ID_POLL_FLAG=Y），\n改姓名等病人資料只會改到帳務/會員主檔，HORD 與網路查詢報告仍是舊的；\nLT302 列印讀會員主檔看起來正確，使用者不會發現（新竹 Tickit #573）。\n\n- GetSaveConflictInfo 多帶 IS_ARCHIVED（HORD 有、ORD 沒有，與 Create 更新模式同條件）、\n  性別/生日/病歷號，以及登入者是否有「回復ORD」(RestoreORD) 選單權限\n- BT201 存檔前：過期編號且姓名/身分證/生日/性別/病歷號/單位有改才跳確認，\n  列出改了什麼；確定=照樣存檔（只改帳務），取消=不存\n  - 有回復ORD權限：取消時另開回復ORD頁並帶入單號\n  - 沒權限：提示聯絡資訊室\n  - 寫 Seq 事件「BT201過期編號修改病人資料」\n- 存檔前查詢抽成 getSaveConflictInfo 共用，姓名比對抽成 saveCheckNameMatch（行為不變）\n- RestoreORD 頁支援 ?TNO= 自動帶入查詢，回復後提醒回 BT201 分頁再存一次\n\n存檔邏輯（ID_POLL_FLAG 判斷）未改；封存修改需主管審核留待封存案討論。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "576ce1e4",
+          "date": "2026-12-07",
+          "message": "docs(SU101): 帳號載入、停用與異動紀錄說明（含存檔紀錄缺口）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "57024da6",
+          "date": "2026-12-07",
+          "message": "docs(SU101): 帳號載入、停用與異動紀錄說明（含存檔紀錄缺口）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a27acea3",
+          "date": "2026-12-07",
+          "message": "fix(LT274): 檢體標示過長時縮字並允許折行，避免表頭標籤被擠成兩行",
+          "body": "檢體標示 20 碼（宜蘭對方 HIS 單號）加上 eGFR 單位 mL/min/1.73m2 同時出現時，\n表頭標籤欄被擠到 74.6px（五個全形字需 75px）而折行。\n檢體標示值超過 14 碼縮成 11px，並加 word-break:break-all 當保險。\n測試編號 6112784851。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "9048ad97",
+          "date": "2026-12-07",
+          "message": "fix(SU101): 舊系統建立的帳號載不出資料、停用(HCLAB)無法勾選（新竹）",
+          "body": "1. 載不出資料：GET api/User 讀 BBS 的到職/離職日，BBS 沒有這個帳號時\n   Data 為 null，直接取屬性丟 NullReferenceException → 500，畫面沒反應。\n   舊系統時期建立、沒在 SU101 存過檔的帳號（多半已停用）都會中。\n   改成 BBS 查無資料時日期留空，其餘欄位照常載入。\n2. 停用(HCLAB)：原本只有資訊組能勾，分部沒有資訊組帳號，要停用只能回舊系統。\n   能進 SU101 的人本來就能改帳戶狀態與全部權限，拿掉這個限制。\n3. 載入失敗時跳訊息，不再只寫 console。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "dea5d592",
+          "date": "2026-12-07",
+          "message": "feat(LabLabelPrint): 儀器校正分組標題列可整組帶入溫度與查核日期",
+          "body": "台北回饋：同一組（冷藏/常溫 Log Tag）校正時標準溫度相同，希望輸入一次就整組帶出；\nLog Tag／溫度計／離心機通常分三天校正，希望查核日期按組各自帶。\n\n- 類別標題列加「整組溫度」（Log Tag、溫度計；離心機各台轉速不同不提供）與「整組查核日期」\n- 整組查核日期帶入後下次查核照自動規則（+6 個月 -1 天），手動改過下次查核的列不動\n- 整組溫度清空 → 各列回到設備預設值；帶入後各列仍可個別修改；不改勾選狀態\n- 篩選單一類別時標題列也顯示\n- cshtml 的 CSS/JS 版本號更新（防瀏覽器快取舊檔）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "5227b834",
+          "date": "2026-12-07",
+          "message": "docs(實驗室標籤列印): 選單改放檢驗室管理 > 檢體處理(3060)",
+          "body": "- 建表 SQL：儀器校正標籤建在 3060，並把檢驗試劑標籤從 3080（其他）一起搬過去（編號不變、同編號占用就不搬）；\n  沒有 3060 的站（嘉義）退回放 3080；舊版建在 3080 的 CalibLabel 重跑會搬到 3060\n- README：入口表、上線步驟、分部開通步驟改成 3060；補 12-07 台北正式建表／選單搬移／列印服務上 NAS 測試紀錄\n- 台北正式 DB 已於 12-07 手動搬好；測試機 56.225 實跑新 PL/SQL 兩次（搬移＋冪等）OK\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d79673a3",
+          "date": "2026-12-07",
+          "message": "fix(LT274): 未列印清單補撈「二審後改醫令卡在 IMP」的單",
+          "body": "二審後在 BT201 改醫令（刪掉最後一個未審項目，或重新存檔後 HC010 刪\nPLOG、HC002S 補回 N），WKSTN_PLOG 的 ALL 旗標不會重算，報告一直顯示\nIMP，自動列印撈不到（台中 6120316737）。\n\n未列印清單除了旗標 U，另外撈「旗標 N、全單已二審、從沒印過」的單，\n清單上顯示 CMP。已印過的單不受影響。補文檔。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "d29b620b",
+          "date": "2026-12-07",
+          "message": "feat(Layout): 黑色導覽列加「報告查詢」(LT302) 快速入口，捷徑拿掉代號",
+          "body": "新竹提出希望導覽列像 BT201 一樣有 LT302 的置頂入口。\n- 順序：功能選單 | 報告查詢 | 檢驗單輸入\n- 「BT201 - 檢驗單輸入」改為「檢驗單輸入」，省略代號\n- 六個 layout 一起改（_Layout / _LayoutClean / _LayoutHiddenTitle / _LayoutBoot5 / _LayoutBoot53 / _Layout.Bootstrap53），\n  顯示條件沿用 BT201 捷徑（JOY/ALICE 不顯示、Bootstrap53 品牌標題覆寫時隱藏）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 613,
+      "totalCommits": 621,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -17923,6 +17987,70 @@
           "hash": "bd18aa4d",
           "date": "2026-12-05",
           "message": "chore: session 收尾備份 2026-12-05",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "efe3527d",
+          "date": "2026-12-07",
+          "message": "memory(argus): !112 !113",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "07d52b38",
+          "date": "2026-12-07",
+          "message": "memory(argus): !111 切回警報畫面",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "4575d075",
+          "date": "2026-12-07",
+          "message": "memory(argus): !110 略過清單帶重跑按鈕",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d8ff065e",
+          "date": "2026-12-07",
+          "message": "chore: session 收尾備份 2026-12-07（實驗室標籤列印上線、發佈預約一場多MR上線）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "13164833",
+          "date": "2026-12-07",
+          "message": "lisweb-deploy: 分部上版一併約台北; lisweb memory: LT274 IMP",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "de7c4256",
+          "date": "2026-12-07",
+          "message": "chore: session 收尾備份 2026-12-07",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0adb91d3",
+          "date": "2026-12-07",
+          "message": "chore: session 收尾備份 2026-12-07",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "736b04e1",
+          "date": "2026-12-07",
+          "message": "chore: session 收尾備份 2026-12-07",
           "body": "",
           "category": "其他",
           "tags": []
@@ -27360,7 +27488,7 @@
     },
     {
       "name": "TwowayConnection\\分單系統",
-      "totalCommits": 152,
+      "totalCommits": 153,
       "commits": [
         {
           "hash": "d9c88e57",
@@ -28577,6 +28705,14 @@
           "body": "docs: 分單系統操作手冊（摘要式，19 個功能）\n\nSee merge request ucl/twowayconnection/uclweborder!37",
           "category": "合併MR",
           "tags": []
+        },
+        {
+          "hash": "97e3814f",
+          "date": "2026-12-07",
+          "message": "deploy: 台中升 11.24、高雄換版前置（DB、SSO 參數、設定檔範本、分部部署腳本）",
+          "body": "- 台中 33.228 由 9.29 升到 11.24（2026-12-07），DB 前置三項已跑\n- 高雄盤點：139.228 /WebOrder 仍是 1.1 舊版，DLL 與台中舊版同一顆\n- 高雄 DB 前置、Oracle FenDanKH*、D:\\WebOrder3 新版已放好，尚未掛 IIS\n- 新增 deploy/Deploy-FenDanBranch.ps1：推單一分部站台、不動線上 Web.config\n- 新增 alter_ADD_TEST_ITEM_delete_item.sql、kh_sys_parameter_fendan.sql、Web.KH-WebOrder3.config\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
         }
       ],
       "type": "work"
@@ -29694,7 +29830,7 @@
     },
     {
       "name": "Argus",
-      "totalCommits": 126,
+      "totalCommits": 130,
       "commits": [
         {
           "hash": "dab29cf2",
@@ -30703,6 +30839,38 @@
           "body": "2026-12-05 使用者覺得「一直被咖歌、好像播 5～10 秒就換」，黑盒子卻回答不了：\n- 播完跟 ⏭ 跳過都只記成「搬到已撥」，分不出來\n- 語音、別台面板、遙控器送來的跳過完全沒記，伺服器的來源 IP 只進主控台\n- 時間沒有日期，跨過午夜排錯；只在記憶體留 300 筆（約 16 小時），事後來問早就蓋掉了\n\n現在：\n- 每首結束記原因與播到第幾秒：播完／電視音樂列 ⏭／待播清單卡片 ⏭／遙控器台▲／別台或語音送來的跳過\n  （舊版頁面沒帶原因的標「未回報」）\n- /api/music/skip 記一筆「跳過請求」，含來源 IP 與 User-Agent；/api/music/remove 記來源 IP\n- 電視上音樂暫停與接回去的那一刻也記（牆變黃、午休、靜音……聽起來跟被跳過一樣）\n- 每筆同時寫進 Music\\logs\\diag-日期.jsonl，留 7 天（放 Music 底下，上版不會被清）；\n  GET /api/music/diag?date=yyyy-MM-dd 讀那一天；即時那支的時間欄位帶日期\n\n效能：每筆一行文字，一天幾百行，沒有額外查詢。\n\n本機實測：暫存資料夾起一份、Chrome 實際按，17 項（音樂列 ⏭、遙控器台▲、別台送來的跳過與來源、\n播完、暫停與接回去、從清單拿掉、舊版頁面、寫檔與 ?date=）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "347bd5ce",
+          "date": "2026-12-07",
+          "message": "fix(wall): 重跑完還是失敗要看得出來，按鈕也要回來",
+          "body": "2026-12-07 按了「重跑 Data2Cloud」，Chronos 真的跑了、又失敗了（磚上從「FAIL（第一次）」\n變成「FAIL（連續兩次以上）」），但牆上一直寫「成功後這格會自己變綠」，按鈕要等 20 分鐘才回來、\n冷卻 15 分鐘也擋著。使用者：「失敗了畫面上看不出來，也不能再重跑」。\n\n- 按下去時記住那塊磚的說法（數字換成 #，RerunState.Baseline，不送給牆）\n- RerunStore.Evaluate：觸發成功後，地獄犬送來的說法換了、但還是紅／黃 → StillFailing\n  （FeedBuilder 每次組 feed 時、以及收到新的重跑請求前都會評估）\n- 牆上寫「重跑過了（幾點），還是失敗」，按鈕放回來；伺服器不再擋冷卻\n- 只有分鐘數在跳不算新結果；說法一字不差的失敗認不出來，照舊等進度顯示期滿\n\n本機實測：自己扮地獄犬送快照，12 項（觸發成功前後、只有分鐘數變、換了說法、牆上紅字與按鈕、\n結果出來後不擋冷卻、新單從頭來）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "3bf8d956",
+          "date": "2026-12-07",
+          "message": "fix(wall): 「切回正常畫面」鈕更好找——跟「切回警報畫面」成對、底下也放一顆",
+          "body": "!111 的切回鈕寫「收起，回到全部正常」、夾在上方說明列的一行小字裡，使用者一時沒找到。\n- 改名「▼ 切回正常畫面」（跟「▲ 切回警報畫面」成對），黃底\n- 底下那一排（其餘 N 項正常・看清單）也放一顆：看完處置步驟時視線在磚的下面\n\n本機實測：Chrome 載入正式機即時資料，13 項（兩顆都切得回去、切回後不殘留、有別的磚在叫時不出現）；\n重跑與略過的請求一律攔下，沒有送出。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "1ba3726f",
+          "date": "2026-12-07",
+          "message": "feat(wall): 略過中的項目可以「切回警報畫面」看完整的磚",
+          "body": "只剩略過中的磚時，牆回到全部正常、磚收成一行字；要看處置步驟或按重跑時不方便\n（!110 只把重跑按鈕帶進清單，處置步驟還是看不到）。\n\n略過清單底下加「▲ 切回警報畫面」：把略過中的磚照平常的樣子畫回來（處置步驟、重跑、略過資訊），\n上方一行說明與「收起」鈕，3 分鐘後自己收起。只換畫面：牆仍算正常、音樂照播、不響警報，略過不取消。\n有別的磚在叫時照舊（略過中的本來就會出磚），不出現這顆鈕。\n\n本機實測：Chrome 載入正式機即時資料（排程工作・台北 略過中），10 項（切換、收起、自動收起、\n狀態不變、有別的磚在叫時照舊）；重跑與略過的請求一律攔下，沒有送出。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c9e9c0c8",
+          "date": "2026-12-07",
+          "message": "fix(wall): 略過之後重跑按鈕不見了——略過清單也帶著重跑按鈕",
+          "body": "!99 起只剩略過中的磚時回到「全部正常」那一面，磚收成一行文字，重跑按鈕跟著不見，\n要等略過到期磚回來才按得到。而略過的常見情境正是「先別叫，等一下修好了重跑一次」。\n\n略過清單的每一項，有重跑的照樣帶著同一組按鈕（一樣按兩下才送出）。\n\n本機實測：Chrome 載入正式機即時資料（排程工作・台北 略過中），清單上出現「↻ 重跑 Data2Cloud」，\n第一下變成確認；沒有按第二下，送出重跑的請求也另外攔下，正式站沒有開單。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
         }
       ],
       "type": "work"
@@ -31707,6 +31875,829 @@
       "type": "work"
     },
     {
+      "name": "Management\\AuditIntegration",
+      "totalCommits": 102,
+      "commits": [
+        {
+          "hash": "a46fcee3",
+          "date": "2026-09-23",
+          "message": "初始化評鑑整合專案骨架",
+          "body": "README 說明整合原則，並建立 standards/、mapping/、cases/ 目錄；\n第一個 case 為聯合生技（ISO 13485 + ISO 27001），先列待釐清事項。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2f30fef7",
+          "date": "2026-09-24",
+          "message": "README：確認資安長代表為紀伯喬",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7d33040f",
+          "date": "2026-09-24",
+          "message": "新增內部稽核通知，稽核計畫與通知改為人工維護",
+          "body": "- XRA0802005 附件 內部稽核通知：稽核期間 10/14～11/02，場址與分工表，\n  實際時間由稽核員於稽核前 7 日協調（依 QP0802）\n- 稽核計畫、通知已由使用者在 Word 調整，移除通知產生腳本並清除\n  guard 紀錄，避免重跑腳本覆蓋人工修改\n- README 更新已確認／待確認事項\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "e2917e8a",
+          "date": "2026-09-24",
+          "message": "聯合生技內部稽核整合：計畫、查檢表與程序修訂草稿",
+          "body": "ISO 13485 與 ISO 27001 內部稽核合併為一份計畫（XRA0802005 兼作\nISMS-4-019）、同一稽核週與稽核小組；查檢表維持兩份各自獨立。\n方向為 27001 對應到 13485。\n\n- output/：整合版稽核計畫、兩份查檢表、內部稽核文件對應說明\n- output/程序修訂草稿/：ISMS-2-009、QP0802、ISMS-2-001、ISMS-1-001、\n  QP0505 修訂版，依 QP0402 修訂色標示（桃紫紅／鮮綠輪流）\n- output/scripts/：產生腳本；guard.py 防止重跑時覆蓋人工修改\n- reference/：同仁草稿與共用資料夾現行版文件副本\n- 未來_全面對應盤點.md：全部 ISMS／QP 對應掃描結果（未來參考）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e4bc037c",
+          "date": "2026-10-13",
+          "message": "合併 MR !4: 查檢表繳交改 11/04，初稿與總結會議拆開",
+          "body": "查檢表繳交改 11/04，初稿與總結會議拆開\n\nSee merge request ucl/management/audit-integration!4",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "5be356a0",
+          "date": "2026-10-13",
+          "message": "查檢表繳交改 11/04，報告初稿 11/05～09 與總結會議 11/10 拆開",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ab9f02f2",
+          "date": "2026-10-13",
+          "message": "合併 MR !3: 計畫與通知只留 XRA0802005 單一編號",
+          "body": "計畫與通知只留 XRA0802005 單一編號\n\nSee merge request ucl/management/audit-integration!3",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "66b95d26",
+          "date": "2026-10-13",
+          "message": "計畫與通知只留 XRA0802005 單一編號，不再兼作 ISMS-4-019",
+          "body": "- 計畫 壹、三 改為「涵蓋 ISMS-2-009 對計畫之要求，不另訂 ISMS-4-019」\n- 通知 依據欄拿掉「兼作 ISMS-4-019」\n- 說明流程、README 同步；收尾加「撤 Ucl-shared 的 ISMS-4019-202609-01」\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "177ac5a5",
+          "date": "2026-10-13",
+          "message": "A4 說明流程縮回兩頁",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "36ba89d6",
+          "date": "2026-10-13",
+          "message": "合併 MR !1: 聯合生技 2026 內部稽核整合：計畫、查檢表、名冊、程序修訂草稿與會議資料",
+          "body": "聯合生技 2026 內部稽核整合：計畫、查檢表、名冊、程序修訂草稿與會議資料\n\nSee merge request ucl/management/audit-integration!1",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "fe9cb117",
+          "date": "2026-10-13",
+          "message": "A4：第二段從新頁開始",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "07c0fcab",
+          "date": "2026-10-13",
+          "message": "說明流程：補每人帶哪幾張查檢表、分派未見於任何文件須記入會議記錄",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "b64af729",
+          "date": "2026-10-13",
+          "message": "查檢表表尾（計畫擬訂人／核准）改為 10/14 review 後簽，稽核當天只填表頭與結果",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5afe8b80",
+          "date": "2026-10-13",
+          "message": "會議流程改兩段式（五份文件→五份程序修訂會後送審）；修訂草稿日期改 10/14、啟用日留白；補查檢表簽署操作",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "0796c8f2",
+          "date": "2026-10-13",
+          "message": "文件位置索引：補 lis-web-docs 上的 13485 主檔、內稽／管審／人員紀錄位置與讀取方式",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "001baf60",
+          "date": "2026-10-13",
+          "message": "CV 與名冊資格比對表；名冊草稿再補楊盛南、蕭郁詩 13485 訓練",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f4f4b9cd",
+          "date": "2026-10-13",
+          "message": "流程：名冊換發連動授權證明補「內部稽核」列；名冊建議兩套共用 4-018",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "04ae2380",
+          "date": "2026-10-13",
+          "message": "名冊換發草稿 4018-202610-01（補 13485 訓練、刪離職）；撤回授權過期項；刪舊草稿",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e1977b81",
+          "date": "2026-10-13",
+          "message": "說明流程：查檢表分派改依往年章節慣例、補前次追蹤與 13485 資格選項",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5c84e120",
+          "date": "2026-10-13",
+          "message": "名冊改用 Ucl-shared 的 ISMS-4018-202609-01；流程補 13485 稽核員資格缺口",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a527699c",
+          "date": "2026-10-13",
+          "message": "README：稽核通知文件編號待處理（外稽後新編 XRA0802012）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c88580b6",
+          "date": "2026-10-13",
+          "message": "會議資料：名冊草稿與 5 份程序修訂草稿轉 PDF",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d2b879a3",
+          "date": "2026-10-13",
+          "message": "會議說明流程 A4 兩頁印刷版（HTML＋PDF）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "70bcd964",
+          "date": "2026-10-13",
+          "message": "會議說明流程 HTML 版",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "182cc09e",
+          "date": "2026-10-13",
+          "message": "10/14 工作會議資料：四份文件 PDF、名冊草稿、說明流程",
+          "body": "- 會議資料_20261014/：計畫、通知、兩份查檢表的 PDF＋Word 集中一處\n- ISMS-4-018 內部稽核人員名冊 2026 草稿（資格欄待填）\n- 會議說明流程.md：議程、各文件講法、查檢表分派提議、待決定事項\n- README 新增待確認：名冊未建、ISMS-2-027 是否納入稽核範圍\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "14add823",
+          "date": "2026-10-14",
+          "message": "內稽計畫、通知、查檢表簽核歸檔；記錄送審與待辦",
+          "body": "- 三份簽核掃描檔已歸檔 lis-web-docs ArchivePDF/XR/XRA（20261014）\n- 文件位置索引補 2026 檔名與通知的命名\n- README 待確認：通知編號已定（XRA0802005 附件）、ISMS 內稽紀錄夾仍待換掉 ISMS-4019\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "83c22d1b",
+          "date": "2026-10-14",
+          "message": "程序修訂五份送 FMApply；ISMS-2-009 併入觀察事項追蹤",
+          "body": "- 會後送審資料夾改放實際上傳的 Word 檔，會議投影 PDF 移到「程序修訂草稿PDF（會議投影用）」\n- 五份已於 10/14 送 FMApply（202610140001～0005）\n- ISMS-2-009 1.4 併入盧晏慈大安版的觀察事項追蹤修訂（生技申請 202609160001 已撤銷）；\n  保留向資安委員會報告稽核情形、多場址字句；1.3 補啟用日期 2025/10/28\n- build_revisions.py 可指定只產單份\n- README、文件位置索引記上送審版本位置\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2ee9d592",
+          "date": "2026-10-14",
+          "message": "合併 MR !11: 文件位置索引：修正路徑控制字元",
+          "body": "文件位置索引：修正路徑控制字元\n\nSee merge request ucl/management/audit-integration!11",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "d7e770a0",
+          "date": "2026-10-14",
+          "message": "文件位置索引：修正被轉成控制字元的路徑",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "7c7c307f",
+          "date": "2026-10-14",
+          "message": "合併 MR !10: 文件位置索引：修正路徑",
+          "body": "文件位置索引：修正路徑\n\nSee merge request ucl/management/audit-integration!10",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "178d888f",
+          "date": "2026-10-14",
+          "message": "文件位置索引：修正 ISMS 2025 內稽路徑、程序修訂草稿狀態",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "aa934196",
+          "date": "2026-10-14",
+          "message": "收尾：LINE 分工訊息、一家公司一次原則、27001 內稽慣例入索引",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "64b5b5a7",
+          "date": "2026-10-14",
+          "message": "合併 MR !8: 27001 每個受稽單位一份完整 ISMS-4-020",
+          "body": "27001 每個受稽單位一份完整 ISMS-4-020\n\nSee merge request ucl/management/audit-integration!8",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "9786b2e1",
+          "date": "2026-10-14",
+          "message": "27001 改照 2025 慣例：每個受稽單位一份完整 ISMS-4-020",
+          "body": "- 拿掉 4～10 章／附錄 A 的切法；紀伯喬→行政部、蘇綉媚→業務部、謝文軒→資訊室各一份\n- 補各部門要準備的 27001 紀錄（依 2025 三份查檢表實際引用的證據）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c2a99400",
+          "date": "2026-10-14",
+          "message": "合併 MR !7: 稽核總結會議改 11/11（三）",
+          "body": "稽核總結會議改 11/11（三）\n\nSee merge request ucl/management/audit-integration!7",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "84d13c1c",
+          "date": "2026-10-14",
+          "message": "稽核總結會議改 11/11（三），初稿彙整延至 11/10",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "06944540",
+          "date": "2026-10-14",
+          "message": "合併 MR !6: 27001 資訊室改由謝文軒稽核（照 9/16 決議）",
+          "body": "27001 資訊室改由謝文軒稽核（照 9/16 決議）\n\nSee merge request ucl/management/audit-integration!6",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "63e0bc55",
+          "date": "2026-10-14",
+          "message": "27001 資訊室改由謝文軒稽核（照 9/16 決議）；技術部依場址分兩位稽核員",
+          "body": "- 計畫分工表加謝文軒列，林鈺城改為內湖工廠（13485）\n- 通知受文者加謝文軒，場址1 稽核員改謝文軒\n- 說明流程：ISMS-4-020 第 4～10 章及附錄 A 技術部項目改分派謝文軒\n- tracked.py：切割 run 時略過 lastRenderedPageBreak\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "56837efe",
+          "date": "2026-10-14",
+          "message": "合併 MR !5: 計畫拿掉四格簽核表",
+          "body": "計畫拿掉四格簽核表\n\nSee merge request ucl/management/audit-integration!5",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "2c2572fe",
+          "date": "2026-10-14",
+          "message": "計畫拿掉四格簽核表，只留表單原有的專案負責人／審核人",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d06abb74",
+          "date": "2026-10-15",
+          "message": "稽核準備分成被稽核／去稽核／lai 三個資料夾（使用者整理）；README、TODO 路徑更新",
+          "body": "- 被稽核/：文件盤點（行政部＋技術部）\n- 去稽核/：行政部文件確認清單\n- lai/：賴主任文件確認清單\n- 桃園、台中里程碑 docx 為使用者最新修改，對應 PDF 已移除\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "66bb52af",
+          "date": "2026-10-15",
+          "message": "文件盤點：行政部、技術部各一頁（對照 114/11/26 內稽查檢表）",
+          "body": "- 每項列出去年引用份數、去年稽核後新歸檔、待辦；行政部 7 項、技術部 10 項待辦\n- 受稽單位改稱技術部（資訊室＋內湖工廠），移除資訊室待辦清單（內容已併入）\n- TODO 補：LIS 生產後監督 2026、文管系統確效歸檔、QMS 變更申請書、開發計畫書草稿、銷貨紀錄 Q2/Q3、冷凍 E 系列；軟體清冊改為作廢舊表單\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2c36129d",
+          "date": "2026-10-15",
+          "message": "賴主任清單：只留標題與表格，字再放大",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "30001a78",
+          "date": "2026-10-15",
+          "message": "賴主任清單：績效管理說明 2023 版已歸檔 ArchivePDF",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7eb4bcba",
+          "date": "2026-10-15",
+          "message": "檢驗雲存摺 App 設計開發文件草稿（開發計畫書、要求規格書、設計輸入、軟體確效）",
+          "body": "- 定位成獨立產品，照備管機 2025-06-12 那套出四份，放 output/檢驗雲存摺App/\n- 底稿用 lis-web-docs 最新版本Word 的空白表單，保留頁首頁尾；開發計畫書借要求規格書的底稿換編號\n- 事實來源：uclcloud docs/檢驗雲存摺 App 規劃.md、uclcloud-app repo\n- 確效結果 10/15 實跑：App 6fba9ce 測試 33/33、後端 origin/master dace42d 1,141/1,141、正式站未登入 401\n- 推播端到端、Play 正式版審核兩格留空待補\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "fa34cece",
+          "date": "2026-10-15",
+          "message": "賴主任清單：績效管理說明改寫（V1.0 寫 2020 KPI、2023 版未改版），拿掉確認人／日期",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5cd23a89",
+          "date": "2026-10-15",
+          "message": "賴主任清單：拿掉幹部自評（各幹部年底寫）；TODO 改列年底追",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "6460de53",
+          "date": "2026-10-15",
+          "message": "賴主任清單：拿掉「想確認的事」欄（關鍵資訊併入目前狀況）、字放大",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8f62fbaf",
+          "date": "2026-10-15",
+          "message": "台中聯合實驗室搬遷建置里程碑（XRS0602002）草稿",
+          "body": "- 2026-01-14 管審紀錄輸出 E 點名「補一份台中聯合實驗室里程碑」，補 2025 年這份\n- 一頁五段：4 月前期建置 → 6/13 搬遷 → 7 月弱電驗收＋駐點 → 10 月儀器連線＋庫存系統 → 12 月連線收尾\n- 依據 D:\\Task 六趟台中出差計畫與費用明細、台中聯合驗收 20250709（只寫弱電，裝修不寫）、lisweb git\n- 樣板複製桃園聯合那份的段落格式；TODO 記上待簽核歸檔\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "38ca26e2",
+          "date": "2026-10-15",
+          "message": "賴主任清單：拿掉近期待簽文件區塊",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "82e14e5b",
+          "date": "2026-10-15",
+          "message": "賴主任清單擴充：品質計畫、營運計劃書、FMEA、近期待簽文件",
+          "body": "- 範圍改 IA-2（5.3）、IA-3（6.1、6.2）、IA-5（8.5），共 7 項\n- 品質計畫：專案負責人未簽、良率門檻 90%／80% 不一致（QP0504：品質目標由執行長訂）\n- 新增「近期會送給您簽的文件」：桃園里程碑、10/14 會議紀錄、XRA0603002 作廢\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "3936f03c",
+          "date": "2026-10-15",
+          "message": "TODO：補品質計畫、營運計畫書、FMEA、品質指標、軟體清冊、App 設計開發文件",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "942681c5",
+          "date": "2026-10-15",
+          "message": "桃園聯合 LISWeb 導入里程碑（XRS0602002）草稿",
+          "body": "- 以高雄聯合那份為範本，一頁：2025/09 組態建置 → 2026/02/23 切換 → 2026/05～06 確效驗收 → 後續事項\n- 依據 lisweb git 紀錄、XRA0705005 安裝服務驗證單（20260605）、XRM0401001 軟體確效\n- TODO 記上待簽核歸檔\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a90ad77d",
+          "date": "2026-10-15",
+          "message": "移除列印殘檔",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "add6c195",
+          "date": "2026-10-15",
+          "message": "稽核準備：行政部／賴主任／資訊室 A4 清單、2026 內稽 TODO",
+          "body": "- 稽核準備/：行政部文件確認清單（IA-3＋7.4，29 項中 9 項待確認）、\n  賴主任文件確認清單（預算、授權、績效、幹部自評）、資訊室待辦（里程碑、網路架構圖作廢）\n- 依 ArchivePDF 歸檔紀錄、2025 內稽查檢表、115/01/14 管審紀錄判斷負責人\n- TODO_2026內稽.md：會後待辦＋稽核準備＋稽核後，集中追蹤\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "357e60fb",
+          "date": "2026-10-16",
+          "message": "App 文件簽名區統一成表單一行格式；要求規格書壓回兩頁",
+          "body": "- 開發計畫書、設計與開發輸入資料表：製作人／製表日期等預填欄改成「專案負責人／審核人／日期」一行（留空手簽）\n- 要求規格書：拿掉分頁，審查意見格 4 行高，整張在第 2 頁\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "92773056",
+          "date": "2026-10-16",
+          "message": "App 文件：輸入資料表拿掉核准欄；PDF 重轉",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "803231ef",
+          "date": "2026-10-16",
+          "message": "App 設計開發文件調整（使用者 review）",
+          "body": "- 開發計畫書：統籌改「聯合生技技術主任」；開發日程放寬（Android 2026/10～12、iOS 2027 Q1）；簽核表拿掉核准人\n- 要求規格書：拿掉撰寫者、底部簽名列；審查意見格加高並整張放第 3 頁\n- 軟體確效報告：拿掉重複的執行人／審核表，只留表單簽名列\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "58388ec0",
+          "date": "2026-10-16",
+          "message": "App 設計開發文件移到 output/檢驗雲存摺/（產品資料夾），待簽核只留其他文件",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "036ef67e",
+          "date": "2026-10-16",
+          "message": "TODO：行政部受稽窗口改為邢孝田，下週先過清單再約正式稽核",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d7aed6e9",
+          "date": "2026-10-16",
+          "message": "待簽核草稿集中到 稽核準備/lai/待簽核/",
+          "body": "- 桃園、台中里程碑、App 四份（開發計畫書、要求規格書、輸入資料表、確效報告）、文管系統 V2.0 確效\n- 待簽核清單.md：每份賴主任的角色、簽前要處理的事、歸檔位置\n- build_milestone_tc.py、build_app_design_docs.py 輸出改到新位置；TODO、README 路徑更新\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "de404d6b",
+          "date": "2026-10-16",
+          "message": "文件盤點拆成技術部（被稽核）、行政部（去稽核）；標註賴主任清單項目、更新 10/16 狀態",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "b774a537",
+          "date": "2026-10-16",
+          "message": "技術部被稽核證據：桃園確效報告抽出、LIS 生產後監督確認已做、TODO 更新",
+          "body": "- 桃園 LISWeb 軟體確效報告（2026/05/22）原夾在安裝服務驗證單第 7～13 頁，抽出成單檔放 被稽核/\n- LIS 生產後監督：累積表 2026 欄已填，非缺漏\n- 文管系統 V2.0 確效未簽、兩份開發計畫書草稿在 ArchivePDF、桃園 LIS 2021 計劃書不需歸檔\n- 程序修訂已發行、賴主任清單已交付；郁詩 2026 查檢表的調整建議記入 TODO\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "49c48928",
+          "date": "2026-10-17",
+          "message": "App 文件：Data2Cloud 改每日四次、Google Play 正式版打合格",
+          "body": "- 開發計畫書：Data2Cloud 寫入頻率改為每日四次（01:00 整合、15/18/21 當日增量，10/14 起）\n- 軟體確效報告：上架 2 拿掉送審日期、打合格；結論同步修改\n- TODO：推播端到端下週找琦如測試後再勾\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "65672160",
+          "date": "2026-10-20",
+          "message": "App 文件：補 XRS0701001 風險管理報告",
+          "body": "比照 LIS 2026/01/06 那份寫法，FMEA 13 項；依 QP0701 附錄只用 S×O（不用 D、RPN）。\n第 6 項趨勢圖資料比對、第 11 項後端強化尚未完成，照實寫在結論。\n腳本可帶文件編號只產一份；風險報告頁尾改用對齊定位點，直式橫式頁都對齊。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "18c0c065",
+          "date": "2026-10-20",
+          "message": "行政部清單依楊廠長回覆更新：內湖平面圖已有現行版、財產清冊有新設備才更新、標籤例外註記；總部平面圖待確認",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3769423e",
+          "date": "2026-10-20",
+          "message": "行政部清單 PDF 更新（一頁）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7c775b44",
+          "date": "2026-10-20",
+          "message": "行政部清單：在職履歷改 2027 補登、訓練驗證 2 年一批、財產清冊／標籤歸楊廠長；TODO 記明年事項",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0a5511fb",
+          "date": "2026-10-20",
+          "message": "行政部補件清單改成全表＋負責欄（孝田／賴主任 #n／年底／技術部／楊廠長）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "6135eedd",
+          "date": "2026-10-20",
+          "message": "行政部補件清單（給邢孝田）；TODO：里程碑已歸檔",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1df61e6e",
+          "date": "2026-10-21",
+          "message": "行政部查檢表 PDF：補上稽核日期 2026/10/29",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a1fa75c7",
+          "date": "2026-10-21",
+          "message": "行政部稽核約 10/29（四）11:00：查檢表填稽核日期、TODO 更新",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8fbb3577",
+          "date": "2026-10-21",
+          "message": "行政部查檢表：事件描述欄、備註欄格式統一（靠左、無縮排、標楷體）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5cf0b3af",
+          "date": "2026-10-21",
+          "message": "行政部查檢表：提醒放回備註欄（照往年習慣），無縮排、靠左、小一號字",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2941705e",
+          "date": "2026-10-21",
+          "message": "行政部查檢表：提醒從備註欄移到事件描述欄最後（※ 第 X 項），備註欄留空",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "92eed27a",
+          "date": "2026-10-21",
+          "message": "行政部查檢表：備註欄字型統一、簽核欄只留最後一組",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e55b74b6",
+          "date": "2026-10-21",
+          "message": "行政部稽核用查檢表（IA-3＋7.4）預填份數與版次",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d6a5c102",
+          "date": "2026-10-21",
+          "message": "TODO：財產清冊已更新（M-034）、檔名更正；下一步找孝田正式稽核",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "cd041ffc",
+          "date": "2026-11-02",
+          "message": "檢驗雲存摺里程碑（XRS0602002）草稿：補 iOS 進度，待上架後填日期",
+          "body": "- 產生腳本與草稿納入版控（10-15 產出後一直未追蹤）\n- M5 Android 改已完成（上架日待填）、M6 iOS 寫入帳號申請到送審經過（10/21–10/30，上架日待填）\n- M8 預定 2027/01；M7 三項尚未動工，維持待處理\n- 執行說明補 Apple 帳號改由聯合生技申請、(四) iOS 版平台差異；總結補第二階段\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "928e7b69",
+          "date": "2026-11-04",
+          "message": "合併 MR !51: 檢驗雲存摺里程碑（XRS0602002）草稿：補 iOS 進度，待上架後填日期",
+          "body": "檢驗雲存摺里程碑（XRS0602002）草稿：補 iOS 進度，待上架後填日期\n\nSee merge request ucl/management/audit-integration!51",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "9e3190f0",
+          "date": "2026-11-05",
+          "message": "2026 內稽總結會議資料：總結報告草稿、OFI001～005、議程與會議記錄",
+          "body": "報告結論暫定 0 個缺失、5 項待改善（OFI），11/11 開會決定要不要簽。\n當天文件收在 output/會議資料_20261111/，Word 可改、PDF 印出來簽；\nTODO 記 11/11 後的掃描與合併清單；索引補 XRA0802007 與外稽的紀錄方式。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7bd2f2d0",
+          "date": "2026-11-13",
+          "message": "合併 MR !53: 2026 內稽會後：OFI001～005 紀錄表、文件修訂送審檔、外訓證書對照表",
+          "body": "2026 內稽會後：OFI001～005 紀錄表、文件修訂送審檔、外訓證書對照表\n\nSee merge request ucl/management/audit-integration!53",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "2fd44b1d",
+          "date": "2026-11-13",
+          "message": "2026 內稽會後：OFI001～005 紀錄表與改善資料、兩份文件修訂送審檔、外訓證書對照表",
+          "body": "- 內部稽核資料_20261113/：五張 OFI 紀錄表、OFI對照表.txt、OFI001 外稽建議事項及改善、\n  OFI004 績效管理說明 V1.1（FMApply 202611130001）、OFI005 查檢表 V1.1（202611130002）送審檔\n- 總結報告：結果表與待改善清單同步五張 OFI（0 缺失、5 項待改善）\n- 外訓證書對照表（證書掃描檔不進 repo，.gitignore 排除）\n- TODO 會後段落整理、文件位置索引補外稽紀錄與新資料夾\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "183a26b4",
+          "date": "2026-11-20",
+          "message": "合併 MR !54: 2026 內稽：OFI004、005 發行後填寫紀錄表；外訓證書對照表更新",
+          "body": "2026 內稽：OFI004、005 發行後填寫紀錄表；外訓證書對照表更新\n\nSee merge request ucl/management/audit-integration!54",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "19f147fd",
+          "date": "2026-11-20",
+          "message": "2026 內稽：OFI004、005 文件修訂已發行，紀錄表下半部填寫；楊廠長外訓證書入表",
+          "body": "- OFI004（績效管理說明 V1.1）、OFI005（查檢表 V1.1）11/17 發行，紀錄表填矯正措施、原因分析、完成日期\n- OFI001 綉媚已簽回，待賴主任結案；OFI002 銷貨單仍未補\n- 外訓證書對照表：楊盛南 13485 內稽、14971、儀器校正、醫材技術人員訓練證書（掃描檔不進 repo）\n- 文件位置索引：2027 起查檢表從文管最新版本區下載\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5c9e17c1",
+          "date": "2026-11-30",
+          "message": "2026 內稽：OFI003 紀錄表下半部、外訓證書對照表改為佐證版",
+          "body": "- OFI003 紀錄表：填矯正措施（補發 5 人授權證明）、原因分析、完成日期 2026/11/30\n- 外訓證書對照表：盤點日 115/11/30，★ 標補發「內部稽核」授權的 5 人，頁尾改為授權說明\n- OFI 對照表、TODO 更新送簽三樣（OFI 紀錄表、授權證明、對照表）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "038d5e92",
+          "date": "2026-11-30",
+          "message": "檢驗雲存摺里程碑：iOS 11/23 上架、M7 資料庫帳號已完成",
+          "body": "- M6 改已完成，上架 11/23；新增「(五) App Store 審查」摘要五輪退件與處理\n- M7 改進行中：11/17 資料庫改用 uclcloud_api 並停用 sa；登入次數限制、\n  JWT 金鑰移出仍未做（cloudedleopard master 查證）\n- M5 補 11/05 版本 2；總結改為兩平台皆已上架\n- 仍留 M5 Android 上架日、M7 其餘預定日待填；檔名維持「_草稿」\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "44a3269f",
+          "date": "2026-11-30",
+          "message": "2026 內稽：授權證明補發填入證明日期 115/11/30",
+          "body": "5 張 XRA0602003 證明日期與「內部稽核」啟始日填 2026/11/30（外訓證書當天歸檔完成），待賴主任簽。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d1373df7",
+          "date": "2026-11-30",
+          "message": "2026 內稽：OFI003 授權證明補發草稿 5 張、OFI002 補件清單",
+          "body": "- 授權證明補發（XRA0602003）：蘇綉媚、林鈺城、謝文軒、楊盛南、蕭郁詩新增「內部稽核」列，既有列照抄 2025 版，終止 2028/12/31；證明日期待賴主任簽核日填\n- OFI002 補件清單：給謝文軒的銷貨單／銷貨記錄表待補清單（LINE 附件）\n- 外訓證書歸檔為 XRA0602002 人員訓練驗證（待處理區 4 份＋楊盛南 5 份），文件位置索引與 TODO 同步\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "572a9511",
+          "date": "2026-11-30",
+          "message": "2026 內稽：總結報告加改善情形表、謝文軒外訓證書入表",
+          "body": "- 總結報告伍-3 新增 OFI001～005 改善情形表（12/11 依當下狀態填黃底，未完成者列入 116/01 管審）\n- 外訓證書對照表：謝文軒 ISO 27001 LA（AiTC 2026/09）、IVD GCP（2026/05/25）證書已收\n- TODO 同步\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "97e69c1a",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑：進度表精簡後放回第 1 頁，不再空半頁",
+          "body": "- 表格內容改為摘要（完整經過在「四、執行說明」），字級 10pt、儲存格留白縮小\n- 欄寬調整：編號、日期欄加寬，表頭與 M7 日期不再斷字\n- 整張表接在「二、專案範圍」後、留在第 1 頁；全文 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8f9c162d",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑：進度表同一頁、頁尾改定位點、縮段距回 3 頁",
+          "body": "- 進度表整張（含「三、」標題）keepNext，不再跨頁；欄寬調整讓表矮一點\n- 頁尾範本用空白排「檔名 頁碼 版次」，檔名一長版次就掉到第二行；\n  改成定位點（靠左／置中 4706／靠右 9412），清掉樣式內建的 4153／8306\n- 內文與條列段前段後由 0.5 行縮為 0.2 行，大標題維持；整份維持 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a34a720c",
+          "date": "2026-12-01",
+          "message": "TODO：檢驗雲存摺里程碑改指向正式版檔名",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "06947c5b",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑出正式版（去「_草稿」，附列印用 PDF）",
+          "body": "- 輸出改為「XRS0602002 里程碑進度管理_檢驗雲存摺.docx」，頁尾檔名同步\n- M7 日期欄「其餘追蹤中」，避免換行斷字\n- 重產前 guard 確認草稿未被手改\n- 簽核前仍須成真：APNs .p8 存大章魚、TestFlight 推播實測（(三)(四) 兩句）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ecb605fd",
+          "date": "2026-12-01",
+          "message": "TODO：檢驗雲存摺里程碑更新到 12-01，只差 .p8 與 TestFlight 推播",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0e9dcf75",
+          "date": "2026-12-01",
+          "message": "檢驗雲存摺里程碑：M5 上架 10/10、M7 日期改「其餘持續追蹤」",
+          "body": "- M5 上架日依 IARC Live Rating Notice（Rating Date 2026-10-10）\n- M7 決定維持進行中直接簽核，日期欄不留空白\n- 表內已無待填欄位；檔名維持「_草稿」，等 .p8 上傳大章魚與 TestFlight\n  推播實測完成後出正式版\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d928bcb1",
+          "date": "2026-12-03",
+          "message": "iOS 確效報告：刪除雲端報告實機通過，全部項目完成",
+          "body": "2026-12-03 iPhone 7 以使用者帳號實測：存摺清空、同意上傳自動關閉；\n後端確認 208 筆雲端報告刪除。確效表已無留空項目。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3d32a2df",
+          "date": "2026-12-03",
+          "message": "檢驗雲存摺里程碑：推播驗證改寫為「以 iPhone 實機驗證」",
+          "body": "實際是 2026-12-03 用 App Store 正式版 1.1.0 在 iPhone 7 上驗的，不是 TestFlight。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0d9e9ae0",
+          "date": "2026-12-03",
+          "message": "iOS 確效報告：補上 2026-12-03 iPhone 7 實機測試結果",
+          "body": "PDF、新報告推播、推播內容、身分證遮罩四項通過並打勾；\n刪除雲端報告只測了密碼錯誤，成功那一面待測試帳號確認，仍留空。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ebaa4ebd",
+          "date": "2026-12-03",
+          "message": "檢驗雲存摺：新增 iOS 版軟體確效報告（XRM0401001）",
+          "body": "Android 版確效報告寫明 iOS 版於第二階段另行確效，這份補上。\n- 版本 iOS 1.1.0 (6)，首次上架 1.0.0 (4)\n- 自動化測試 2026-12-03 重跑：App 58 項通過；後端 1,258 項中 1,253 項通過，\n  5 項需本機 LocalDB、這台沒裝而未能執行\n- 功能、安全、上架驗證各列驗證方式；只有查得到紀錄的才打勾\n- TestFlight 實機未做的留空：原始報告 PDF、刪除雲端報告、新報告推播、身分證遮罩\n- 腳本：build_one 加 suffix，只產這份用 `python build_app_design_docs.py iOS`\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "0d7059c6",
+          "date": "2026-12-04",
+          "message": "TODO_2026內稽：檢驗雲存摺里程碑與 iOS 確效報告 12/03 簽核歸檔",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d75984bc",
+          "date": "2026-12-07",
+          "message": "2026 內稽：OFI004 紀錄表刪除部門欄重複的「技術部」",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "OnlineReport\\ReportHtmlSync",
       "totalCommits": 101,
       "commits": [
@@ -32522,823 +33513,8 @@
       "type": "work"
     },
     {
-      "name": "Management\\AuditIntegration",
-      "totalCommits": 101,
-      "commits": [
-        {
-          "hash": "a46fcee3",
-          "date": "2026-09-23",
-          "message": "初始化評鑑整合專案骨架",
-          "body": "README 說明整合原則，並建立 standards/、mapping/、cases/ 目錄；\n第一個 case 為聯合生技（ISO 13485 + ISO 27001），先列待釐清事項。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "2f30fef7",
-          "date": "2026-09-24",
-          "message": "README：確認資安長代表為紀伯喬",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "7d33040f",
-          "date": "2026-09-24",
-          "message": "新增內部稽核通知，稽核計畫與通知改為人工維護",
-          "body": "- XRA0802005 附件 內部稽核通知：稽核期間 10/14～11/02，場址與分工表，\n  實際時間由稽核員於稽核前 7 日協調（依 QP0802）\n- 稽核計畫、通知已由使用者在 Word 調整，移除通知產生腳本並清除\n  guard 紀錄，避免重跑腳本覆蓋人工修改\n- README 更新已確認／待確認事項\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "e2917e8a",
-          "date": "2026-09-24",
-          "message": "聯合生技內部稽核整合：計畫、查檢表與程序修訂草稿",
-          "body": "ISO 13485 與 ISO 27001 內部稽核合併為一份計畫（XRA0802005 兼作\nISMS-4-019）、同一稽核週與稽核小組；查檢表維持兩份各自獨立。\n方向為 27001 對應到 13485。\n\n- output/：整合版稽核計畫、兩份查檢表、內部稽核文件對應說明\n- output/程序修訂草稿/：ISMS-2-009、QP0802、ISMS-2-001、ISMS-1-001、\n  QP0505 修訂版，依 QP0402 修訂色標示（桃紫紅／鮮綠輪流）\n- output/scripts/：產生腳本；guard.py 防止重跑時覆蓋人工修改\n- reference/：同仁草稿與共用資料夾現行版文件副本\n- 未來_全面對應盤點.md：全部 ISMS／QP 對應掃描結果（未來參考）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "e4bc037c",
-          "date": "2026-10-13",
-          "message": "合併 MR !4: 查檢表繳交改 11/04，初稿與總結會議拆開",
-          "body": "查檢表繳交改 11/04，初稿與總結會議拆開\n\nSee merge request ucl/management/audit-integration!4",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "5be356a0",
-          "date": "2026-10-13",
-          "message": "查檢表繳交改 11/04，報告初稿 11/05～09 與總結會議 11/10 拆開",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "ab9f02f2",
-          "date": "2026-10-13",
-          "message": "合併 MR !3: 計畫與通知只留 XRA0802005 單一編號",
-          "body": "計畫與通知只留 XRA0802005 單一編號\n\nSee merge request ucl/management/audit-integration!3",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "66b95d26",
-          "date": "2026-10-13",
-          "message": "計畫與通知只留 XRA0802005 單一編號，不再兼作 ISMS-4-019",
-          "body": "- 計畫 壹、三 改為「涵蓋 ISMS-2-009 對計畫之要求，不另訂 ISMS-4-019」\n- 通知 依據欄拿掉「兼作 ISMS-4-019」\n- 說明流程、README 同步；收尾加「撤 Ucl-shared 的 ISMS-4019-202609-01」\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "177ac5a5",
-          "date": "2026-10-13",
-          "message": "A4 說明流程縮回兩頁",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "36ba89d6",
-          "date": "2026-10-13",
-          "message": "合併 MR !1: 聯合生技 2026 內部稽核整合：計畫、查檢表、名冊、程序修訂草稿與會議資料",
-          "body": "聯合生技 2026 內部稽核整合：計畫、查檢表、名冊、程序修訂草稿與會議資料\n\nSee merge request ucl/management/audit-integration!1",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "fe9cb117",
-          "date": "2026-10-13",
-          "message": "A4：第二段從新頁開始",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "07c0fcab",
-          "date": "2026-10-13",
-          "message": "說明流程：補每人帶哪幾張查檢表、分派未見於任何文件須記入會議記錄",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "b64af729",
-          "date": "2026-10-13",
-          "message": "查檢表表尾（計畫擬訂人／核准）改為 10/14 review 後簽，稽核當天只填表頭與結果",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "5afe8b80",
-          "date": "2026-10-13",
-          "message": "會議流程改兩段式（五份文件→五份程序修訂會後送審）；修訂草稿日期改 10/14、啟用日留白；補查檢表簽署操作",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "0796c8f2",
-          "date": "2026-10-13",
-          "message": "文件位置索引：補 lis-web-docs 上的 13485 主檔、內稽／管審／人員紀錄位置與讀取方式",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "001baf60",
-          "date": "2026-10-13",
-          "message": "CV 與名冊資格比對表；名冊草稿再補楊盛南、蕭郁詩 13485 訓練",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "f4f4b9cd",
-          "date": "2026-10-13",
-          "message": "流程：名冊換發連動授權證明補「內部稽核」列；名冊建議兩套共用 4-018",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "04ae2380",
-          "date": "2026-10-13",
-          "message": "名冊換發草稿 4018-202610-01（補 13485 訓練、刪離職）；撤回授權過期項；刪舊草稿",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "e1977b81",
-          "date": "2026-10-13",
-          "message": "說明流程：查檢表分派改依往年章節慣例、補前次追蹤與 13485 資格選項",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "5c84e120",
-          "date": "2026-10-13",
-          "message": "名冊改用 Ucl-shared 的 ISMS-4018-202609-01；流程補 13485 稽核員資格缺口",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "a527699c",
-          "date": "2026-10-13",
-          "message": "README：稽核通知文件編號待處理（外稽後新編 XRA0802012）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "c88580b6",
-          "date": "2026-10-13",
-          "message": "會議資料：名冊草稿與 5 份程序修訂草稿轉 PDF",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d2b879a3",
-          "date": "2026-10-13",
-          "message": "會議說明流程 A4 兩頁印刷版（HTML＋PDF）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "70bcd964",
-          "date": "2026-10-13",
-          "message": "會議說明流程 HTML 版",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "182cc09e",
-          "date": "2026-10-13",
-          "message": "10/14 工作會議資料：四份文件 PDF、名冊草稿、說明流程",
-          "body": "- 會議資料_20261014/：計畫、通知、兩份查檢表的 PDF＋Word 集中一處\n- ISMS-4-018 內部稽核人員名冊 2026 草稿（資格欄待填）\n- 會議說明流程.md：議程、各文件講法、查檢表分派提議、待決定事項\n- README 新增待確認：名冊未建、ISMS-2-027 是否納入稽核範圍\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "14add823",
-          "date": "2026-10-14",
-          "message": "內稽計畫、通知、查檢表簽核歸檔；記錄送審與待辦",
-          "body": "- 三份簽核掃描檔已歸檔 lis-web-docs ArchivePDF/XR/XRA（20261014）\n- 文件位置索引補 2026 檔名與通知的命名\n- README 待確認：通知編號已定（XRA0802005 附件）、ISMS 內稽紀錄夾仍待換掉 ISMS-4019\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "83c22d1b",
-          "date": "2026-10-14",
-          "message": "程序修訂五份送 FMApply；ISMS-2-009 併入觀察事項追蹤",
-          "body": "- 會後送審資料夾改放實際上傳的 Word 檔，會議投影 PDF 移到「程序修訂草稿PDF（會議投影用）」\n- 五份已於 10/14 送 FMApply（202610140001～0005）\n- ISMS-2-009 1.4 併入盧晏慈大安版的觀察事項追蹤修訂（生技申請 202609160001 已撤銷）；\n  保留向資安委員會報告稽核情形、多場址字句；1.3 補啟用日期 2025/10/28\n- build_revisions.py 可指定只產單份\n- README、文件位置索引記上送審版本位置\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "2ee9d592",
-          "date": "2026-10-14",
-          "message": "合併 MR !11: 文件位置索引：修正路徑控制字元",
-          "body": "文件位置索引：修正路徑控制字元\n\nSee merge request ucl/management/audit-integration!11",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "d7e770a0",
-          "date": "2026-10-14",
-          "message": "文件位置索引：修正被轉成控制字元的路徑",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "7c7c307f",
-          "date": "2026-10-14",
-          "message": "合併 MR !10: 文件位置索引：修正路徑",
-          "body": "文件位置索引：修正路徑\n\nSee merge request ucl/management/audit-integration!10",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "178d888f",
-          "date": "2026-10-14",
-          "message": "文件位置索引：修正 ISMS 2025 內稽路徑、程序修訂草稿狀態",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "aa934196",
-          "date": "2026-10-14",
-          "message": "收尾：LINE 分工訊息、一家公司一次原則、27001 內稽慣例入索引",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "64b5b5a7",
-          "date": "2026-10-14",
-          "message": "合併 MR !8: 27001 每個受稽單位一份完整 ISMS-4-020",
-          "body": "27001 每個受稽單位一份完整 ISMS-4-020\n\nSee merge request ucl/management/audit-integration!8",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "9786b2e1",
-          "date": "2026-10-14",
-          "message": "27001 改照 2025 慣例：每個受稽單位一份完整 ISMS-4-020",
-          "body": "- 拿掉 4～10 章／附錄 A 的切法；紀伯喬→行政部、蘇綉媚→業務部、謝文軒→資訊室各一份\n- 補各部門要準備的 27001 紀錄（依 2025 三份查檢表實際引用的證據）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "c2a99400",
-          "date": "2026-10-14",
-          "message": "合併 MR !7: 稽核總結會議改 11/11（三）",
-          "body": "稽核總結會議改 11/11（三）\n\nSee merge request ucl/management/audit-integration!7",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "84d13c1c",
-          "date": "2026-10-14",
-          "message": "稽核總結會議改 11/11（三），初稿彙整延至 11/10",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "06944540",
-          "date": "2026-10-14",
-          "message": "合併 MR !6: 27001 資訊室改由謝文軒稽核（照 9/16 決議）",
-          "body": "27001 資訊室改由謝文軒稽核（照 9/16 決議）\n\nSee merge request ucl/management/audit-integration!6",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "63e0bc55",
-          "date": "2026-10-14",
-          "message": "27001 資訊室改由謝文軒稽核（照 9/16 決議）；技術部依場址分兩位稽核員",
-          "body": "- 計畫分工表加謝文軒列，林鈺城改為內湖工廠（13485）\n- 通知受文者加謝文軒，場址1 稽核員改謝文軒\n- 說明流程：ISMS-4-020 第 4～10 章及附錄 A 技術部項目改分派謝文軒\n- tracked.py：切割 run 時略過 lastRenderedPageBreak\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "56837efe",
-          "date": "2026-10-14",
-          "message": "合併 MR !5: 計畫拿掉四格簽核表",
-          "body": "計畫拿掉四格簽核表\n\nSee merge request ucl/management/audit-integration!5",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "2c2572fe",
-          "date": "2026-10-14",
-          "message": "計畫拿掉四格簽核表，只留表單原有的專案負責人／審核人",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d06abb74",
-          "date": "2026-10-15",
-          "message": "稽核準備分成被稽核／去稽核／lai 三個資料夾（使用者整理）；README、TODO 路徑更新",
-          "body": "- 被稽核/：文件盤點（行政部＋技術部）\n- 去稽核/：行政部文件確認清單\n- lai/：賴主任文件確認清單\n- 桃園、台中里程碑 docx 為使用者最新修改，對應 PDF 已移除\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "66bb52af",
-          "date": "2026-10-15",
-          "message": "文件盤點：行政部、技術部各一頁（對照 114/11/26 內稽查檢表）",
-          "body": "- 每項列出去年引用份數、去年稽核後新歸檔、待辦；行政部 7 項、技術部 10 項待辦\n- 受稽單位改稱技術部（資訊室＋內湖工廠），移除資訊室待辦清單（內容已併入）\n- TODO 補：LIS 生產後監督 2026、文管系統確效歸檔、QMS 變更申請書、開發計畫書草稿、銷貨紀錄 Q2/Q3、冷凍 E 系列；軟體清冊改為作廢舊表單\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "2c36129d",
-          "date": "2026-10-15",
-          "message": "賴主任清單：只留標題與表格，字再放大",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "30001a78",
-          "date": "2026-10-15",
-          "message": "賴主任清單：績效管理說明 2023 版已歸檔 ArchivePDF",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "7eb4bcba",
-          "date": "2026-10-15",
-          "message": "檢驗雲存摺 App 設計開發文件草稿（開發計畫書、要求規格書、設計輸入、軟體確效）",
-          "body": "- 定位成獨立產品，照備管機 2025-06-12 那套出四份，放 output/檢驗雲存摺App/\n- 底稿用 lis-web-docs 最新版本Word 的空白表單，保留頁首頁尾；開發計畫書借要求規格書的底稿換編號\n- 事實來源：uclcloud docs/檢驗雲存摺 App 規劃.md、uclcloud-app repo\n- 確效結果 10/15 實跑：App 6fba9ce 測試 33/33、後端 origin/master dace42d 1,141/1,141、正式站未登入 401\n- 推播端到端、Play 正式版審核兩格留空待補\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "fa34cece",
-          "date": "2026-10-15",
-          "message": "賴主任清單：績效管理說明改寫（V1.0 寫 2020 KPI、2023 版未改版），拿掉確認人／日期",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "5cd23a89",
-          "date": "2026-10-15",
-          "message": "賴主任清單：拿掉幹部自評（各幹部年底寫）；TODO 改列年底追",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "6460de53",
-          "date": "2026-10-15",
-          "message": "賴主任清單：拿掉「想確認的事」欄（關鍵資訊併入目前狀況）、字放大",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "8f62fbaf",
-          "date": "2026-10-15",
-          "message": "台中聯合實驗室搬遷建置里程碑（XRS0602002）草稿",
-          "body": "- 2026-01-14 管審紀錄輸出 E 點名「補一份台中聯合實驗室里程碑」，補 2025 年這份\n- 一頁五段：4 月前期建置 → 6/13 搬遷 → 7 月弱電驗收＋駐點 → 10 月儀器連線＋庫存系統 → 12 月連線收尾\n- 依據 D:\\Task 六趟台中出差計畫與費用明細、台中聯合驗收 20250709（只寫弱電，裝修不寫）、lisweb git\n- 樣板複製桃園聯合那份的段落格式；TODO 記上待簽核歸檔\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "38ca26e2",
-          "date": "2026-10-15",
-          "message": "賴主任清單：拿掉近期待簽文件區塊",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "82e14e5b",
-          "date": "2026-10-15",
-          "message": "賴主任清單擴充：品質計畫、營運計劃書、FMEA、近期待簽文件",
-          "body": "- 範圍改 IA-2（5.3）、IA-3（6.1、6.2）、IA-5（8.5），共 7 項\n- 品質計畫：專案負責人未簽、良率門檻 90%／80% 不一致（QP0504：品質目標由執行長訂）\n- 新增「近期會送給您簽的文件」：桃園里程碑、10/14 會議紀錄、XRA0603002 作廢\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "3936f03c",
-          "date": "2026-10-15",
-          "message": "TODO：補品質計畫、營運計畫書、FMEA、品質指標、軟體清冊、App 設計開發文件",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "942681c5",
-          "date": "2026-10-15",
-          "message": "桃園聯合 LISWeb 導入里程碑（XRS0602002）草稿",
-          "body": "- 以高雄聯合那份為範本，一頁：2025/09 組態建置 → 2026/02/23 切換 → 2026/05～06 確效驗收 → 後續事項\n- 依據 lisweb git 紀錄、XRA0705005 安裝服務驗證單（20260605）、XRM0401001 軟體確效\n- TODO 記上待簽核歸檔\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "a90ad77d",
-          "date": "2026-10-15",
-          "message": "移除列印殘檔",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "add6c195",
-          "date": "2026-10-15",
-          "message": "稽核準備：行政部／賴主任／資訊室 A4 清單、2026 內稽 TODO",
-          "body": "- 稽核準備/：行政部文件確認清單（IA-3＋7.4，29 項中 9 項待確認）、\n  賴主任文件確認清單（預算、授權、績效、幹部自評）、資訊室待辦（里程碑、網路架構圖作廢）\n- 依 ArchivePDF 歸檔紀錄、2025 內稽查檢表、115/01/14 管審紀錄判斷負責人\n- TODO_2026內稽.md：會後待辦＋稽核準備＋稽核後，集中追蹤\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "357e60fb",
-          "date": "2026-10-16",
-          "message": "App 文件簽名區統一成表單一行格式；要求規格書壓回兩頁",
-          "body": "- 開發計畫書、設計與開發輸入資料表：製作人／製表日期等預填欄改成「專案負責人／審核人／日期」一行（留空手簽）\n- 要求規格書：拿掉分頁，審查意見格 4 行高，整張在第 2 頁\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "92773056",
-          "date": "2026-10-16",
-          "message": "App 文件：輸入資料表拿掉核准欄；PDF 重轉",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "803231ef",
-          "date": "2026-10-16",
-          "message": "App 設計開發文件調整（使用者 review）",
-          "body": "- 開發計畫書：統籌改「聯合生技技術主任」；開發日程放寬（Android 2026/10～12、iOS 2027 Q1）；簽核表拿掉核准人\n- 要求規格書：拿掉撰寫者、底部簽名列；審查意見格加高並整張放第 3 頁\n- 軟體確效報告：拿掉重複的執行人／審核表，只留表單簽名列\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "58388ec0",
-          "date": "2026-10-16",
-          "message": "App 設計開發文件移到 output/檢驗雲存摺/（產品資料夾），待簽核只留其他文件",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "036ef67e",
-          "date": "2026-10-16",
-          "message": "TODO：行政部受稽窗口改為邢孝田，下週先過清單再約正式稽核",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d7aed6e9",
-          "date": "2026-10-16",
-          "message": "待簽核草稿集中到 稽核準備/lai/待簽核/",
-          "body": "- 桃園、台中里程碑、App 四份（開發計畫書、要求規格書、輸入資料表、確效報告）、文管系統 V2.0 確效\n- 待簽核清單.md：每份賴主任的角色、簽前要處理的事、歸檔位置\n- build_milestone_tc.py、build_app_design_docs.py 輸出改到新位置；TODO、README 路徑更新\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "de404d6b",
-          "date": "2026-10-16",
-          "message": "文件盤點拆成技術部（被稽核）、行政部（去稽核）；標註賴主任清單項目、更新 10/16 狀態",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "b774a537",
-          "date": "2026-10-16",
-          "message": "技術部被稽核證據：桃園確效報告抽出、LIS 生產後監督確認已做、TODO 更新",
-          "body": "- 桃園 LISWeb 軟體確效報告（2026/05/22）原夾在安裝服務驗證單第 7～13 頁，抽出成單檔放 被稽核/\n- LIS 生產後監督：累積表 2026 欄已填，非缺漏\n- 文管系統 V2.0 確效未簽、兩份開發計畫書草稿在 ArchivePDF、桃園 LIS 2021 計劃書不需歸檔\n- 程序修訂已發行、賴主任清單已交付；郁詩 2026 查檢表的調整建議記入 TODO\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "49c48928",
-          "date": "2026-10-17",
-          "message": "App 文件：Data2Cloud 改每日四次、Google Play 正式版打合格",
-          "body": "- 開發計畫書：Data2Cloud 寫入頻率改為每日四次（01:00 整合、15/18/21 當日增量，10/14 起）\n- 軟體確效報告：上架 2 拿掉送審日期、打合格；結論同步修改\n- TODO：推播端到端下週找琦如測試後再勾\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "65672160",
-          "date": "2026-10-20",
-          "message": "App 文件：補 XRS0701001 風險管理報告",
-          "body": "比照 LIS 2026/01/06 那份寫法，FMEA 13 項；依 QP0701 附錄只用 S×O（不用 D、RPN）。\n第 6 項趨勢圖資料比對、第 11 項後端強化尚未完成，照實寫在結論。\n腳本可帶文件編號只產一份；風險報告頁尾改用對齊定位點，直式橫式頁都對齊。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "18c0c065",
-          "date": "2026-10-20",
-          "message": "行政部清單依楊廠長回覆更新：內湖平面圖已有現行版、財產清冊有新設備才更新、標籤例外註記；總部平面圖待確認",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "3769423e",
-          "date": "2026-10-20",
-          "message": "行政部清單 PDF 更新（一頁）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "7c775b44",
-          "date": "2026-10-20",
-          "message": "行政部清單：在職履歷改 2027 補登、訓練驗證 2 年一批、財產清冊／標籤歸楊廠長；TODO 記明年事項",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "0a5511fb",
-          "date": "2026-10-20",
-          "message": "行政部補件清單改成全表＋負責欄（孝田／賴主任 #n／年底／技術部／楊廠長）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "6135eedd",
-          "date": "2026-10-20",
-          "message": "行政部補件清單（給邢孝田）；TODO：里程碑已歸檔",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "1df61e6e",
-          "date": "2026-10-21",
-          "message": "行政部查檢表 PDF：補上稽核日期 2026/10/29",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "a1fa75c7",
-          "date": "2026-10-21",
-          "message": "行政部稽核約 10/29（四）11:00：查檢表填稽核日期、TODO 更新",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "8fbb3577",
-          "date": "2026-10-21",
-          "message": "行政部查檢表：事件描述欄、備註欄格式統一（靠左、無縮排、標楷體）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "5cf0b3af",
-          "date": "2026-10-21",
-          "message": "行政部查檢表：提醒放回備註欄（照往年習慣），無縮排、靠左、小一號字",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "2941705e",
-          "date": "2026-10-21",
-          "message": "行政部查檢表：提醒從備註欄移到事件描述欄最後（※ 第 X 項），備註欄留空",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "92eed27a",
-          "date": "2026-10-21",
-          "message": "行政部查檢表：備註欄字型統一、簽核欄只留最後一組",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "e55b74b6",
-          "date": "2026-10-21",
-          "message": "行政部稽核用查檢表（IA-3＋7.4）預填份數與版次",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d6a5c102",
-          "date": "2026-10-21",
-          "message": "TODO：財產清冊已更新（M-034）、檔名更正；下一步找孝田正式稽核",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "cd041ffc",
-          "date": "2026-11-02",
-          "message": "檢驗雲存摺里程碑（XRS0602002）草稿：補 iOS 進度，待上架後填日期",
-          "body": "- 產生腳本與草稿納入版控（10-15 產出後一直未追蹤）\n- M5 Android 改已完成（上架日待填）、M6 iOS 寫入帳號申請到送審經過（10/21–10/30，上架日待填）\n- M8 預定 2027/01；M7 三項尚未動工，維持待處理\n- 執行說明補 Apple 帳號改由聯合生技申請、(四) iOS 版平台差異；總結補第二階段\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "928e7b69",
-          "date": "2026-11-04",
-          "message": "合併 MR !51: 檢驗雲存摺里程碑（XRS0602002）草稿：補 iOS 進度，待上架後填日期",
-          "body": "檢驗雲存摺里程碑（XRS0602002）草稿：補 iOS 進度，待上架後填日期\n\nSee merge request ucl/management/audit-integration!51",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "9e3190f0",
-          "date": "2026-11-05",
-          "message": "2026 內稽總結會議資料：總結報告草稿、OFI001～005、議程與會議記錄",
-          "body": "報告結論暫定 0 個缺失、5 項待改善（OFI），11/11 開會決定要不要簽。\n當天文件收在 output/會議資料_20261111/，Word 可改、PDF 印出來簽；\nTODO 記 11/11 後的掃描與合併清單；索引補 XRA0802007 與外稽的紀錄方式。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "7bd2f2d0",
-          "date": "2026-11-13",
-          "message": "合併 MR !53: 2026 內稽會後：OFI001～005 紀錄表、文件修訂送審檔、外訓證書對照表",
-          "body": "2026 內稽會後：OFI001～005 紀錄表、文件修訂送審檔、外訓證書對照表\n\nSee merge request ucl/management/audit-integration!53",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "2fd44b1d",
-          "date": "2026-11-13",
-          "message": "2026 內稽會後：OFI001～005 紀錄表與改善資料、兩份文件修訂送審檔、外訓證書對照表",
-          "body": "- 內部稽核資料_20261113/：五張 OFI 紀錄表、OFI對照表.txt、OFI001 外稽建議事項及改善、\n  OFI004 績效管理說明 V1.1（FMApply 202611130001）、OFI005 查檢表 V1.1（202611130002）送審檔\n- 總結報告：結果表與待改善清單同步五張 OFI（0 缺失、5 項待改善）\n- 外訓證書對照表（證書掃描檔不進 repo，.gitignore 排除）\n- TODO 會後段落整理、文件位置索引補外稽紀錄與新資料夾\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "183a26b4",
-          "date": "2026-11-20",
-          "message": "合併 MR !54: 2026 內稽：OFI004、005 發行後填寫紀錄表；外訓證書對照表更新",
-          "body": "2026 內稽：OFI004、005 發行後填寫紀錄表；外訓證書對照表更新\n\nSee merge request ucl/management/audit-integration!54",
-          "category": "合併MR",
-          "tags": []
-        },
-        {
-          "hash": "19f147fd",
-          "date": "2026-11-20",
-          "message": "2026 內稽：OFI004、005 文件修訂已發行，紀錄表下半部填寫；楊廠長外訓證書入表",
-          "body": "- OFI004（績效管理說明 V1.1）、OFI005（查檢表 V1.1）11/17 發行，紀錄表填矯正措施、原因分析、完成日期\n- OFI001 綉媚已簽回，待賴主任結案；OFI002 銷貨單仍未補\n- 外訓證書對照表：楊盛南 13485 內稽、14971、儀器校正、醫材技術人員訓練證書（掃描檔不進 repo）\n- 文件位置索引：2027 起查檢表從文管最新版本區下載\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "5c9e17c1",
-          "date": "2026-11-30",
-          "message": "2026 內稽：OFI003 紀錄表下半部、外訓證書對照表改為佐證版",
-          "body": "- OFI003 紀錄表：填矯正措施（補發 5 人授權證明）、原因分析、完成日期 2026/11/30\n- 外訓證書對照表：盤點日 115/11/30，★ 標補發「內部稽核」授權的 5 人，頁尾改為授權說明\n- OFI 對照表、TODO 更新送簽三樣（OFI 紀錄表、授權證明、對照表）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "038d5e92",
-          "date": "2026-11-30",
-          "message": "檢驗雲存摺里程碑：iOS 11/23 上架、M7 資料庫帳號已完成",
-          "body": "- M6 改已完成，上架 11/23；新增「(五) App Store 審查」摘要五輪退件與處理\n- M7 改進行中：11/17 資料庫改用 uclcloud_api 並停用 sa；登入次數限制、\n  JWT 金鑰移出仍未做（cloudedleopard master 查證）\n- M5 補 11/05 版本 2；總結改為兩平台皆已上架\n- 仍留 M5 Android 上架日、M7 其餘預定日待填；檔名維持「_草稿」\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "44a3269f",
-          "date": "2026-11-30",
-          "message": "2026 內稽：授權證明補發填入證明日期 115/11/30",
-          "body": "5 張 XRA0602003 證明日期與「內部稽核」啟始日填 2026/11/30（外訓證書當天歸檔完成），待賴主任簽。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d1373df7",
-          "date": "2026-11-30",
-          "message": "2026 內稽：OFI003 授權證明補發草稿 5 張、OFI002 補件清單",
-          "body": "- 授權證明補發（XRA0602003）：蘇綉媚、林鈺城、謝文軒、楊盛南、蕭郁詩新增「內部稽核」列，既有列照抄 2025 版，終止 2028/12/31；證明日期待賴主任簽核日填\n- OFI002 補件清單：給謝文軒的銷貨單／銷貨記錄表待補清單（LINE 附件）\n- 外訓證書歸檔為 XRA0602002 人員訓練驗證（待處理區 4 份＋楊盛南 5 份），文件位置索引與 TODO 同步\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "572a9511",
-          "date": "2026-11-30",
-          "message": "2026 內稽：總結報告加改善情形表、謝文軒外訓證書入表",
-          "body": "- 總結報告伍-3 新增 OFI001～005 改善情形表（12/11 依當下狀態填黃底，未完成者列入 116/01 管審）\n- 外訓證書對照表：謝文軒 ISO 27001 LA（AiTC 2026/09）、IVD GCP（2026/05/25）證書已收\n- TODO 同步\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "97e69c1a",
-          "date": "2026-12-01",
-          "message": "檢驗雲存摺里程碑：進度表精簡後放回第 1 頁，不再空半頁",
-          "body": "- 表格內容改為摘要（完整經過在「四、執行說明」），字級 10pt、儲存格留白縮小\n- 欄寬調整：編號、日期欄加寬，表頭與 M7 日期不再斷字\n- 整張表接在「二、專案範圍」後、留在第 1 頁；全文 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "8f9c162d",
-          "date": "2026-12-01",
-          "message": "檢驗雲存摺里程碑：進度表同一頁、頁尾改定位點、縮段距回 3 頁",
-          "body": "- 進度表整張（含「三、」標題）keepNext，不再跨頁；欄寬調整讓表矮一點\n- 頁尾範本用空白排「檔名 頁碼 版次」，檔名一長版次就掉到第二行；\n  改成定位點（靠左／置中 4706／靠右 9412），清掉樣式內建的 4153／8306\n- 內文與條列段前段後由 0.5 行縮為 0.2 行，大標題維持；整份維持 3 頁\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "a34a720c",
-          "date": "2026-12-01",
-          "message": "TODO：檢驗雲存摺里程碑改指向正式版檔名",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "06947c5b",
-          "date": "2026-12-01",
-          "message": "檢驗雲存摺里程碑出正式版（去「_草稿」，附列印用 PDF）",
-          "body": "- 輸出改為「XRS0602002 里程碑進度管理_檢驗雲存摺.docx」，頁尾檔名同步\n- M7 日期欄「其餘追蹤中」，避免換行斷字\n- 重產前 guard 確認草稿未被手改\n- 簽核前仍須成真：APNs .p8 存大章魚、TestFlight 推播實測（(三)(四) 兩句）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "ecb605fd",
-          "date": "2026-12-01",
-          "message": "TODO：檢驗雲存摺里程碑更新到 12-01，只差 .p8 與 TestFlight 推播",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "0e9dcf75",
-          "date": "2026-12-01",
-          "message": "檢驗雲存摺里程碑：M5 上架 10/10、M7 日期改「其餘持續追蹤」",
-          "body": "- M5 上架日依 IARC Live Rating Notice（Rating Date 2026-10-10）\n- M7 決定維持進行中直接簽核，日期欄不留空白\n- 表內已無待填欄位；檔名維持「_草稿」，等 .p8 上傳大章魚與 TestFlight\n  推播實測完成後出正式版\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "d928bcb1",
-          "date": "2026-12-03",
-          "message": "iOS 確效報告：刪除雲端報告實機通過，全部項目完成",
-          "body": "2026-12-03 iPhone 7 以使用者帳號實測：存摺清空、同意上傳自動關閉；\n後端確認 208 筆雲端報告刪除。確效表已無留空項目。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "3d32a2df",
-          "date": "2026-12-03",
-          "message": "檢驗雲存摺里程碑：推播驗證改寫為「以 iPhone 實機驗證」",
-          "body": "實際是 2026-12-03 用 App Store 正式版 1.1.0 在 iPhone 7 上驗的，不是 TestFlight。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "0d9e9ae0",
-          "date": "2026-12-03",
-          "message": "iOS 確效報告：補上 2026-12-03 iPhone 7 實機測試結果",
-          "body": "PDF、新報告推播、推播內容、身分證遮罩四項通過並打勾；\n刪除雲端報告只測了密碼錯誤，成功那一面待測試帳號確認，仍留空。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "ebaa4ebd",
-          "date": "2026-12-03",
-          "message": "檢驗雲存摺：新增 iOS 版軟體確效報告（XRM0401001）",
-          "body": "Android 版確效報告寫明 iOS 版於第二階段另行確效，這份補上。\n- 版本 iOS 1.1.0 (6)，首次上架 1.0.0 (4)\n- 自動化測試 2026-12-03 重跑：App 58 項通過；後端 1,258 項中 1,253 項通過，\n  5 項需本機 LocalDB、這台沒裝而未能執行\n- 功能、安全、上架驗證各列驗證方式；只有查得到紀錄的才打勾\n- TestFlight 實機未做的留空：原始報告 PDF、刪除雲端報告、新報告推播、身分證遮罩\n- 腳本：build_one 加 suffix，只產這份用 `python build_app_design_docs.py iOS`\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "0d7059c6",
-          "date": "2026-12-04",
-          "message": "TODO_2026內稽：檢驗雲存摺里程碑與 iOS 確效報告 12/03 簽核歸檔",
-          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
       "name": "OfficialWebsites\\ucl",
-      "totalCommits": 84,
+      "totalCommits": 89,
       "commits": [
         {
           "hash": "74807372",
@@ -34009,6 +34185,46 @@
           "date": "2026-12-04",
           "message": "feat: 首頁影片加多國語言字幕，燈箱預設開字幕",
           "body": "- 字幕檔七種語言（繁中、英、日、韓、越南、馬來、菲律賓語），各 66 句，\n  放 docs/home-banner-video/subtitles/，之後上傳到 YouTube 字幕軌\n- home-video.js：嵌入網址加 cc_load_policy=1，並依瀏覽器語言帶 cc_lang_pref\n- docs：記錄無字幕版影片的做法、字幕來源與上線步驟\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "38747530",
+          "date": "2026-12-07",
+          "message": "feat: 訊息列表頁搜尋列也加上相關訊息／檢驗項目勾選",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "a59e09af",
+          "date": "2026-12-07",
+          "message": "feat: 首頁搜尋列也加上相關訊息／檢驗項目勾選",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "08d8d0fc",
+          "date": "2026-12-07",
+          "message": "style: 搜尋範圍勾選框改成上下排列，少佔橫向空間",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "bd168eac",
+          "date": "2026-12-07",
+          "message": "docs: 備份索引補上 12-07 搜尋範圍勾選原檔",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "bdb3ff97",
+          "date": "2026-12-07",
+          "message": "feat: 站內搜尋加上「相關訊息」「檢驗項目」勾選，勾了才搜",
+          "body": "- ServiceQuery.asp：搜尋按鈕旁加兩個勾選框（scope/sm/si 參數），\n  預設只勾檢驗項目；只勾相關訊息時不出現項目清單與分頁，\n  查無訊息時顯示 0 筆；翻頁保留勾選；兩項都不勾前端擋下\n- ServiceQueryInfo.asp：搜尋列加同樣的勾選框\n- docs：記錄參數與預設行為（news.asp／首頁搜尋照預設只搜檢驗項目）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
         }
@@ -36429,7 +36645,7 @@
     },
     {
       "name": "LIS\\LocalPrintHttpService",
-      "totalCommits": 39,
+      "totalCommits": 40,
       "commits": [
         {
           "hash": "80333b9f",
@@ -36740,6 +36956,14 @@
           "date": "2026-12-05",
           "message": "feat(多行文字標籤): 新增 multiLine=1 通用多行文字標籤；版次 V2026.12.05.01",
           "body": "給 LISWeb「實驗室標籤列印」(Home/LabLabelPrint) 的儀器校正標籤使用\n（台北：Log Tag／溫度計／離心機每半年校正後印標籤）。\n\n- multiLine=1，line1～line10，每行靠左、行距平均分配\n- w／h 指定標籤尺寸 (mm)，不帶用 appsettings 的 LabelWidth／LabelHeight\n- fontSize 不帶時自動計算：取「行高 85%」與「最長一行塞得進寬度」較小者\n- 用 UTF-8 重新解析原始 query，內容含 /、℃、全形標點都不會解錯\n- 支援 peel、amounts、font\n- 僅新版 Windows Service；舊版 Console 不支援\n- 未帶新參數時其他標籤版面完全不變\n- 版次 V2026.12.05.01，更新 INSTALL.md 版本紀錄、更新步驟說明、API-SPEC 第 20 節\n\n本機 DT2205（40×25mm）實印 4 行、5 行，剝紙模式 OK。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b5805e38",
+          "date": "2026-12-07",
+          "message": "feat(install): install.bat 自動清除舊版主控台程式（Console 版）",
+          "body": "舊版 LocalPrintHttpService.exe 不是服務，sc stop 停不到；占住 8686 會讓新服務起不來，開機又會被自動帶起。\n新增 scripts/cleanup-legacy-console.ps1，install.bat 停舊服務後呼叫：\n- 結束執行中的 LocalPrintHttpService.exe，旁邊的 .exe.config（舊版印表機設定）備份\n- 所有使用者＋公用啟動資料夾裡指到舊版的捷徑／bat 搬到備份\n- 動作是舊版 exe（或呼叫它的 bat）的工作排程：匯出 XML 後移除\n- HKLM（含 WOW6432Node）與已載入使用者 HKU\\<SID> 的 Run 值：記錄原值後移除\n只比對檔名 LocalPrintHttpService.exe，新版 Service/Tray 不會誤判；備份與 cleanup.log 在\nC:\\LocalPrintHttpService\\legacy-console-backup\\<日期時間>\\；一律回傳 0 不擋安裝。\n部署包沒放這支 ps1 時 install.bat 退回只 taskkill 舊版程序。\n\n本機實測：假舊版（改名的 ping）程序、啟動捷徑、HKCU Run、工作排程四項皆清除並備份；\n指向 Tray.exe 的 Run 值保留；執行中的新版服務不受影響；乾淨環境重跑只顯示 No legacy console version found.\nINSTALL.md 打包／步驟／NAS 檔案表／版本紀錄、更新步驟說明.txt 同步更新。程式版次不變。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
         }
@@ -40984,7 +41208,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 883,
+      "totalCommits": 886,
       "commits": [
         {
           "hash": "4bdff543",
@@ -48049,13 +48273,37 @@
           "body": "🤖 自動生成於 2026-12-06 07:05",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "4662500a",
+          "date": "2026-12-07",
+          "message": "docs: 每日工作紀錄 2026-12-06 (2 commits)",
+          "body": "🤖 自動生成於 2026-12-07 19:56",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "ca653557",
+          "date": "2026-12-07",
+          "message": "docs: 更新彙整資料 2026-12-07",
+          "body": "🤖 自動生成於 2026-12-07 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7037b031",
+          "date": "2026-12-07",
+          "message": "docs: 每日工作紀錄 2026-12-06 (2 commits)",
+          "body": "🤖 自動生成於 2026-12-07 07:05",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "side"
     },
     {
       "name": "ParkFee",
-      "totalCommits": 531,
+      "totalCommits": 533,
       "commits": [
         {
           "hash": "caa33437",
@@ -52304,13 +52552,29 @@
           "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "88be2d1e",
+          "date": "2026-12-07",
+          "message": "fix(名冊): 匯入簽約日期改成明顯的按鈕（原本的選檔欄像一般文字）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "059995a2",
+          "date": "2026-12-07",
+          "message": "feat(簽約匯入): 支援秘書的承諾書清冊（門牌格式戶號、用車位號對車）；TODO 記 12/7 查到的事",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
         }
       ],
       "type": "side"
     },
     {
       "name": "RiskPrediction-3H",
-      "totalCommits": 373,
+      "totalCommits": 374,
       "commits": [
         {
           "hash": "5d267176",
@@ -55293,6 +55557,14 @@
           "date": "2026-11-30",
           "message": "docs(sci): 4.4／4.5 對調、效能度量節教授 11/10 批註、Fig. 3 改平行擺放、11/29 影片兩問",
           "body": "- 工作稿：4.4 Experimental Design／4.5 Performance Measurement 對調；\n  套入教授 11/10 兩批照片批註（紅字），補 Precision 定義式 Eq. (8)\n- Fig. 3（預測模型分類架構）：LR、NB、LDA 改平行擺放，產圖腳本同步\n- 騰稿紀錄 22_、23_；照片、p.14–19 實體紙本重掃；全本合併檔換上重掃頁\n- 逐字稿：11/10 語音、11/29 語音與影片；LINE 紀錄補至 11/30\n- TODO：C0-12 結案、C0-13、新增 C0-14（兩問已回覆、教授考慮 IEEE Access、等紙本）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "067268b9",
+          "date": "2026-12-07",
+          "message": "docs(sci): 教授 12/07 語音逐字稿（新 4.4、4.6 紙本可取、再印 p.1–16）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
         }
