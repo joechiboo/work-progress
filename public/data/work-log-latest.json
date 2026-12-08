@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-07",
-    "days": 582,
-    "weeks": 83.1
+    "end": "2026-12-08",
+    "days": 583,
+    "weeks": 83.3
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8092,
+    "totalCommits": 8165,
     "projectCount": 115,
-    "dailyAverage": 13.9
+    "dailyAverage": 14.0
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1633,
+      "totalCommits": 1639,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13079,13 +13079,61 @@
           "body": "新竹提出希望導覽列像 BT201 一樣有 LT302 的置頂入口。\n- 順序：功能選單 | 報告查詢 | 檢驗單輸入\n- 「BT201 - 檢驗單輸入」改為「檢驗單輸入」，省略代號\n- 六個 layout 一起改（_Layout / _LayoutClean / _LayoutHiddenTitle / _LayoutBoot5 / _LayoutBoot53 / _Layout.Bootstrap53），\n  顯示條件沿用 BT201 捷徑（JOY/ALICE 不顯示、Bootstrap53 品牌標題覆寫時隱藏）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "dcded467",
+          "date": "2026-12-08",
+          "message": "合併 MR !1765: fix(LT274): 檢體標示過長時縮字並允許折行，避免表頭跑版",
+          "body": "fix(LT274): 檢體標示過長時縮字並允許折行，避免表頭跑版\n\nSee merge request ucl/lis/lisweb!1765",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "5dd8bdb2",
+          "date": "2026-12-08",
+          "message": "docs(LabLabelPrint): 補儀器校正標題列整組帶入說明與前端測試腳本",
+          "body": "- README 第 3 節規則補「類別標題列整組帶入」（MR!1763）；第 9 節設定點問題標為已回覆\n- 第 12 節補 12-07～12-08 測試與上線紀錄，新增「前端測試（免登入）」說明\n- 新增 tools/calib-frontend.test.js：從 cshtml 抽頁面＋Playwright 假網站，13 項檢查，免建置免登入\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2046ab74",
+          "date": "2026-12-08",
+          "message": "feat(SU101): 存檔紀錄補上停用、帳戶狀態、到期日、權限旗標的改前改後",
+          "body": "原本 LisWebLog 的「存檔使用者」只記帳號、組別、群組、Layer、幹部，\n看不出誰把誰停用、誰開了誰的權限。!1764 把「停用(HCLAB)」開放給所有能進\nSU101 的人之後，這個缺口更需要補。\n\n- 存檔前先讀 USER_ACCOUNT 原值（讀不到不擋存檔）\n- 紀錄新增 IsNew / Before / After / Changed，涵蓋姓名、停用、帳戶狀態、\n  帳號失效日、密碼到期日、三組權限旗標、信箱；不含密碼\n- 文檔同步更新紀錄格式與查詢寫法\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "edb8239a",
+          "date": "2026-12-08",
+          "message": "docs(Problems): 台北報告印章破圖（gate /hclab2/ 回 403）事件紀錄",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5282a56b",
+          "date": "2026-12-08",
+          "message": "合併 MR !1766: docs(SU101): 帳號載入、停用與異動紀錄說明（含存檔紀錄缺口）",
+          "body": "docs(SU101): 帳號載入、停用與異動紀錄說明（含存檔紀錄缺口）\n\nSee merge request ucl/lis/lisweb!1766",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "f9226bfe",
+          "date": "2026-12-08",
+          "message": "docs(SU101): 補 F9 帳號清單篩選機制與各站實測（!1756）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 621,
+      "totalCommits": 646,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -18052,6 +18100,206 @@
           "date": "2026-12-07",
           "message": "chore: session 收尾備份 2026-12-07",
           "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f6f69950",
+          "date": "2026-12-08",
+          "message": "memory: WAF PDF 上傳三份補齊、!53 已開",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a8ec664c",
+          "date": "2026-12-08",
+          "message": "勝安：memory 補遠端與換 IP；tako runbook 補瀏覽器 token 做法",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c7c2d856",
+          "date": "2026-12-08",
+          "message": "memory(RiskPrediction-3H): 新增使用者姓名（紀伯喬）並放進索引首行",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "4e957d42",
+          "date": "2026-12-08",
+          "message": "runbook/memory: WAF 確認擋 App 與網站 PUT/DELETE、PDF 上傳修正已上線",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "82a5ce1d",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d7503696",
+          "date": "2026-12-08",
+          "message": "memory: 檢驗雲 WAF 擋 PDF 上傳進度",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "b6430dd4",
+          "date": "2026-12-08",
+          "message": "runbook: WAF（ModSecurity＋CRS）——已開站、程式規矩、被擋怎麼查、上 WAF 前盤點",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0f45eadf",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08（dbLIS 平鎮 1.2.1.61 冒煙結果）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "700aa053",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08（dbLIS 兩站 ClickOnce 發版）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a0cf9284",
+          "date": "2026-12-08",
+          "message": "chore: dbLIS memory 補 56.92 SMB 可連",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "beb3a606",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08（dbLIS 發版狀態與備份缺口）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "79d29569",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08（dbLIS 發佈前準備）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2f13e061",
+          "date": "2026-12-08",
+          "message": "chore: dbLIS memory — 純文件 MR 直接 merge",
+          "body": "",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2ed081c7",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08（dbLIS 秉坤 client log 上線狀態）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "fdf64dcd",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "cc1e34a5",
+          "date": "2026-12-08",
+          "message": "memory(lisweb): 1207 MR 已 merge 進 V2026.12.08.001，同步 navbar/lt274/su101/lab 狀態",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7867cc8f",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08（實驗室標籤列印 !1763 上線、文檔 !1769）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "46f4ee5e",
+          "date": "2026-12-08",
+          "message": "chore: lisweb SU101 存檔紀錄 MR!1768",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "00ee0cca",
+          "date": "2026-12-08",
+          "message": "chore: memory 更新 LT274 印章事件結案 2026-12-08",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "943ee1cc",
+          "date": "2026-12-08",
+          "message": "chore: lisweb SU101 新竹19帳號暫不處理",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "367b52ed",
+          "date": "2026-12-08",
+          "message": "chore: lisweb SU101 文檔 MR!1766 已 merge",
+          "body": "",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "6f9c1b71",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "aef03b64",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08（lisweb SU101 停用/載入）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "acc2b90a",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c840e747",
+          "date": "2026-12-08",
+          "message": "chore: session 收尾備份 2026-12-08",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
@@ -31876,7 +32124,7 @@
     },
     {
       "name": "Management\\AuditIntegration",
-      "totalCommits": 102,
+      "totalCommits": 117,
       "commits": [
         {
           "hash": "a46fcee3",
@@ -32691,6 +32939,126 @@
           "date": "2026-12-07",
           "message": "2026 內稽：OFI004 紀錄表刪除部門欄重複的「技術部」",
           "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "31ad3879",
+          "date": "2026-12-08",
+          "message": "2026 內稽：11/11 總結會議記錄補填內容（出席者、報告／討論／決議事項）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0f1cae8f",
+          "date": "2026-12-08",
+          "message": "2026 內稽：單獨印用 PDF（10/14 會議記錄＋稽核計畫）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d10fd712",
+          "date": "2026-12-08",
+          "message": "2026 內稽：下次會議資料夾加入 10/14 稽核前會議記錄（單獨印）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "17056f24",
+          "date": "2026-12-08",
+          "message": "2026 內稽：送簽包加入附件 1 會議議程（11/11）、附件 2 稽核計畫及通知；報告附件 1 改為議程及會議記錄",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c2c17700",
+          "date": "2026-12-08",
+          "message": "2026 內稽：管理審查前待辦文件一覽依 12/08 現況重產（完成欄填歸檔日）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7ba63e70",
+          "date": "2026-12-08",
+          "message": "2026 內稽：下次會議資料夾（送簽包、報告與 OFI Word、查檢表送簽版、授權證明、管審前待辦、清單）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f1c0abf7",
+          "date": "2026-12-08",
+          "message": "2026 內稽：總結報告封面「總結報告撰寫」改為專案負責人簽名欄",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7171801f",
+          "date": "2026-12-08",
+          "message": "2026 內稽：總結報告封面簽核列改三欄（撰寫／品質主管核定／日期）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d310fdb3",
+          "date": "2026-12-08",
+          "message": "2026 內稽：總結報告封面核定欄改單行底線；送簽包查檢表拿掉查檢備註行",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d4543a25",
+          "date": "2026-12-08",
+          "message": "2026 內稽：總結報告封面加核定日期、拿掉末頁簽核列；送簽包重產",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "55218aaf",
+          "date": "2026-12-08",
+          "message": "2026 內稽：送簽包查檢表拿掉簽名欄，改為查檢備註欄",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "174ded52",
+          "date": "2026-12-08",
+          "message": "2026 內稽：送簽包加入綉媚、鈺城查檢表（各取自己負責的章節）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e07bc3dd",
+          "date": "2026-12-08",
+          "message": "2026 內稽：送簽包合併 PDF（報告＋OFI001～005＋授權證明 5 張＋外訓證書對照表）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a6788f52",
+          "date": "2026-12-08",
+          "message": "2026 內稽：總結報告定稿（伍-3 五項已完成、日期 115/12/08）",
+          "body": "- 伍-3：OFI002 已完成 115/12/04、OFI003 改寫為補發 5 人 115/11/30，五項黃底全拿掉\n- 封面總結報告日期 115/12/08，頁尾 20261208\n- TODO 記錄定稿\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "6c0e1591",
+          "date": "2026-12-08",
+          "message": "2026 內稽：OFI002 紀錄表下半部、OFI002／003 精簡文字回到一頁",
+          "body": "- OFI002：依線上補件填矯正措施、原因分析，完成日期 2026/12/04\n- OFI002、OFI003：精簡下半部文字，表格回到一頁（OFI003 原本結案列跑到第 2 頁）\n- OFI 對照表：更新 OFI002 進度\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
@@ -35535,7 +35903,7 @@
     },
     {
       "name": "OfficialWebsites\\uclcloud",
-      "totalCommits": 69,
+      "totalCommits": 71,
       "commits": [
         {
           "hash": "a8d8d68f",
@@ -36088,6 +36456,22 @@
           "body": "iPhone 從 App 註冊並用系統建議密碼時，iOS 把「姓名」存成帳號，之後用登入帳號找不到這組密碼。\n輸入框原本都沒有標 autocomplete，密碼管理員只能用猜的。\n\n- 登入：username／current-password\n- 會員註冊：username、new-password、name、email、tel、bday；身分證字號欄位設 off\n- 重設密碼：new-password\n\n只加屬性，沒有動邏輯與樣式。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "錯誤修正",
           "tags": []
+        },
+        {
+          "hash": "2ece58e4",
+          "date": "2026-12-08",
+          "message": "chore: 報告 PDF 上傳端點拿掉過渡用的 PUT",
+          "body": "Data2Cloud 12-08 換成送 POST 的版本（data2cloud!7），18:00、21:00 兩輪\n共上傳 9 份、失敗 0，WAF 擋下的三份都已補上，PUT 不再有呼叫端。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f28f615d",
+          "date": "2026-12-08",
+          "message": "fix: 報告 PDF 上傳端點改收 POST（WAF 擋 PUT），PUT 暫留過渡",
+          "body": "www.uclcloud.com.tw 的 WAF（ModSecurity CRS 911100）只放行\nGET/HEAD/POST/OPTIONS，56.231 Data2Cloud 的 PUT 上傳被擋。\n端點加上 HttpPost；HttpPut 先保留，等 Data2Cloud 換成送 POST 的版本\n上線後再拿掉，避免換版空窗期上傳全失敗。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
         }
       ],
       "type": "work"
@@ -36638,6 +37022,397 @@
           "message": "修正：有人靜音或進出會議時，所有畫面（含分享的螢幕）會被重掛而黑一下",
           "body": "原本每次清單更新都把每一格的影像與聲音先卸下再掛上，卸下時 srcObject 被清空。\n改成軌道物件沒換就不動。\n\n11/30 業務月會回報分部分享時畫面一陣子黑一下；本機重現：別人靜音、開關鏡頭、\n進出會議時，觀看端的分享畫面修正前被清空 1～4 次，修正後 0 次。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "錯誤修正",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
+      "name": "dbLIS",
+      "totalCommits": 48,
+      "commits": [
+        {
+          "hash": "8faaca06",
+          "date": "2026-10-14",
+          "message": "docs: 新增系統總覽、部署手冊、開發環境與接手指南",
+          "body": "從程式碼、csproj 與 git 歷史整理出三份文件，讓負責同仁以外的人也能\n建起來、改需求、發版。推測而未實際驗證的步驟一律標（待確認），\n待負責同仁補正。不含任何帳密。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "244e8fe7",
+          "date": "2026-10-27",
+          "message": "docs: 新增秉坤 10 月雙站上線問題整理（根因、修正紀錄、比對結果）",
+          "body": "記錄 10/12 平鎮/桃園拆庫後兩週的問題與 10/27 的處理：\n- 問題一覽、優先順序、各方待辦\n- 附錄 A：設定表比對；分類表每 31 分鐘被還原的追查過程，根因為\n  PVE 上 clone 出來的還原 VM 自動啟動舊版同步程式；平鎮缺\n  SettingTriggersNewestTime 與 Tr_sys_*_changed 導致 LisManagement\n  快取不刷新；兩者已處理\n- 附錄 B：異常旗標與懷孕週數的維護方式\n- 附錄 C：單據/結果同步比對，桃園 SYNC_OUTBOX 69 萬筆 PENDING\n- 附錄 D：Anti-TPO 單位 memo\n- 所有資料修正皆附備份表名稱與還原 SQL\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "bb68af7f",
+          "date": "2026-10-27",
+          "message": "docs: 依本機實測更正 Debug 連線、建置步驟與客戶 DB 位址",
+          "body": "2026-10-15、10-27 實際 build、跑起 LisManagement、連過三家正式 DB 後修正：\n\n- Debug / DebugBK 組態連的是秉坤正式庫，不是測試庫；補上安全地在本機跑的做法\n- 補上第一次 build 會遇到的問題：SharedProject 位置、Word interop 15、\n  NuGet restore、CheckInReceive 與 TestResultReceive 建置失敗、bin/obj 被改動\n- 非 NuGet DLL 的實際位置（原本寫「根目錄」不正確）\n- 各客戶 DB 分成客戶端程式連的與 UCL 連的外部位址，帳密指向大章魚\n- 三家 dbLIS 表數不同（116 / 111 / 107），佐證 schema 不一致\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "31e499be",
+          "date": "2026-10-28",
+          "message": "docs(04): 比對明細改指向本機 D:\\tmp\\binkun-20261028（原 session 暫存區）",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a9b5f81b",
+          "date": "2026-10-28",
+          "message": "docs: 秉坤外送項目看不到——查證非 dbLIS 問題，是台北分單去重複誤刪（附錄 E）",
+          "body": "- 一覽表加 #11；附錄 E 記 dbLIS→上傳檔→WebOrder→分單→HCLAB 各站查證結果與單號對照\n- 撞號序號由 dbLIS 外送清單每次匯出從 1001 起編，修法以分單系統為主\n- 根因與受影響名單見 OrderInSql docs/cases/2026-10-28-dedup-cli-info-collision.md（!497）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d1442761",
+          "date": "2026-10-28",
+          "message": "docs: 系統總覽補「資料怎麼流、哪裡容易出錯」；同步程式現況更新",
+          "body": "- 01 新增 §4：一張單的生命週期、建單時抄一份（name_type、參考值文字等）、\n  LisManagement 設定快取與 SettingTriggersNewestTime（四家客戶 DB 實測，\n  只有秉坤平鎮還原時漏掉）、外送清單撈單條件與科室來源；文件索引補 04–06\n- 04／06：桃園設定同步 10/28 08:09 起已見運作且結果正確；更正查詢時間 07:30\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "52a2e040",
+          "date": "2026-10-28",
+          "message": "docs: 新增秉坤同步程式 UclDbSync 維運手冊",
+          "body": "接手者視角：兩站跑在哪、同步哪些表與方向、設定主檔推送機制與 clone VM 教訓、\n跟醫令接收／LisManagement 快取／CONTEXT_INFO 記號的關係、判斷故障的 SQL、\n已知問題與出事時的處理順序。程式本身的操作手冊仍以 ucl/his/ucldbsync 為準。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "df4c8978",
+          "date": "2026-10-28",
+          "message": "docs: Cerberus 接入首輪誤報、停用原因與新候選檢查",
+          "body": "- 首輪四顆誤報（看「多久沒新資料」而非「該發生沒發生」），MR !61 停用\n- 新候選：收件時間仍 2910、退報到未刪、印了標籤無結果列、同步工作未送出\n- 往回套兩週：52 張收件時間仍 2910（外送清單撈不到）、2 張退報到殘留、\n  2 張無結果列，另列清單處理\n- HIS_SentLog 2024-06 起停用，回 HIS 無法從 DB 監控\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9eb60466",
+          "date": "2026-10-28",
+          "message": "docs: Cerberus 接入進度更新（密文已產、MR ucl/ops/cerberus!60 已開）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2ad176e7",
+          "date": "2026-10-28",
+          "message": "docs: Cerberus 接入設計更正為八顆頭",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "0be3fd0c",
+          "date": "2026-10-28",
+          "message": "docs: 秉坤七顆 Cerberus 頭的 appsettings 片段（含 Runbook，連線密文留待 --encrypt 產生）",
+          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e50bda6c",
+          "date": "2026-10-28",
+          "message": "docs: 新增秉坤雙站監控接入 Cerberus 的設計（七顆頭、SQL、門檻、前置條件）",
+          "body": "依 ucl/ops/cerberus 接入指南設計七顆頭：平鎮醫令接收心跳、兩向同步心跳、\n同步隊列積壓、建單蓋錯分類／參考值、多餘同步實例、平鎮設定刷新機制。\nSQL 均已於兩站正式 DB 唯讀實跑並計時（合計 <300 ms）。\n列出暫不接的項目與替代做法、接入步驟。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c2375834",
+          "date": "2026-10-28",
+          "message": "docs: 秉坤問題整理補記同步程式 repo 與程式碼層面的根因確認",
+          "body": "- 同步程式 10/27 已上 ucl/his/ucldbsync；監控程式 repo 仍為空\n- 由 MasterDataSyncService 確認分類表被還原的機制：30 分鐘一次、\n  Local→Remote、只在 TY 站執行；clone VM 的 Local 是舊備份 DB\n- 桃園實例目前未推設定同步（平鎮仍是手動寫入值），需岑松確認\n- 收件時間修正在 LisManagement 印標籤路徑，10/28 平鎮仍有 4 張未生效\n- repo 衛生：appsettings.json 含明文密碼、.vs/ 進版控\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "03095f60",
+          "date": "2026-10-28",
+          "message": "docs: 秉坤問題整理補充外送清單科室空白的根因與修法建議",
+          "body": "- 一覽表新增 #10 外送清單「科室」空白：科室取自 bill_master.op_update\n  對應的帳號名稱，直接印標籤未存檔的單停在 RECEIVE 而空白；建議改取\n  PrintRecord 最後印標籤帳號，交岑松修 LisManagement\n- #2 收件時間：記錄 10/27 回報已修正，10/28 凌晨仍見佔位值待確認上版\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "ed3c0cc4",
+          "date": "2026-10-29",
+          "message": "docs: 秉坤 server 三支程式與監控程式 DatabaseDataChecker 現況",
+          "body": "- 04：補岑松 10/12 切換紀錄（權限表、檢體管 view 漏匯當天補上）與 10/20 取消報到同步修正\n- 06：新增秉坤 server 上的同步／還原／監控三支程式；依 10/29 push 的原始碼說明\n  DatabaseDataChecker 比對項目、告警規則，以及兩個會寫正式資料的開關\n  （回寫、取消清理）未設 CONTEXT_INFO 的風險\n- 05：DatabaseDataChecker 已在跑且自發 Discord，建議改為跨站比對歸它、單站歸 Cerberus\n- 01 §4.3：平鎮 DB 還原漏掉的項目加上權限表與 view\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4295a9b4",
+          "date": "2026-10-29",
+          "message": "docs: 依負責同仁答覆補齊部署手冊與接手指南的待確認",
+          "body": "- 01/02：桃園發版選方案組態 Publish（sln 對到 PublishTaoyuan）；補平鎮 FTP 與 InstallUrl\n- 02 §3：發佈步驟改為已確認流程——發佈機 SharedProject 路徑、USB token 簽章、\n  FTP 上傳即生效不需搬檔、發版記 Discord\n- 02 §4/§5：CheckInReceive 現行 InstallUrl 與執行位置；讀卡機前置由客戶裝、\n  UCL 協助雲端安全模組與 SAM 檔；TestResultReceive 由 dennis 設定\n- 02 §7：現行憑證為 USB token「Union Clinical Laboratory」（2027-05-14 到期），\n  TemporaryKey.pfx 已不用\n- 03：Oracle 用 ManagedDataAccess（AnyCPU）；DBFunction.dll 可直接放 ImportDll；\n  GntDComm.dll 無程式引用；帳密清單加入 發佈規則.txt\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "32683b9f",
+          "date": "2026-10-29",
+          "message": "docs(03): 新機只裝 Build Tools 的建置坑——參考組件、SSDT、CSHISXLib",
+          "body": "- Expression.sqlproj 是 LisManagement 的 ProjectReference，不能卸載（更正原本建議）\n- 參考組件目錄只有 xml 的情況，以及 NuGet ReferenceAssemblies + TargetFrameworkRootPath 的做法\n- build 就需要 CSHISXLib 型別庫（相依專案），可用 RegisterTypeLibForUser 免 admin\n- 踩坑表補 MSB3644 / MSB4226 / CS0246，以及 Clean 刪掉 tracked obj 的說明\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "bc4b38c0",
+          "date": "2026-10-29",
+          "message": "chore: obj/ 編譯中間產物不再進版控",
+          "body": ".gitignore 的 !<專案>/** 反向規則把 7 個專案整個目錄（含 obj/）拉回追蹤，\n導致每次 build 就有幾十個檔案變更，sln 做一次 Clean 會刪掉 566 個 tracked 檔。\n\n- .gitignore 在反向規則之後加 **/obj/\n- git rm --cached 580 個 obj/ 檔（磁碟上不刪）\n- bin/ 不動\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1829702f",
+          "date": "2026-10-29",
+          "message": "docs: 秉坤審報告變慢——10/28 trigger 事件與 10/29 本機重現結果（附錄 F）",
+          "body": "- 04：一覽表新增 #12；附錄 F 記 10/28 TR_SYNC_report_detial_sec 全表掃描\n  （已修）、10/29 正式機唯讀量測與本機重現（開報告約 1 秒、完審約 2 秒）、\n  尚未驗證的 PDF 寫院內共用資料夾、BaseService 重讀 sys_company 與\n  GetReportMasters 狀態 1/3 整表載入\n- 06：第五節加「變慢時先查 trigger」SQL；已知問題加 trigger 改寫風險與\n  SYNC_OUTBOX 掃描成本\n- 03：dbLIS_BK 與正式庫的差異；本機重現效能問題的做法（XEvent + 背景操作畫面）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "0a0d81a6",
+          "date": "2026-11-03",
+          "message": "docs: 更正上一版超出證據的寫法（DatabaseDataChecker、Oracle、發版流程）",
+          "body": "- 06：比對項目依原始碼改寫（十張表筆數、bill_master、report_detial_sec 欄位）；\n  依 DatabaseInitializer.cs 更正回寫、清理對 TR_SYNC 的實際影響（看 55/56 與站別）；\n  15 分鐘與 3 天是程式預設值；還原程式的 repo 改為待確認\n- 05：「不重疊」更正，收件時間 2910 候選頭與 DatabaseDataChecker 目標相近\n- 03：Oracle 回復待確認，「不必另裝 client」不是負責同仁的原話；pfx 註明已改 token\n- 02：拿掉同仁沒說的「不需重啟 IIS」「只能在發佈機」「捷徑」\n- 01：不再斷定權限表與 view 是同一次還原漏掉\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d02bd66f",
+          "date": "2026-11-27",
+          "message": "docs(部署手冊): 補 VNC 首次簽章實績、驗證輸出與權杖密碼位置",
+          "body": "- 權杖登入視窗（權杖名稱 UCL）、密碼記在大章魚、發佈規則.txt 明碼待刪\n- signtool verify 的憑證鏈與時間戳樣貌、Get-AuthenticodeSignature 驗法\n- certutil -scinfo 的 localhost 憑證錯誤可忽略\n- 範本腳本位置\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e14d3238",
+          "date": "2026-11-27",
+          "message": "docs(部署手冊): 修正簽章 token 位置，要用 VNC 連發佈機簽",
+          "body": "token 插在發佈機本機；RDP 工作階段看不到本機智慧卡，\n要用 TightVNC 連主控台簽。改掉先前「持有人用 RDP 帶進來」的錯誤推論，\n並連到資訊室 SOP 的《開發環境程式碼簽章操作手冊》。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b4ec124a",
+          "date": "2026-11-27",
+          "message": "docs(部署手冊): 補程式碼簽章憑證現況（指紋、token 位置、單支 exe 簽法、換證）",
+          "body": "- 現行憑證指紋 2B715E26…（到期 2027-05-14）；舊的 20C600C5… 已於 2026-04-13 過期\n- 發佈機＝192.168.56.210（ittest）；token 不插在發佈機，由持有人用遠端桌面智慧卡重新導向帶入\n- 單支 exe／dll 的 signtool 簽章與驗證指令、後置建置事件做法\n- 時間戳兩種都可用；換證流程與換證後要改的地方\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f2756624",
+          "date": "2026-12-04",
+          "message": "fix(報告PDF): 改回背景產檔不讓完審多等，加開關 ReportPdfLogEnabled",
+          "body": "上一版改成等產檔結果，每審一張要多等 1-3 秒，太久。\n\n- 產 PDF 照舊丟到背景，完審速度不變；背景做完把成功或失敗寫 report_pdf_log\n- 失敗或超過 60 秒沒做完時，透過 onFailed 回到畫面跳「報告 PDF 存放失敗」，\n  訊息帶實驗室編號與檔名（這時使用者多半已在下一張單）\n- 新增 appSettings ReportPdfLogEnabled：App.config 預設 N（行為與改版前完全相同，\n  不記、不警告），只有秉坤兩站的 PublishBin / PublishBin_Pingzhen 設 Y\n- 部署手冊 §6.1 與建表語法檔的說明跟著改\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "4f2fe117",
+          "date": "2026-12-04",
+          "message": "feat: client 端例外集中寫進 LIS DB（client_error_log），先只開秉坤",
+          "body": "秉坤每台 client 都能發報告，錯誤 log 只寫在各台的 C:\\TempNlog，\n從辦公室拿不到，也不知道該去哪一台找（docs/04 一覽表 #18、#19）。\n\n- 新增 ClientErrorLog：Error 以上照舊寫本機檔，另經 NLog 背景佇列寫進\n  該站 dbLIS 的 client_error_log（電腦名稱、Windows 帳號、LIS 帳號、\n  版本、當下操作、檢體編號、例外全文）\n- appSettings ClientErrorLogToDb 控制，只有 PublishBin、\n  PublishBin_Pingzhen、DebugBK 設 Y\n- 資料表不存在或 DB 不通時只略過，不影響操作\n- 補紀錄點：最上層例外（原本只在 PUBLISH 編譯才寫）、背景工作未處理的\n  例外、非 UI 執行緒例外、報告列印失敗\n- 建表 SQL：docs/sql/20261204_client_error_log.sql（兩站已於 12/04 套用）\n- 文件：docs/07-client端錯誤紀錄ClientErrorLog.md\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "4bafe102",
+          "date": "2026-12-04",
+          "message": "docs(部署手冊): 加「發版要搭配的 SQL」登記表，登記 report_pdf_log",
+          "body": "同一份 LisManagement 發給三家外部客戶（秉坤兩站、勝安、醫三）與桃園聯合，\n各有自己的資料庫。新增 §6.1：SQL 存放規則、必要／選用的分法、\n每家客戶套用狀態的登記表；§3 發佈步驟加一步「先查登記表」。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "31a92670",
+          "date": "2026-12-04",
+          "message": "fix(報告PDF): 完審產 TG 檔改成等結果，成功失敗都寫 report_pdf_log",
+          "body": "秉坤回報發完報告有時方鼎（TG）收不到 PDF。ReportToOther 把產 PDF 丟到\n背景後直接回傳 true，背景失敗時例外被吞掉，畫面照樣顯示「一般報告存放完成」，\nLIS 端沒有任何紀錄，也查不出是哪一台電腦。\n\n- ReportToOther 逐份等結果（上限 60 秒），失敗回傳 false，原因放 LastReportError\n- 每次結果寫 report_pdf_log：單號、路徑、結果、錯誤全文、大小、耗時、\n  來源按鈕、操作人、電腦名稱、程式版本；同時寫本機 Log\\Log_yyyyMMdd.txt\n- 資料表不存在或 DB 寫入失敗時只略過，不影響發報告（其他客戶不必建表）\n- 完審、完審並列印、P 鈕、PDF 測試鈕：失敗時跳警告並提示按 P 重產\n- 建表語法 docs/sql/20261204_report_pdf_log.sql（.gitignore 有 sql/，用 add -f）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "7cf81715",
+          "date": "2026-12-08",
+          "message": "docs: 勝安換固定 IP（1.34.77.49 → 122.116.193.85）與網路連線手冊",
+          "body": "- 新增 docs/08-勝安網路與連線.md：主機與兩條對外線路、各服務網址、\n  連不上時怎麼查、帳密在大章魚哪個物件、2026-12-08 換 IP 事件紀錄\n- 01、02、deploy-log、README、發佈規則.txt 的勝安 FTP／SQL 位址改新 IP\n- 發佈規則.txt 勝安段的 AnyDesk、FTP 密碼改成指向大章魚\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f25fb671",
+          "date": "2026-12-08",
+          "message": "docs: 醫三、勝安發版現況（發佈機輸出盤點、一律 Any CPU、勝安尚未換憑證）",
+          "body": "- deploy-log：醫三、勝安、桃園聯合補上發佈機各工作目錄找得到的發佈輸出\n  （版本、平台、憑證、更新檢查時機）；FTP 發行目錄可查線上版本（未實測）\n- 部署手冊：步驟 2 改為一律 Any CPU（x86 待確認結案）；§2 加醫三、勝安\n  對照；已知的坑加換憑證一條；發版後驗證補醫三、勝安從客戶端驗的做法\n- TODO：T-48 勝安 9 個月沒發版且下次是第一次換證；待問岑松清單補三題\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e921e590",
+          "date": "2026-12-08",
+          "message": "docs: #20 TG 檔同名互蓋結案，LIS 不改檔名、由方鼎處理",
+          "body": "信言確認方鼎同檔名是後到蓋先到；但同一 HIS 流水號、同項目本來只該有一筆，\n兩組個案由方鼎處理。TODO T-07 移到已結案。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "31beb15e",
+          "date": "2026-12-08",
+          "message": "合併 MR !123: docs(sql): report_pdf_log 已套用到秉坤兩站",
+          "body": "docs(sql): report_pdf_log 已套用到秉坤兩站\n\nSee merge request ucl/his/dblis!123",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "57871d71",
+          "date": "2026-12-08",
+          "message": "docs(部署手冊): 發版後驗證的三層做法與 12/08 兩站發版踩到的坑",
+          "body": "- 安裝點檔案核對、公司電腦從安裝點安裝、實際走流程（29001）\n- 平鎮從公司要改本機設定檔的 DB 位址；報告查詢預設 3 個月會卡死\n- 自動點畫面的限制：寫入類操作交給人\n- deploy-log 兩站的驗證範圍補上「開單、審核、發佈還沒走過」\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5036b631",
+          "date": "2026-12-08",
+          "message": "docs(部署手冊): 發版前在站台留四個檔的備份、56.92 站台資料夾可走網路磁碟",
+          "body": "部署手冊 §2 補兩站在 56.92 的實體路徑與 SMB 路徑；§7.5 把「站台留備份」獨立成一步（四個檔，不是只留 .application）。deploy-log 補 12/08 核對結果與退版的限制。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "5f4531ca",
+          "date": "2026-12-08",
+          "message": "docs(deploy-log): 秉坤桃園 1.2.1.62 發版紀錄、11/26 的 1.2.1.60 退版痕跡、站台 backup 慣例",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "39c91200",
+          "date": "2026-12-08",
+          "message": "docs(部署手冊): §7.5 不經 Visual Studio 發 ClickOnce（開發機編譯、發佈機簽章），附簽章腳本",
+          "body": "- signtool 簽 exe 後還要用 mage 簽兩份資訊清單，所以權杖密碼會問三次\n- 上傳順序、驗證方式、回退的限制\n- docs/scripts/sign-clickonce.ps1：12/08 平鎮 1.2.1.61、桃園 1.2.1.62 實際用的腳本\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c32a1570",
+          "date": "2026-12-08",
+          "message": "docs(deploy-log): 平鎮 1.2.1.61 發版紀錄（開發機編譯＋發佈機簽章），提醒發佈機修訂號要跳過 61",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d8725a8d",
+          "date": "2026-12-08",
+          "message": "合併 MR !130: docs: 新增發版紀錄 deploy-log.md",
+          "body": "docs: 新增發版紀錄 deploy-log.md\n\nSee merge request ucl/his/dblis!130",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "195ab140",
+          "date": "2026-12-08",
+          "message": "docs: 新增發版紀錄 deploy-log.md（秉坤兩站現況、怎麼查線上版本、版本號怎麼編）",
+          "body": "部署手冊 §8 改成指向這份。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "ff3b8b54",
+          "date": "2026-12-08",
+          "message": "docs(部署手冊): 秉坤兩站用 Any CPU 發版、!127 之後發佈機拉版的衝突處理",
+          "body": "- 步驟 2：秉坤兩站平台選 Any CPU（線上是 Any CPU 版，發佈機輸出也都在 Any CPU 資料夾）\n- 步驟 0：!127 合併後 stash pop 會衝突的 8 個檔與處理方式\n- 更正兩處因 !127 過時的描述（main 的 sln 已有平鎮方案組態、PublishBin 缺口已補）\n- Any CPU 組態沒有 PUBLISH 符號，現已無 #if PUBLISH\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4cf42929",
+          "date": "2026-12-08",
+          "message": "docs: ClickOnce 平台（x86／Any CPU）算進應用程式身分，秉坤桃園 LIS server 裝 x86 版所以沒更新",
+          "body": "- 部署手冊 §3 已知的坑：安裝點現況是 msil、換平台發版 client 不會更新、發版前先看安裝點身分\n- docs/07：補桃園安裝點停在 1.2.1.47 的原因\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "91dd13d0",
+          "date": "2026-12-08",
+          "message": "合併 MR !127: chore(建置組態): 平鎮組態補進方案檔與各專案，ClickOnce 改為啟動之後檢查更新",
+          "body": "chore(建置組態): 平鎮組態補進方案檔與各專案，ClickOnce 改為啟動之後檢查更新\n\nSee merge request ucl/his/dblis!127",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "d0420fe9",
+          "date": "2026-12-08",
+          "message": "docs(部署手冊): 秉坤兩站更新檢查時機都用「啟動之後」",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f87ecc3c",
+          "date": "2026-12-08",
+          "message": "chore(建置組態): 補上桃園 PublishBin 缺的組態",
+          "body": "- iFOBT_NHICardManager：新增 PublishBin|x86、PublishBin|AnyCPU\n- SolutionTonyLIS.sln：TemplateWinform 在 PublishBin|x86、x64 改對到 Publish\n  （SharedProject 的 TemplateWinform 沒有 PublishBin 組態）\n\n改之前用方案檔的 PublishBin|x86 命令列編不過（OutputPath 未設定）。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "b68acc5d",
+          "date": "2026-12-08",
+          "message": "chore(建置組態): 平鎮組態 PublishBin_Pingzhen 補進方案檔與各專案，ClickOnce 改為啟動之後檢查更新",
+          "body": "平鎮的方案組態與各專案的 PublishBin_Pingzhen 設定原本只存在發佈機\n(192.168.56.210 D:\\GitLabUCL\\UCL_dbLIS) 的未 commit 修改裡，從 main 重新\nclone 會選不到平鎮。這次把那部分搬回版控。\n\n- SolutionTonyLIS.sln：新增方案組態 PublishBin_Pingzhen（Any CPU/x64/x86）\n- NHIReporter、ICCardUpload、ICCardUpload2.0、iFOBT_NHICardManager、\n  iFOBT_VBDLL、PrePipeMachine、XmlSerialiaztion：新增 PublishBin_Pingzhen 組態\n- LisManagement.csproj：UpdateMode Foreground -> Background\n  （發佈精靈「應用程式啟動之後」檢查更新，不用每次手動選）\n\n沒有帶進來的發佈機本機修改：PublishBinPZ（已捨棄）、SharedProject 改 DLL\n參考與 ..\\..\\公衛\\sharedproject 路徑、版號/InstallUrl/簽章設定。\n方案檔裡 Utility、TemplateWinform 在平鎮組態下對到 Publish 並納入建置\n（發佈機是 DLL 參考所以沒勾建置，main 是專案參考）。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "4a7e8fd2",
+          "date": "2026-12-08",
+          "message": "docs(部署手冊): 秉坤兩站組態名稱、發佈機工作目錄現況、SQL 登記表補登",
+          "body": "- 秉坤桃園 = PublishBin、平鎮 = PublishBin_Pingzhen；發佈機上的 PublishBinPZ 已捨棄\n- 兩站 Publish 設定差異表（InstallUrl、ProductName、FTP）\n- 發佈步驟加第 0 步：發佈機有本機修改，stash 後再換到最新 main\n- 記錄 2026-12-08 唯讀檢查發佈機的結果（無未 commit 的 .cs、發佈設定只存在發佈機）\n- SQL 登記表：report_pdf_log 兩站已建；補登 client_error_log\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2a6b6909",
+          "date": "2026-12-08",
+          "message": "docs(03): 發佈規則.txt 是 UTF-8 無 BOM，不是 Big5",
+          "body": "12/04 依文件當成 Big5 存檔，整份變亂碼後還原，實際檢查檔案是 UTF-8 無 BOM。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "84c486f1",
+          "date": "2026-12-08",
+          "message": "docs: 秉坤待辦清單 TODO.md、#21 2026/01–02 結果未回補（附錄 J）、AnyDesk 主機更正",
+          "body": "- 新增 docs/TODO.md 作為待辦正本，12/04 以唯讀查詢重查兩站現況\n- docs/04：#18–20、附錄 I（TG 檔）、#21／附錄 J（2025/12 底–2026/02 共 16,467 張已完審單沒有結果明細，還原程式跳過這段）\n- docs/06、README、發佈規則.txt：594 348 006 是血庫 PC 不是 server，補正確 server ID 與主機資訊正本位置\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1640b21f",
+          "date": "2026-12-08",
+          "message": "docs(sql): report_pdf_log 已於 12/08 套用到秉坤桃園、平鎮",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
           "tags": []
         }
       ],
@@ -37275,7 +38050,7 @@
     },
     {
       "name": "OfficialWebsites\\Data2Cloud",
-      "totalCommits": 33,
+      "totalCommits": 34,
       "commits": [
         {
           "hash": "3eecb057",
@@ -37539,6 +38314,14 @@
           "message": "docs: 11. 參考區間 MRR 髒資料回補——原因、台北 7,280 筆回補紀錄、未處理的 645 筆",
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a9f639d8",
+          "date": "2026-12-08",
+          "message": "fix: 報告 PDF 上傳改 POST、multipart 改標準寫法，過檢驗雲 WAF",
+          "body": "2026-12-08 www.uclcloud.com.tw 的 WAF（ModSecurity CRS）擋下三筆上傳：\n- 911100：不允許 PUT → 改用 POST（檢驗雲端點需先上線收 POST 的版本）\n- 200003：multipart 嚴格檢查失敗 → .NET MultipartFormDataContent 預設把\n  boundary 加引號，Content-Disposition 多帶 filename*、name 不加引號。\n  改由 BuildPdfMultipart 自組：boundary 不加引號、\n  name=\"file\"; filename=\"<單號>.pdf\"，不帶 filename*\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
           "tags": []
         }
       ],
@@ -38033,229 +38816,6 @@
           "message": "檢驗目錄編號留空自動產生；編輯器新增字級",
           "body": "- 目錄編號 (InsuranceID) 是公開頁 ServiceQueryInfo.asp 的查詢鍵，\n  新後台新增時沒產生，導致官網搜得到但點不開。比照舊後台留空自動\n  產生 D + 中分類 + 3 位流水號，手填則檢查不可重複。\n- 四個 CKEditor 加 FontSize，用 px 數值 (舊公開頁沒載 CKEditor CSS，\n  class 型字級到前台無效)，supportAllValues 保留舊資料字級。\n- editorColors.ts 改名 editorConfig.ts。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "功能開發",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
-      "name": "dbLIS",
-      "totalCommits": 27,
-      "commits": [
-        {
-          "hash": "8faaca06",
-          "date": "2026-10-14",
-          "message": "docs: 新增系統總覽、部署手冊、開發環境與接手指南",
-          "body": "從程式碼、csproj 與 git 歷史整理出三份文件，讓負責同仁以外的人也能\n建起來、改需求、發版。推測而未實際驗證的步驟一律標（待確認），\n待負責同仁補正。不含任何帳密。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "244e8fe7",
-          "date": "2026-10-27",
-          "message": "docs: 新增秉坤 10 月雙站上線問題整理（根因、修正紀錄、比對結果）",
-          "body": "記錄 10/12 平鎮/桃園拆庫後兩週的問題與 10/27 的處理：\n- 問題一覽、優先順序、各方待辦\n- 附錄 A：設定表比對；分類表每 31 分鐘被還原的追查過程，根因為\n  PVE 上 clone 出來的還原 VM 自動啟動舊版同步程式；平鎮缺\n  SettingTriggersNewestTime 與 Tr_sys_*_changed 導致 LisManagement\n  快取不刷新；兩者已處理\n- 附錄 B：異常旗標與懷孕週數的維護方式\n- 附錄 C：單據/結果同步比對，桃園 SYNC_OUTBOX 69 萬筆 PENDING\n- 附錄 D：Anti-TPO 單位 memo\n- 所有資料修正皆附備份表名稱與還原 SQL\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "bb68af7f",
-          "date": "2026-10-27",
-          "message": "docs: 依本機實測更正 Debug 連線、建置步驟與客戶 DB 位址",
-          "body": "2026-10-15、10-27 實際 build、跑起 LisManagement、連過三家正式 DB 後修正：\n\n- Debug / DebugBK 組態連的是秉坤正式庫，不是測試庫；補上安全地在本機跑的做法\n- 補上第一次 build 會遇到的問題：SharedProject 位置、Word interop 15、\n  NuGet restore、CheckInReceive 與 TestResultReceive 建置失敗、bin/obj 被改動\n- 非 NuGet DLL 的實際位置（原本寫「根目錄」不正確）\n- 各客戶 DB 分成客戶端程式連的與 UCL 連的外部位址，帳密指向大章魚\n- 三家 dbLIS 表數不同（116 / 111 / 107），佐證 schema 不一致\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "31e499be",
-          "date": "2026-10-28",
-          "message": "docs(04): 比對明細改指向本機 D:\\tmp\\binkun-20261028（原 session 暫存區）",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "a9b5f81b",
-          "date": "2026-10-28",
-          "message": "docs: 秉坤外送項目看不到——查證非 dbLIS 問題，是台北分單去重複誤刪（附錄 E）",
-          "body": "- 一覽表加 #11；附錄 E 記 dbLIS→上傳檔→WebOrder→分單→HCLAB 各站查證結果與單號對照\n- 撞號序號由 dbLIS 外送清單每次匯出從 1001 起編，修法以分單系統為主\n- 根因與受影響名單見 OrderInSql docs/cases/2026-10-28-dedup-cli-info-collision.md（!497）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "d1442761",
-          "date": "2026-10-28",
-          "message": "docs: 系統總覽補「資料怎麼流、哪裡容易出錯」；同步程式現況更新",
-          "body": "- 01 新增 §4：一張單的生命週期、建單時抄一份（name_type、參考值文字等）、\n  LisManagement 設定快取與 SettingTriggersNewestTime（四家客戶 DB 實測，\n  只有秉坤平鎮還原時漏掉）、外送清單撈單條件與科室來源；文件索引補 04–06\n- 04／06：桃園設定同步 10/28 08:09 起已見運作且結果正確；更正查詢時間 07:30\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "52a2e040",
-          "date": "2026-10-28",
-          "message": "docs: 新增秉坤同步程式 UclDbSync 維運手冊",
-          "body": "接手者視角：兩站跑在哪、同步哪些表與方向、設定主檔推送機制與 clone VM 教訓、\n跟醫令接收／LisManagement 快取／CONTEXT_INFO 記號的關係、判斷故障的 SQL、\n已知問題與出事時的處理順序。程式本身的操作手冊仍以 ucl/his/ucldbsync 為準。\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "df4c8978",
-          "date": "2026-10-28",
-          "message": "docs: Cerberus 接入首輪誤報、停用原因與新候選檢查",
-          "body": "- 首輪四顆誤報（看「多久沒新資料」而非「該發生沒發生」），MR !61 停用\n- 新候選：收件時間仍 2910、退報到未刪、印了標籤無結果列、同步工作未送出\n- 往回套兩週：52 張收件時間仍 2910（外送清單撈不到）、2 張退報到殘留、\n  2 張無結果列，另列清單處理\n- HIS_SentLog 2024-06 起停用，回 HIS 無法從 DB 監控\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9eb60466",
-          "date": "2026-10-28",
-          "message": "docs: Cerberus 接入進度更新（密文已產、MR ucl/ops/cerberus!60 已開）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "2ad176e7",
-          "date": "2026-10-28",
-          "message": "docs: Cerberus 接入設計更正為八顆頭",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "0be3fd0c",
-          "date": "2026-10-28",
-          "message": "docs: 秉坤七顆 Cerberus 頭的 appsettings 片段（含 Runbook，連線密文留待 --encrypt 產生）",
-          "body": "Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e50bda6c",
-          "date": "2026-10-28",
-          "message": "docs: 新增秉坤雙站監控接入 Cerberus 的設計（七顆頭、SQL、門檻、前置條件）",
-          "body": "依 ucl/ops/cerberus 接入指南設計七顆頭：平鎮醫令接收心跳、兩向同步心跳、\n同步隊列積壓、建單蓋錯分類／參考值、多餘同步實例、平鎮設定刷新機制。\nSQL 均已於兩站正式 DB 唯讀實跑並計時（合計 <300 ms）。\n列出暫不接的項目與替代做法、接入步驟。\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "c2375834",
-          "date": "2026-10-28",
-          "message": "docs: 秉坤問題整理補記同步程式 repo 與程式碼層面的根因確認",
-          "body": "- 同步程式 10/27 已上 ucl/his/ucldbsync；監控程式 repo 仍為空\n- 由 MasterDataSyncService 確認分類表被還原的機制：30 分鐘一次、\n  Local→Remote、只在 TY 站執行；clone VM 的 Local 是舊備份 DB\n- 桃園實例目前未推設定同步（平鎮仍是手動寫入值），需岑松確認\n- 收件時間修正在 LisManagement 印標籤路徑，10/28 平鎮仍有 4 張未生效\n- repo 衛生：appsettings.json 含明文密碼、.vs/ 進版控\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "03095f60",
-          "date": "2026-10-28",
-          "message": "docs: 秉坤問題整理補充外送清單科室空白的根因與修法建議",
-          "body": "- 一覽表新增 #10 外送清單「科室」空白：科室取自 bill_master.op_update\n  對應的帳號名稱，直接印標籤未存檔的單停在 RECEIVE 而空白；建議改取\n  PrintRecord 最後印標籤帳號，交岑松修 LisManagement\n- #2 收件時間：記錄 10/27 回報已修正，10/28 凌晨仍見佔位值待確認上版\n\nCo-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "ed3c0cc4",
-          "date": "2026-10-29",
-          "message": "docs: 秉坤 server 三支程式與監控程式 DatabaseDataChecker 現況",
-          "body": "- 04：補岑松 10/12 切換紀錄（權限表、檢體管 view 漏匯當天補上）與 10/20 取消報到同步修正\n- 06：新增秉坤 server 上的同步／還原／監控三支程式；依 10/29 push 的原始碼說明\n  DatabaseDataChecker 比對項目、告警規則，以及兩個會寫正式資料的開關\n  （回寫、取消清理）未設 CONTEXT_INFO 的風險\n- 05：DatabaseDataChecker 已在跑且自發 Discord，建議改為跨站比對歸它、單站歸 Cerberus\n- 01 §4.3：平鎮 DB 還原漏掉的項目加上權限表與 view\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "4295a9b4",
-          "date": "2026-10-29",
-          "message": "docs: 依負責同仁答覆補齊部署手冊與接手指南的待確認",
-          "body": "- 01/02：桃園發版選方案組態 Publish（sln 對到 PublishTaoyuan）；補平鎮 FTP 與 InstallUrl\n- 02 §3：發佈步驟改為已確認流程——發佈機 SharedProject 路徑、USB token 簽章、\n  FTP 上傳即生效不需搬檔、發版記 Discord\n- 02 §4/§5：CheckInReceive 現行 InstallUrl 與執行位置；讀卡機前置由客戶裝、\n  UCL 協助雲端安全模組與 SAM 檔；TestResultReceive 由 dennis 設定\n- 02 §7：現行憑證為 USB token「Union Clinical Laboratory」（2027-05-14 到期），\n  TemporaryKey.pfx 已不用\n- 03：Oracle 用 ManagedDataAccess（AnyCPU）；DBFunction.dll 可直接放 ImportDll；\n  GntDComm.dll 無程式引用；帳密清單加入 發佈規則.txt\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "32683b9f",
-          "date": "2026-10-29",
-          "message": "docs(03): 新機只裝 Build Tools 的建置坑——參考組件、SSDT、CSHISXLib",
-          "body": "- Expression.sqlproj 是 LisManagement 的 ProjectReference，不能卸載（更正原本建議）\n- 參考組件目錄只有 xml 的情況，以及 NuGet ReferenceAssemblies + TargetFrameworkRootPath 的做法\n- build 就需要 CSHISXLib 型別庫（相依專案），可用 RegisterTypeLibForUser 免 admin\n- 踩坑表補 MSB3644 / MSB4226 / CS0246，以及 Clean 刪掉 tracked obj 的說明\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "bc4b38c0",
-          "date": "2026-10-29",
-          "message": "chore: obj/ 編譯中間產物不再進版控",
-          "body": ".gitignore 的 !<專案>/** 反向規則把 7 個專案整個目錄（含 obj/）拉回追蹤，\n導致每次 build 就有幾十個檔案變更，sln 做一次 Clean 會刪掉 566 個 tracked 檔。\n\n- .gitignore 在反向規則之後加 **/obj/\n- git rm --cached 580 個 obj/ 檔（磁碟上不刪）\n- bin/ 不動\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "1829702f",
-          "date": "2026-10-29",
-          "message": "docs: 秉坤審報告變慢——10/28 trigger 事件與 10/29 本機重現結果（附錄 F）",
-          "body": "- 04：一覽表新增 #12；附錄 F 記 10/28 TR_SYNC_report_detial_sec 全表掃描\n  （已修）、10/29 正式機唯讀量測與本機重現（開報告約 1 秒、完審約 2 秒）、\n  尚未驗證的 PDF 寫院內共用資料夾、BaseService 重讀 sys_company 與\n  GetReportMasters 狀態 1/3 整表載入\n- 06：第五節加「變慢時先查 trigger」SQL；已知問題加 trigger 改寫風險與\n  SYNC_OUTBOX 掃描成本\n- 03：dbLIS_BK 與正式庫的差異；本機重現效能問題的做法（XEvent + 背景操作畫面）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "0a0d81a6",
-          "date": "2026-11-03",
-          "message": "docs: 更正上一版超出證據的寫法（DatabaseDataChecker、Oracle、發版流程）",
-          "body": "- 06：比對項目依原始碼改寫（十張表筆數、bill_master、report_detial_sec 欄位）；\n  依 DatabaseInitializer.cs 更正回寫、清理對 TR_SYNC 的實際影響（看 55/56 與站別）；\n  15 分鐘與 3 天是程式預設值；還原程式的 repo 改為待確認\n- 05：「不重疊」更正，收件時間 2910 候選頭與 DatabaseDataChecker 目標相近\n- 03：Oracle 回復待確認，「不必另裝 client」不是負責同仁的原話；pfx 註明已改 token\n- 02：拿掉同仁沒說的「不需重啟 IIS」「只能在發佈機」「捷徑」\n- 01：不再斷定權限表與 view 是同一次還原漏掉\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "d02bd66f",
-          "date": "2026-11-27",
-          "message": "docs(部署手冊): 補 VNC 首次簽章實績、驗證輸出與權杖密碼位置",
-          "body": "- 權杖登入視窗（權杖名稱 UCL）、密碼記在大章魚、發佈規則.txt 明碼待刪\n- signtool verify 的憑證鏈與時間戳樣貌、Get-AuthenticodeSignature 驗法\n- certutil -scinfo 的 localhost 憑證錯誤可忽略\n- 範本腳本位置\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "e14d3238",
-          "date": "2026-11-27",
-          "message": "docs(部署手冊): 修正簽章 token 位置，要用 VNC 連發佈機簽",
-          "body": "token 插在發佈機本機；RDP 工作階段看不到本機智慧卡，\n要用 TightVNC 連主控台簽。改掉先前「持有人用 RDP 帶進來」的錯誤推論，\n並連到資訊室 SOP 的《開發環境程式碼簽章操作手冊》。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b4ec124a",
-          "date": "2026-11-27",
-          "message": "docs(部署手冊): 補程式碼簽章憑證現況（指紋、token 位置、單支 exe 簽法、換證）",
-          "body": "- 現行憑證指紋 2B715E26…（到期 2027-05-14）；舊的 20C600C5… 已於 2026-04-13 過期\n- 發佈機＝192.168.56.210（ittest）；token 不插在發佈機，由持有人用遠端桌面智慧卡重新導向帶入\n- 單支 exe／dll 的 signtool 簽章與驗證指令、後置建置事件做法\n- 時間戳兩種都可用；換證流程與換證後要改的地方\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "f2756624",
-          "date": "2026-12-04",
-          "message": "fix(報告PDF): 改回背景產檔不讓完審多等，加開關 ReportPdfLogEnabled",
-          "body": "上一版改成等產檔結果，每審一張要多等 1-3 秒，太久。\n\n- 產 PDF 照舊丟到背景，完審速度不變；背景做完把成功或失敗寫 report_pdf_log\n- 失敗或超過 60 秒沒做完時，透過 onFailed 回到畫面跳「報告 PDF 存放失敗」，\n  訊息帶實驗室編號與檔名（這時使用者多半已在下一張單）\n- 新增 appSettings ReportPdfLogEnabled：App.config 預設 N（行為與改版前完全相同，\n  不記、不警告），只有秉坤兩站的 PublishBin / PublishBin_Pingzhen 設 Y\n- 部署手冊 §6.1 與建表語法檔的說明跟著改\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "4f2fe117",
-          "date": "2026-12-04",
-          "message": "feat: client 端例外集中寫進 LIS DB（client_error_log），先只開秉坤",
-          "body": "秉坤每台 client 都能發報告，錯誤 log 只寫在各台的 C:\\TempNlog，\n從辦公室拿不到，也不知道該去哪一台找（docs/04 一覽表 #18、#19）。\n\n- 新增 ClientErrorLog：Error 以上照舊寫本機檔，另經 NLog 背景佇列寫進\n  該站 dbLIS 的 client_error_log（電腦名稱、Windows 帳號、LIS 帳號、\n  版本、當下操作、檢體編號、例外全文）\n- appSettings ClientErrorLogToDb 控制，只有 PublishBin、\n  PublishBin_Pingzhen、DebugBK 設 Y\n- 資料表不存在或 DB 不通時只略過，不影響操作\n- 補紀錄點：最上層例外（原本只在 PUBLISH 編譯才寫）、背景工作未處理的\n  例外、非 UI 執行緒例外、報告列印失敗\n- 建表 SQL：docs/sql/20261204_client_error_log.sql（兩站已於 12/04 套用）\n- 文件：docs/07-client端錯誤紀錄ClientErrorLog.md\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "4bafe102",
-          "date": "2026-12-04",
-          "message": "docs(部署手冊): 加「發版要搭配的 SQL」登記表，登記 report_pdf_log",
-          "body": "同一份 LisManagement 發給三家外部客戶（秉坤兩站、勝安、醫三）與桃園聯合，\n各有自己的資料庫。新增 §6.1：SQL 存放規則、必要／選用的分法、\n每家客戶套用狀態的登記表；§3 發佈步驟加一步「先查登記表」。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "31a92670",
-          "date": "2026-12-04",
-          "message": "fix(報告PDF): 完審產 TG 檔改成等結果，成功失敗都寫 report_pdf_log",
-          "body": "秉坤回報發完報告有時方鼎（TG）收不到 PDF。ReportToOther 把產 PDF 丟到\n背景後直接回傳 true，背景失敗時例外被吞掉，畫面照樣顯示「一般報告存放完成」，\nLIS 端沒有任何紀錄，也查不出是哪一台電腦。\n\n- ReportToOther 逐份等結果（上限 60 秒），失敗回傳 false，原因放 LastReportError\n- 每次結果寫 report_pdf_log：單號、路徑、結果、錯誤全文、大小、耗時、\n  來源按鈕、操作人、電腦名稱、程式版本；同時寫本機 Log\\Log_yyyyMMdd.txt\n- 資料表不存在或 DB 寫入失敗時只略過，不影響發報告（其他客戶不必建表）\n- 完審、完審並列印、P 鈕、PDF 測試鈕：失敗時跳警告並提示按 P 重產\n- 建表語法 docs/sql/20261204_report_pdf_log.sql（.gitignore 有 sql/，用 add -f）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "錯誤修正",
           "tags": []
         }
       ],
@@ -41208,7 +41768,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 886,
+      "totalCommits": 888,
       "commits": [
         {
           "hash": "4bdff543",
@@ -48297,6 +48857,22 @@
           "body": "🤖 自動生成於 2026-12-07 07:05",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "9bc6d156",
+          "date": "2026-12-08",
+          "message": "docs: 更新彙整資料 2026-12-08",
+          "body": "🤖 自動生成於 2026-12-08 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "de5313e1",
+          "date": "2026-12-08",
+          "message": "docs: 每日工作紀錄 2026-12-07 (34 commits)",
+          "body": "🤖 自動生成於 2026-12-08 07:05",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "side"
@@ -52574,7 +53150,7 @@
     },
     {
       "name": "RiskPrediction-3H",
-      "totalCommits": 374,
+      "totalCommits": 375,
       "commits": [
         {
           "hash": "5d267176",
@@ -55566,6 +56142,14 @@
           "message": "docs(sci): 教授 12/07 語音逐字稿（新 4.4、4.6 紙本可取、再印 p.1–16）",
           "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "405440a1",
+          "date": "2026-12-08",
+          "message": "feat(sci): 教授 12/07 新 4.4、4.6 手改騰入，出 20261208 版並寄出",
+          "body": "- 4.4 實驗一～七、Table 4–6 與 4.6、Table 7 依紙本套紅字，〔?〕已全數對紙本定案\n- Table 4 拉到版心全寬；4.5 舊紅字轉黑，p.1–11 紅字保留\n- Table 7 套件名稱照官方：NumPy、Matplotlib 改大寫\n- Fig. 3 方框第二行開頭大寫（make_sci_figures.py）\n- 騰稿紀錄 24_、掃描檔、寄教授 20261208 docx/pdf 與信件\n- TODO C0-14：已寄出、問教授四點；第 5 章待連動修改清單\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
           "tags": []
         }
       ],
