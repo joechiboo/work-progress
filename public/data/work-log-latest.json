@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-08",
-    "days": 583,
-    "weeks": 83.3
+    "end": "2026-12-09",
+    "days": 584,
+    "weeks": 83.4
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8165,
-    "projectCount": 115,
-    "dailyAverage": 14.0
+    "totalCommits": 8210,
+    "projectCount": 116,
+    "dailyAverage": 14.1
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1639,
+      "totalCommits": 1643,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13127,13 +13127,45 @@
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "34a07984",
+          "date": "2026-12-09",
+          "message": "style(BT410): 負責人印章往事業名稱那行挪，不壓到統一編號",
+          "body": "本機 IIS Express 接測試庫實頁截圖後調整。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "b19d028f",
+          "date": "2026-12-09",
+          "message": "feat(BT410): 收據新增「蓋負責人印章」選項（台北需求，預設不勾）",
+          "body": "- BT410 列印旁新增「蓋負責人印章」勾選框，預設不勾；可與「蓋公司紅章」同時勾\n- 印章蓋在「負責人 ○○○」姓名後面，單張與拆分批次列印共用版型\n- 圖檔依站別設定 (ReceiptPrincipalStamp)，未設定時只有台北有預設圖；\n  沒圖的站不顯示勾選框、也不會蓋，分部不受影響\n- 網址沒帶 principalStamp 視為不蓋：補印、批次列印、ReceiptPdf 自動寄信、BT403 維持原樣\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "74f79b63",
+          "date": "2026-12-09",
+          "message": "合併 MR !1771: fix(lr351): 修正備註輸入寬度與 F9 清單視窗堆疊",
+          "body": "fix(lr351): 修正備註輸入寬度與 F9 清單視窗堆疊\n\nSee merge request ucl/lis/lisweb!1771",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "4d8cb1fc",
+          "date": "2026-12-09",
+          "message": "feat(BT101): 客戶資料表補欄位、多筆送檢單位各列一列；刪除按鈕移到左下角",
+          "body": "新竹工單 CHG202611270001 退回後的調整:\n- 報表補上收據格式 (列印兩份/拆成多張/每張上限/蓋公司紅章)、不列入危險數據清單、最近合約到期日\n- 下半部送檢單位補上編號、名稱、簡稱、電話、傳真、三個地址、檢驗聯絡 (與上半部同名但內容不連動, 兩邊都列)\n- 同一個客戶有多筆送檢單位 (舊系統最多 3 筆) 時每筆各一列, 筆數與舊系統對得起來\n- BT101 畫面下半部固定顯示編號與客戶編號相同的那筆送檢單位 (原本沒有排序, 拿到哪筆不一定)\n- 刪除按鈕移到畫面下方最左邊, 與儲存分開避免誤按\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 646,
+      "totalCommits": 669,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -18299,6 +18331,190 @@
           "hash": "c840e747",
           "date": "2026-12-08",
           "message": "chore: session 收尾備份 2026-12-08",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e156c247",
+          "date": "2026-12-09",
+          "message": "training-verification-15189: Comments 放不下才壓成一行；Employee comments 留白手寫",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d43035b5",
+          "date": "2026-12-09",
+          "message": "training-verification-15189: 預填 XRT217/218、合併列印檔；品質指標圖補到 11 月、健保上傳率兩條線標 NCR",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "97ce4725",
+          "date": "2026-12-09",
+          "message": "training-verification-15189 2026: 加消防/急救照片、Tickit 任務看板",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a976f26a",
+          "date": "2026-12-09",
+          "message": "training-verification-15189 2026: 加晨會白板照",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "36cece21",
+          "date": "2026-12-09",
+          "message": "training-verification-15189: 圖依實際剩餘空間放大、支援表格、trim_png 裁白邊；人員教育訓練一頁含中英文講師名",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "809de47e",
+          "date": "2026-12-09",
+          "message": "training-verification-15189: 人員教育訓練改用每月內訓測驗、記錄來源資料夾",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7925d615",
+          "date": "2026-12-09",
+          "message": "fix: XRS091 插圖依原比例縮放；會議記錄改用組內會議",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "ad66f109",
+          "date": "2026-12-09",
+          "message": "feat: training-verification-15189 加 XRS091 產生腳本與 2026 設定",
+          "body": "",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "23edf953",
+          "date": "2026-12-09",
+          "message": "feat: training-verification-15189 skill（XRT217/218 年度訓練驗證）",
+          "body": "",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "6fe83f37",
+          "date": "2026-12-09",
+          "message": "memory(dbLIS): 12/09 收尾、查各電腦 ClickOnce 版本的方法",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "270a2c65",
+          "date": "2026-12-09",
+          "message": "chore: memory 更新 Terry 交接備份位置 2026-12-09",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "71bcddd9",
+          "date": "2026-12-09",
+          "message": "chore: 整理內稽 memory 的幹部自評段落",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c7da5e11",
+          "date": "2026-12-09",
+          "message": "feat: self-eval-report skill（幹部自評報告＋每項一頁佐證 PDF）",
+          "body": "",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "0d9ca9ac",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09（幹部自評佐證定案）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0e6e2e67",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09（AuditIntegration：自評佐證、滿意度調查找回）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "9eef8a8f",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "59fca1b2",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "4f2f5469",
+          "date": "2026-12-09",
+          "message": "memory(dbLIS): 12/09 驗收 logs、還原程式造成卡頓的查證",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e057d66d",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d16cf92e",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "b1a8c553",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09（勝安待辦）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "18b748d0",
+          "date": "2026-12-09",
+          "message": "chore: session 收尾備份 2026-12-09（dbLIS 醫三/勝安發版現況 memory）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "28598751",
+          "date": "2026-12-09",
+          "message": "勝安 memory：遠端改 UCLRemote 首選",
           "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
@@ -32124,7 +32340,7 @@
     },
     {
       "name": "Management\\AuditIntegration",
-      "totalCommits": 117,
+      "totalCommits": 119,
       "commits": [
         {
           "hash": "a46fcee3",
@@ -33060,6 +33276,22 @@
           "message": "2026 內稽：OFI002 紀錄表下半部、OFI002／003 精簡文字回到一頁",
           "body": "- OFI002：依線上補件填矯正措施、原因分析，完成日期 2026/12/04\n- OFI002、OFI003：精簡下半部文字，表格回到一頁（OFI003 原本結案列跑到第 2 頁）\n- OFI 對照表：更新 OFI002 進度\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f633b728",
+          "date": "2026-12-09",
+          "message": "文件位置索引：滿意度調查原始收件改指 Terry 交接備份",
+          "body": "169.61 已備份到 \\ucl-vcares\\資訊組專案文件\\離職交接文件\\Terry\\PC備份_169.61_20261209 並關機，附 INDEX.md。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "87368bee",
+          "date": "2026-12-09",
+          "message": "文件位置索引：補幹部自評、顧客滿意度調查位置",
+          "body": "- XRA0602007 幹部自評報告工作檔、歸檔、含佐證 PDF 與備份位置\n- XRA0802001 顧客滿意度調查表（LIS 客戶）歸檔命名與發送時間\n- 2026 滿意度調查原始收件在離職同仁電腦 169.61（12/09 找回 3 家歸檔）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
           "tags": []
         }
       ],
@@ -37029,7 +37261,7 @@
     },
     {
       "name": "dbLIS",
-      "totalCommits": 48,
+      "totalCommits": 59,
       "commits": [
         {
           "hash": "8faaca06",
@@ -37412,6 +37644,94 @@
           "date": "2026-12-08",
           "message": "docs(sql): report_pdf_log 已於 12/08 套用到秉坤桃園、平鎮",
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "2d87f714",
+          "date": "2026-12-09",
+          "message": "docs(秉坤): 3 張 1:10(-) 標異常的舊報告決定不更正（T-28、附錄 L5）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c9c14697",
+          "date": "2026-12-09",
+          "message": "合併 MR !145: docs(秉坤): 異常值清單三項已修正、3 張髒資料（附錄 L5、T-28）",
+          "body": "docs(秉坤): 異常值清單三項已修正、3 張髒資料（附錄 L5、T-28）\n\nSee merge request ucl/his/dblis!145",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "63eb960f",
+          "date": "2026-12-09",
+          "message": "docs(秉坤): 異常值清單三項已修正（12/09 17:33 兩站），記錄 3 張髒資料",
+          "body": "- docs/04 附錄 L5：改前改後對照、為什麼兩站各改一次、2471 中間效價的缺口；\n  全期間掃描只有 3 張已發報告把 1:10(-) 標成異常（上線前手動輸入）\n- TODO T-28：設定已改，剩 3 張報告要不要更正、2471 要不要補齊，交醫檢師決定\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "25287edd",
+          "date": "2026-12-09",
+          "message": "合併 MR !144: docs(秉坤): 異常值清單設定錯誤與設定畫面（附錄 L5）、T-28、T-29",
+          "body": "docs(秉坤): 異常值清單設定錯誤與設定畫面（附錄 L5）、T-28、T-29\n\nSee merge request ucl/his/dblis!144",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "7e0b3e81",
+          "date": "2026-12-09",
+          "message": "docs(秉坤): 異常值清單設定錯誤與設定畫面不直覺（附錄 L5），更新 T-28、新增 T-29",
+          "body": "- docs/04 附錄 L5：Anti-dsDNA 是外送、旗標照台北回傳，報告正確；全桃園掃描找出\n  2060、2471、2020 三項把正常值填進異常清單；設定畫面「文字值」為什麼容易填錯；\n  判斷文字異常的程式有三套\n- TODO：T-28 擴充為三項；新增 T-29（設定畫面與判定程式統一）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "11286722",
+          "date": "2026-12-09",
+          "message": "合併 MR !143: docs(秉坤): 1.2.1.62 上線後文字結果不標紅（#23、附錄 L）與待辦",
+          "body": "docs(秉坤): 1.2.1.62 上線後文字結果不標紅（#23、附錄 L）與待辦\n\nSee merge request ucl/his/dblis!143",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "29d20aac",
+          "date": "2026-12-09",
+          "message": "docs(秉坤): 1.2.1.62 上線後文字結果不標紅（#23、附錄 L），新增待辦",
+          "body": "- docs/04：一覽表加 #23；附錄 L 記原因（11/11 完全比對上線、12/01 等級尾碼修正在 63）、\n  影響範圍、怎麼重新判定、哪些電腦還沒更新\n- TODO：新增 T-09（桃園電腦未全部更新到 1.2.1.63）、T-25（一格兩種結晶不標紅）、\n  T-26（完審不重算文字項目旗標）、T-27（查不到每台電腦的版本）、\n  T-28（Anti-dsDNA 異常值清單含正常值 1:10(-)）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3c1c2ac6",
+          "date": "2026-12-09",
+          "message": "docs: 新增計算公式與 SQL CLR 說明（docs/09）",
+          "body": "計算項目由 SQL CLR 組件 Expression.dll 在 DB 內計算（CaseItem.CI_Result\n計算欄位呼叫 fnCalculate）。整理運作方式、DB 還原／搬主機／升版要檢查的\n設定與檢查 SQL。各站線上設定值尚未查證，表格待填。\n\ndocs/01、docs/02、TODO 改為指向新文件。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "df8a8826",
+          "date": "2026-12-09",
+          "message": "合併 MR !141: docs(秉坤): 12/08、12/09 還原程式造成的卡頓（#22、附錄 K）與待辦更新",
+          "body": "docs(秉坤): 12/08、12/09 還原程式造成的卡頓（#22、附錄 K）與待辦更新\n\nSee merge request ucl/his/dblis!141",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "f373e5ca",
+          "date": "2026-12-09",
+          "message": "docs(秉坤): 記錄 12/08、12/09 還原程式造成的卡頓（#22、附錄 K），更新待辦",
+          "body": "- docs/04：一覽表加 #22，附錄 K 記兩次事件的查證結果與建議\n- TODO：T-03–T-05 改成 12/08 發版後的現況；新增 T-08（還原程式上班時間跑）、\n  T-35（擋住／死結告警）、T-49（還原程式沒進版控）、T-50（同步與監控程式\n  缺 tag、發佈步驟、部署紀錄）、T-51（RCSI 評估）、T-52（同步程式死結重試）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c3a0674c",
+          "date": "2026-12-09",
+          "message": "docs(勝安): 遠端改以 UCLRemote（878 115 448）為首選，AnyDesk 備援",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
         }
@@ -41600,6 +41920,37 @@
       "type": "work"
     },
     {
+      "name": "HIS\\sexbioorder",
+      "totalCommits": 3,
+      "commits": [
+        {
+          "hash": "16071588",
+          "date": "2026-12-09",
+          "message": "[公衛程式SexBioOrder] fix: 勝安判斷清單補上新 IP 122.116.193.85",
+          "body": "!156 把 App.PublishShengAn.config 的 BaseUrl 改成 122.116.193.85，\n但 getIsShengAn() 的清單沒有這個 IP，IsShengAnType 會變成 false\n（條碼不走 Code128、標籤印「聯合」、選單走非勝安分支）。\n\n- Core.cs：清單補 122.116.193.85（shengan 已涵蓋 shengan.ucl.com.tw，故取代重複的那一項）\n- App.DebugShengAn.config：BaseUrl 埠號前的 / 更正為 :\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "aba22ffb",
+          "date": "2026-12-09",
+          "message": "docs(發佈規則): 勝安 AnyDesk 改為 139680615，舊 ID 264299320 已失效",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "20de430b",
+          "date": "2026-12-09",
+          "message": "docs(發佈規則): 勝安換固定 IP（1.34.77.49 → 122.116.193.85）",
+          "body": "2026-12-08 中華電信更換勝安固定 IP，舊 IP 已失效。\n- 發行 FTP 改新 IP；安裝 URL、API URL 改用網域 shengan.ucl.com.tw\n- 註明不能直接填 IP 的原因：Core.cs IsShengAnType 靠 BaseUrl 判斷勝安（Code128 條碼）\n- 註明換安裝 URL 後舊用戶端要解除安裝再重裝\n- FTP 密碼改成指向大章魚\n\n只改文件，App.PublishShengAn.config 與程式沒動。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "UPC\\ldts-scraper",
       "totalCommits": 2,
       "commits": [
@@ -41768,7 +42119,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 888,
+      "totalCommits": 890,
       "commits": [
         {
           "hash": "4bdff543",
@@ -48871,6 +49222,22 @@
           "date": "2026-12-08",
           "message": "docs: 每日工作紀錄 2026-12-07 (34 commits)",
           "body": "🤖 自動生成於 2026-12-08 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "64921267",
+          "date": "2026-12-09",
+          "message": "docs: 更新彙整資料 2026-12-09",
+          "body": "🤖 自動生成於 2026-12-09 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8b2a6d43",
+          "date": "2026-12-09",
+          "message": "docs: 每日工作紀錄 2026-12-08 (73 commits)",
+          "body": "🤖 自動生成於 2026-12-09 07:05",
           "category": "文檔",
           "tags": []
         }
