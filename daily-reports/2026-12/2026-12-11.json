@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-11",
+  "weekday": "五",
+  "work_projects": [
+    {
+      "name": "dbLIS",
+      "commits": [
+        {
+          "hash": "2e244099",
+          "time": "16:38",
+          "message": "fix(config): Debug 完審報告寫本機，dbLISEntities 也改連 dbLIS_Test",
+          "body": "!169 讓 Debug 連 169.52 dbLIS_Test，但還留兩個地方指秉坤：\n- ReportOverPath／ReportOverPath_PingZhen 仍是秉坤 HIS 共用資料夾\n  \\\\172.16.26.80\\檢驗lis\\...。完審、完審並列印、P 鈕重產、PDF 測試鈕都會\n  把報告 PDF 寫進去；本機連得到秉坤院內時，測試庫的報告會送進醫院 HIS\n- LIS_MANAGE.Properties.Settings.dbLISEntities 沒覆寫，繼承 App.config 的\n  秉坤正式庫（程式碼目前沒用到）\n\n報告路徑改成本機 D:\\tmp\\lis-report-out\\others\\、pingzhen_others\\，\ndbLISEntities 改指 dbLIS_Test。DebugBK、PublishBin、PublishBin_Pingzhen 不變\n（用 TransformXml 比對過四個組態的結果）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "f4afb0fb",
+          "time": "16:19",
+          "message": "docs: 用 LisManagement 畫面開 CI1900 測試單；本機操作畫面的方法與腳本",
+          "body": "- 秉坤CI複合機 README §八：畫面開的 59902（生化＋免疫）、59903（生化）、\n  59904（免疫）都派到 CI1900；生化＋免疫合成一筆的原因；順便抓到的開單\n  作業 NullReference（MR !176）\n- docs/10：Claude 怎麼操作本機 LisManagement（PostMessage 送字、避開注音\n  輸入法與前景視窗、PrintWindow 截圖、開單作業座標），以及用 ClrMD 抓被\n  catch 掉的例外堆疊\n- docs/scripts/lis-ui、docs/scripts/clrmd-exdump：上述腳本\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "653a2826",
+          "time": "16:14",
+          "message": "fix(開單作業): 新增時找不到基準單不再丟「序列未包含符合的項目」",
+          "body": "修掉 NullReference 之後，剛開畫面就按新增 F4 會接著在\nGet_CBillBookingHoldPicker 失敗：沒有前一張單時基準單號是「今天+00001」，\n這張單不存在，Single() 丟 InvalidOperationException。\n\n找不到基準單時改以當天流水號最大的那張為基準；當天沒有任何單就回傳 null，\n呼叫端 new_a_bill_by_shortcut 原本就會在 null 時從 00001 起編。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "f3666747",
+          "time": "16:12",
+          "message": "fix(開單作業): 剛開畫面就按新增 F4 會讓之後每次儲存都跳 NullReference",
+          "body": "畫面剛打開時 ucBillMasterEditor.Value 是 null，new_a_bill_by_shortcut 拿\nValue?.master（null）當預設表頭塞進新的 CBillBooking，set_Value 讀\nvalue.master.CustomerId 時丟 NullReferenceException（「錯誤發生」）。\n例外發生前 value 已經被設進去，所以之後每次儲存，ChangeValue 都帶著\nmaster = null 的物件再進 set_Value，儲存一直跳「並未將物件參考設定為\n物件的執行個體」，要按清除 F10 才會恢復。\n\n- new_a_bill_by_shortcut：沒有前一張單時用新的 CBillMaster 當表頭\n- ChangeValue：master 是 null 時補一個，讓已經壞掉的狀態也能存檔\n- set_Value：讀 master 欄位改用 ?.，不再因為 master 是 null 就整個失敗\n\n2026-12-11 在 dbLIS_Test 用本機 LisManagement 重現：開畫面→F4 →\nNullReferenceException 堆疊 btnNew_Click → new_a_bill_by_shortcut → set_Value。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "bb26e846",
+          "time": "16:11",
+          "message": "fix(TestResultReceive): 同步秉坤現場版本（Textvalue 異常標記、啟動測 DB）",
+          "body": "秉坤桃園 BINKUN-LIS 現場執行的 TestResultReceive.exe（2024-12-17）比 repo\n原始碼多兩段，原始碼從未進版控。依現場 exe 的 IL 還原補回：\n\n- Main 開頭先測 DB 連線（CommandTimeout 3 秒），結果印在 Console\n- 結果寫入前，name_result 為 Textvalue 時直接寫 test_result／test_result_print，\n  TxtValue 任一選項（去掉括號後）與結果相同就 test_RF=\"A\"，否則清空；\n  其他項目照舊走 SetTest_Rsult\n\n另補 App.PublishBin.config：現場連 172.16.27.23 dbLIS（帳號 wo）、\nReceiveDir 為 Result\\Queue\\。密碼不進版控，留 *** 待發佈時填。\n\n驗證：本機編譯後用反射 dump 型別、方法、呼叫順序與字串常值，\n與現場 exe 逐行比對 993 行全數相同。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "f1c3c15c",
+          "time": "15:54",
+          "message": "docs(秉坤CI複合機): 測試單 2026121159901（生化＋免疫派工到 CI1900）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "295d1f4e",
+          "time": "15:51",
+          "message": "docs(秉坤CI複合機): 新增儀器、項目改掛 CI1900 的 SQL 與演練結果",
+          "body": "- sql/01_新增儀器CI1900.sql、02_項目改掛CI1900.sql（含備份表）、03_回退_項目改回原儀器.sql：上正式環境照編號跑，都可重複執行\n- sql/test_重設測試案例.sql：測試庫專用，會檢查 DB_NAME()\n- README §八：12/11 在 dbLIS_Test 演練 01、02（改掛 89 項），CI1900 版 XML 重跑匯入成功；派工要用 LisManagement 開單才驗得到\n\nsql/ 被 .gitignore 第 90 行排除，比照 docs/sql 用 git add -f 加入。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "7ad24146",
+          "time": "15:45",
+          "message": "docs(秉坤CI複合機): 測試案例第一次匯入結果",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "c6c9286f",
+          "time": "15:41",
+          "message": "docs(秉坤CI複合機): dbLIS_Test 的 12/11 儀器結果測試案例",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "9e96d782",
+          "time": "15:35",
+          "message": "docs(秉坤CI複合機): 測試庫帳密改指向大章魚",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "b056ff00",
+          "time": "15:34",
+          "message": "chore(config): Debug 組態改連測試庫 169.52 dbLIS_Test",
+          "body": "App.Debug.config 原本沒有 connectionStrings，Debug（F5）直接沿用 App.config\n的預設值，也就是秉坤桃園正式庫 60.251.173.208。開發時一不小心就在正式資料上操作。\n\n- Debug 補上 connectionStrings，dbLIS 指向 169.52 dbLIS_Test、WebOrder 指向 169.52 WebOrder\n- 要連秉坤正式庫請明確選 DebugBK（內容不變）\n- 已用 TransformXml 實跑確認：Debug → 169.52 dbLIS_Test；DebugBK、PublishBin 仍是 60.251.173.208\n\ndbLIS_Test 是 2026-12-11 從 dbLIS_BK 複製、只留最近一個月的測試庫，\n說明在 docs/projects/秉坤新增CI複合機/README.md §八。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "05b12184",
+          "time": "15:28",
+          "message": "docs(秉坤CI複合機): 專用測試庫 dbLIS_Test",
+          "body": "- §八 測試環境：169.52 dbLIS_Test 的來源、保留範圍（最近一個月）、trigger 狀態、SQL CLR 驗證結果、本機連線方式\n- §三 補 sys_order_base → sys_instrument 外鍵（要先新增 CI1900）\n- §六 演練改在 dbLIS_Test\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "553d5c27",
+          "time": "15:12",
+          "message": "docs(秉坤CI複合機): 桃園現況查詢結果",
+          "body": "- §七：桃園跑完 現況查詢.sql 全部段落（只跑 SELECT）：儀器清單、各儀器項目數、\n  DIAM／CENTAUR 搬移清單底稿、QC 設定與資料、trigger\n- §三：ANALYZER 是 view；batch_instrument_queue、report_instrument_mt 是空表；\n  TAT_Report 會依儀器分組\n- §四：sys_instrument 沒有 trigger，改完一定要更新 SettingTriggersNewestTime；DB 定序不分大小寫\n- §五：新增 Q10（DIAM QC 靶值 2026-02 起過期）\n- §六：平鎮 SQL 登入逾時，還沒查\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "12b9f7d4",
+          "time": "15:07",
+          "message": "docs(秉坤CI複合機): 桃園生化、免疫拆兩張單的查證與 Q9",
+          "body": "- §七：讀程式確認編號規則（主號＋tube_tail），查桃園正式庫（只跑 SELECT）\n  Centaur 免疫項目在 009 免疫管，跟 DIAM 生化是兩張單、兩個號碼，\n  拆單發生在醫院 HIS（兩個 HIS 單號），dbLIS 照收\n- §五：新增 Q9，換 CI 後要不要合成一管一個號碼\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "f0a2ec15",
+          "time": "14:26",
+          "message": "docs(秉坤CI複合機): 暫定儀器代碼 CI1900",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "46e2ce65",
+          "time": "14:22",
+          "message": "docs: 開專案資料夾「秉坤新增CI複合機」",
+          "body": "- docs/projects/秉坤新增CI複合機/README.md：dbLIS 與儀器的接法（派工、回結果、QC）、要動的表、注意事項、要問的問題、待辦\n- 現況查詢.sql：桃園／平鎮儀器設定的唯讀盤點查詢\n- TODO.md 加「進行中的專案」入口\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "52e4d301",
+          "time": "09:27",
+          "message": "docs: 醫三 1.2.1.64 發版後的待辦與部署手冊補充",
+          "body": "TODO：更新 T-25、T-55、T-56、T-59，新增 T-60（發版收尾）、T-61（6248 新規則與無檢體）。\n部署手冊 §7.5：醫三已照做一次，補上站台備份慣例與上傳核對的細節。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "7d7cdcda",
+          "time": "09:23",
+          "message": "docs(醫三): 記錄 2026-12-11 發 1.2.1.64",
+          "body": "內容、核對方式、站台與本機備份、帶著上線的兩個已知狀況，以及修訂號 64 已用掉。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "9c089c9a",
+          "time": "09:22",
+          "message": "合併 MR !161: docs(秉坤): 12/10 重算 #21 缺口剩 252 張，同步工作全卡 PENDING（附錄 J6）",
+          "body": "docs(秉坤): 12/10 重算 #21 缺口剩 252 張，同步工作全卡 PENDING（附錄 J6）\n\nSee merge request ucl/his/dblis!161",
+          "category": "合併MR"
+        },
+        {
+          "hash": "63acc6bf",
+          "time": "09:21",
+          "message": "docs(秉坤): 12/10 重算 #21 缺口剩 252 張，還原產生的同步工作全卡 PENDING（附錄 J6），更新 T-00、T-08",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "5178c0c8",
+          "time": "08:59",
+          "message": "合併 MR !160: fix: 6248 依 None found 判定文字異常",
+          "body": "fix: 6248 依 None found 判定文字異常\n\nSee merge request ucl/his/dblis!160",
+          "category": "合併MR"
+        }
+      ],
+      "count": 21
+    },
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "9c549123",
+          "time": "16:19",
+          "message": "chore: session 收尾備份 2026-12-11（TestResultReceive 同步）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "647ffc3a",
+          "time": "15:55",
+          "message": "chore: session 收尾備份 2026-12-11（dbLIS memory：檢驗值回傳未結事項等）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "c12960d7",
+          "time": "15:35",
+          "message": "memory(dbLIS): CI 複合機問題清單狀態",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "0c2eabf1",
+          "time": "15:35",
+          "message": "chore: session 收尾備份 2026-12-11",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "dbcbb515",
+          "time": "15:15",
+          "message": "memory(dbLIS): 秉坤 CI 複合機查證、AMES 上傳程式位置",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "0fcbce45",
+          "time": "14:52",
+          "message": "tickit skill: POST 改走 curl.exe，補 WAF 誤擋的注意事項",
+          "body": "2026-12-11 起 Invoke-WebRequest 的 POST 一律被 Tickit 前面的 nginx/WAF 回 403，\n內容含特定字眼也會被擋（INC202612110001 請 Simon 處理中）。\n另加 dbLIS 兩則 memory：秉坤檢驗值回傳方鼎查法、UCLRemote 一次只接一個連線。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "88aca3c5",
+          "time": "14:08",
+          "message": "chore: session 收尾備份 2026-12-11（Data2Cloud 重試 memory、WAF 413 結案）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "7e0adc89",
+          "time": "12:30",
+          "message": "memory(RiskPrediction-3H): 教授手寫段落逐字照抄，不整理",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "cb144af8",
+          "time": "11:22",
+          "message": "chore: NhiPrice 已合併，12-14 照常上版",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "67dfc433",
+          "time": "11:19",
+          "message": "chore: 收尾補記",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "f534cc61",
+          "time": "11:17",
+          "message": "chore: session 收尾備份 2026-12-11",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "1535bf85",
+          "time": "11:12",
+          "message": "chore: 補記 NhiPrice 未趕上 12-14 tag",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "cd6c3069",
+          "time": "11:12",
+          "message": "chore: session 收尾備份 2026-12-11",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "ed7c9817",
+          "time": "09:23",
+          "message": "memory(dbLIS): 醫三 12/11 已發 1.2.1.64",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "aa7cfdfe",
+          "time": "09:22",
+          "message": "chore: session 收尾備份 2026-12-11（dbLIS 還原程式 memory）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "0754a972",
+          "time": "09:10",
+          "message": "chore: session 收尾備份 2026-12-11（NemesIIS 待辦、MEMORY 索引縮短）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "0396319e",
+          "time": "09:03",
+          "message": "memory(dbLIS): 醫三 12/11 現況（MR 都進 main、重編未簽、兩件待確認）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "fdd913fa",
+          "time": "08:08",
+          "message": "chore: 更新 NemesIIS 未結事項（web.config 兩項已完成）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "6e56bca8",
+          "time": "08:06",
+          "message": "chore: session 收尾備份 2026-12-11（WAF runbook 補官網、NemesIIS 未結事項）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "c6c4b547",
+          "time": "07:30",
+          "message": "chore: session 收尾備份 2026-12-11",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 20
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "cbbde7c2",
+          "time": "10:49",
+          "message": "fix(NhiPrice): 健保碼格式放行加號（既有 21+、21+L1001C 等）；選單腳本移除 Oracle 不接受的符號",
+          "body": "測試站實測時發現：既有資料有 4 筆含 + 的健保碼，原格式檢查會讓匯出檔無法再匯入、畫面也無法編輯。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "b9234525",
+          "time": "10:25",
+          "message": "docs(NhiPrice): 台中/嘉義/高雄 BBS 已補 NHI_PRICE 欄位，更新註記",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "3eb61c39",
+          "time": "10:21",
+          "message": "fix(NhiPrice): 選單權限改為只開各站會計群組與系統管理群",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "9aa83b4f",
+          "time": "10:13",
+          "message": "fix(NhiPrice): 選單腳本複製權限時略過已停用與已不存在的群組",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "9eb61759",
+          "time": "10:10",
+          "message": "feat(NhiPrice): 選單改放「檢驗室管理 > 代碼及參數表」；BT403 欄位設定加「維護健保點數」連結（有權限才顯示）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "a3194589",
+          "time": "10:05",
+          "message": "feat(NhiPrice): 新增健保點數維護頁（各分部帳務自行維護、留異動紀錄、Excel 匯入匯出）",
+          "body": "- BT403 的健保點數讀各站 BBS 的 NHI_PRICE，過去沒有維護入口也沒有歷程\n- 新增/編輯/刪除/Excel 匯入都寫 BBS LisWebLog (Page=NhiPrice) 留改前改後\n- Excel 匯入先預覽再確認，只新增與修改，有問題的列整批不匯入\n- 權限：資訊人員，或功能選單有開 NhiPrice 的群組（選單腳本比照 BT403）\n- 附 BBS 補欄位腳本（台中/嘉義/高雄只有 CODE、PRICE 兩欄）與選單腳本、頁面文檔\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "32a98f71",
+          "time": "09:59",
+          "message": "docs(BT403): 新竹 BBS 已補 NHI_PRICE 並插入 BT403_DefaultColumns 參數，更新文檔與 SQL 註記",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "e54d948a",
+          "time": "09:32",
+          "message": "feat(BT403): 欄位預設勾選改由系統參數 BT403_DefaultColumns 依站別設定；健保點數缺 NHI_PRICE 表時明確提示",
+          "body": "- 新竹需求：欄位設定一進頁面就勾好健保碼、健保點數。沒有這筆參數 = 全部不勾，其他分部不受影響\n- 勾健保點數會查該站 BBS 的 NHI_PRICE；新竹 BBS 沒有這張表，匯出跳「無效的物件名稱 'NHI_PRICE'」，改成明確提示\n- 補參數 SQL 與頁面文檔\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "name": "OfficialWebsites\\Data2Cloud",
+      "commits": [
+        {
+          "hash": "2008618c",
+          "time": "14:07",
+          "message": "docs: 補換版步驟、連線重試說明與 12 月事件紀錄",
+          "body": "- 3a 換版到 56.231：只換 exe/dll/pdb、備份到 Old_*、避開整點與每 10 分鐘那輪\n- 故障排除：DbConnectRetry 的重試間隔、會重試的錯誤碼、log 怎麼看\n- 事件紀錄：12-07 NAT 回流、12-08 WAF 400、12-10 WAF 413、12-11 SQL Server 與 Oracle 瞬斷\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "1f4d9a59",
+          "time": "12:27",
+          "message": "fix: 連檢驗雲 SQL Server 遇到短暫中斷時隔幾秒重試",
+          "body": "2026-12-11 156.224（uclw2w）斷了兩段：01:00～01:20、12:20 前後不到 10 分鐘。\n12:20 那種短的中斷，隔幾秒再連就會過；沒重試的話新會員補轉那輪直接 FATAL、監控牆亮燈。\n\n- DbConnectRetry.OpenWithRetryAsync() 對 SqlConnection 也生效：隔 5 秒、15 秒各再試一次\n- 只認「連不上伺服器」的錯誤碼（-2、-1、2、53、64、121、233、258、1326、10053、10054、10060、10061）；\n  登入失敗（18456）、資料庫打不開（4060）不重試\n- 連不上時每次嘗試本身要等約 15 秒的連線逾時，重試兩次最壞大約多花一分鐘\n- 01:00 那種斷 10～20 分鐘的照樣整輪失敗，這是刻意的\n- 呼叫端不用改：DatabaseService、UserService 的 SqlConnection 上一版就已經走 OpenWithRetryAsync\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "8d359809",
+          "time": "08:07",
+          "message": "fix: 連分部 Oracle 遇到瞬斷時隔幾秒重試",
+          "body": "連分部 Oracle 偶爾在剛連上時被對方關掉（ORA-50201 包著 ORA-12537），\n11 月起大約每週 2～3 次，大多是新竹，也有桃園、台中，都發生在整點那輪的頭幾秒。\n同一分鐘 Cerberus 連同一台是好的，隔幾秒再連就會過；沒重試的話整輪記 FAIL、監控牆亮燈。\n\n- 新增 Utils/DbConnectRetry：OpenWithRetryAsync()，只對 OracleConnection 生效，\n  遇到連線類錯誤碼（50201、12537、12547、12570、12170、12541、3113、3135）\n  隔 2 秒、5 秒各再試一次；帳密錯這類設定問題不重試\n- 只重試「開連線」，不重試查詢本身\n- SQL Server 連線照舊只開一次（12-11 01:00 那次 156.224 斷了 10～20 分鐘，等幾秒沒用）\n- DatabaseService、UserService、BackfillCommand 的 OpenAsync 全換成 OpenWithRetryAsync\n- 重試時記 Warn，只寫主機 IP，不寫連線字串\n- appsettings 的 RetryCount／RetryDelaySeconds 本來就沒有程式在讀，這次也沒接上（30 秒太長）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "OfficialWebsites\\ucl",
+      "commits": [
+        {
+          "hash": "2b7c3761",
+          "time": "08:11",
+          "message": "docs: NemesIIS 事件紀錄補上 trace.axd 確認結果與 lisweb customErrors 待辦",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "fdc97dee",
+          "time": "08:07",
+          "message": "fix: web.config 不再對外顯示詳細錯誤，並對齊成正式機版本",
+          "body": "- httpErrors errorMode 由 Detailed 改成 DetailedLocalOnly（正式機 12-11 已改）\n- repo 的 web.config 原本與正式機不一致（開著目錄瀏覽、缺 rewrite 與 httpCookies），以正式機檔案覆蓋\n- 新增 2026-12-10 NemesIIS 掃描事件紀錄\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "TwowayConnection\\VisionReportHub",
+      "commits": [
+        {
+          "hash": "796398a0",
+          "time": "11:07",
+          "message": "docs: 桃園 2026-12-11 部署與健曄（玥河）上線紀錄",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "45c566d6",
+          "time": "11:01",
+          "message": "fix(jianye): 桃園健曄上線 — 選用 repository 缺漏時 adapter 仍可解析、體檢查詢失敗不擋傳輸",
+          "body": "桃園新增玥河診所（12086 門診 / 12087 洗腎）走健曄回傳時踩到兩個問題：\n\n1. 桃園沒覆寫 DbOnlineReservation 連線，沿用台北 56.191 而連不上，\n   GetVitalsAsync 丟例外讓整張報告 Failed（每張卡 37 秒）。\n   → 體檢數值查詢失敗改記 warning 並走既有 fallback。\n\n2. 想用 \"DbOnlineReservation\": \"TODO\" 跳過查詢，結果內建 DI 不把 nullable\n   建構參數當選用，IOnlineOrderRepository 沒註冊時 IEnumerable<IHisAdapter>\n   整個解析失敗，所有廠商停擺。\n   → Edah / JianYe / IISI / Alis 改用 factory 註冊，缺的相依傳 null。\n\n另附桃園健曄 seed 腳本與部署文件。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "ParkFee",
+      "commits": [
+        {
+          "hash": "a29dbece",
+          "time": "16:20",
+          "message": "fix(名冊): 改車號時保留車位、繳費與簽約日期（0021）；docs/37 補 12/3–12/11 回查紀錄",
+          "body": "同戶同車種同順位換成新車號視為同一台車，配位欄位接到新車號、\n車位鎖不釋放。12/11 H7-8 更正車號丟了車位 531 才修。\ndocs/37 §2.1 改成每日回查表＋使用書簽署與自行車統計。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "ec738a42",
+          "time": "16:20",
+          "message": "feat(名冊): 搜尋框旁顯示篩選後的戶數與台數",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "10b3b466",
+          "time": "16:20",
+          "message": "feat(抽籤): 第一輪放棄者回第二輪，與第 2 輛同組重抽順序號",
+          "body": "第一輪抽中但未在期限內完成者，車位收回後不再排除，\n第二輪併入第 2 輛那一組重新抽順序號（機會相同），第 3 輛起在後。\n配位頁、維護頁說明與 docs/00、docs/14 同步。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "RiskPrediction-3H",
+      "commits": [
+        {
+          "hash": "359bbf3b",
+          "time": "12:30",
+          "message": "docs(sci): 寄出 12/11 版（第 1–2 章已修改）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "2ccbb39f",
+          "time": "12:23",
+          "message": "feat(sci): 教授 12/10 第 1–2 章（p.1–8）手改騰入工作稿",
+          "body": "- p.1–8 舊紅字轉黑，本次修改標紅；〔?〕全部由使用者對紙本核定\n- 1.4 章節安排改回教授 9/08 手稿原文（先前寫入時被濃縮），再依原稿補字\n- p.7 依教授「少了一段」照碩論定稿 II 補回黑箱模型兩個問題\n- 掃描檔、騰稿紀錄 25_、TODO C0-14 更新\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "5cfa0bbb",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-11",
+          "body": "🤖 自動生成於 2026-12-11 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "843d41a3",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-12-10 (69 commits)",
+          "body": "🤖 自動生成於 2026-12-11 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "summary": {
+    "workCommits": 56,
+    "sideCommits": 7,
+    "totalCommits": 63
+  }
+}
