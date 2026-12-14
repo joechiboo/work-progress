@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-14",
+  "weekday": "一",
+  "work_projects": [
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "c503ed63",
+          "time": "07:54",
+          "message": "chore: lisweb worktree/分支清理後更新 memory 2026-12-14",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "3de14f22",
+          "time": "07:52",
+          "message": "chore: session 收尾備份 2026-12-14",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "65e84b32",
+          "time": "07:51",
+          "message": "chore: session 收尾備份 2026-12-14",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "1eb590b0",
+          "time": "07:51",
+          "message": "chore: session 收尾備份 2026-12-14（BT300 共用工作站）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "b85fdb57",
+          "time": "07:51",
+          "message": "chore: NhiPrice 12-14 已上新竹台北",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 5
+    },
+    {
+      "name": "Cerberus",
+      "commits": [
+        {
+          "hash": "c4b2b4bc",
+          "time": "07:43",
+          "message": "feat(SiteUp): 憑證快到期不上牆，改成一天提醒一次",
+          "body": "原本剩不到 CertWarnDays 天就亮黃、Discord 每 30 分再提醒。12-11 六站進入\n14 天預警後黃了三天，而換憑證要等廠商，當下沒有人能做什麼。\n\n- Heartbeat 新增 DailyNote：不設 IsStale、不上牆、不進告警階梯\n- 主流程每天 Pack.DailyNoteHour 點（預設 8）後的第一輪發一則 Discord「每日提醒」，\n  「今天發過沒」記在 sightings.json（daily:頭名）\n- 同一天到期的站併成一行\n- 憑證真的過期時站台打不開，照舊走紅燈\n- --check 會印出每日提醒內容\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "6e2a5564",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-14",
+          "body": "🤖 自動生成於 2026-12-14 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "9a195709",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-12-13 (2 commits)",
+          "body": "🤖 自動生成於 2026-12-14 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "summary": {
+    "workCommits": 6,
+    "sideCommits": 2,
+    "totalCommits": 8
+  }
+}
