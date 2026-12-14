@@ -1,13 +1,13 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-13",
-    "days": 588,
-    "weeks": 84.0
+    "end": "2026-12-14",
+    "days": 589,
+    "weeks": 84.1
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8346,
+    "totalCommits": 8354,
     "projectCount": 116,
     "dailyAverage": 14.2
   },
@@ -13261,7 +13261,7 @@
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 710,
+      "totalCommits": 715,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -18940,6 +18940,46 @@
           "date": "2026-12-11",
           "message": "chore: session 收尾備份 2026-12-11",
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c503ed63",
+          "date": "2026-12-14",
+          "message": "chore: lisweb worktree/分支清理後更新 memory 2026-12-14",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3de14f22",
+          "date": "2026-12-14",
+          "message": "chore: session 收尾備份 2026-12-14",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "65e84b32",
+          "date": "2026-12-14",
+          "message": "chore: session 收尾備份 2026-12-14",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1eb590b0",
+          "date": "2026-12-14",
+          "message": "chore: session 收尾備份 2026-12-14（BT300 共用工作站）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "b85fdb57",
+          "date": "2026-12-14",
+          "message": "chore: NhiPrice 12-14 已上新竹台北",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
@@ -31893,7 +31933,7 @@
     },
     {
       "name": "Cerberus",
-      "totalCommits": 124,
+      "totalCommits": 125,
       "commits": [
         {
           "hash": "1f4dc257",
@@ -32885,6 +32925,14 @@
           "message": "chore(文管轉檔): 換整合版，拿掉聯合生技排程灰磚、Runbook 改寫",
           "body": "wordtopdf !4 整合版 2026-11-30 上線：一支排程「文管Word轉PDF排程-大安聯合」轉兩個單位＋每日發行，\n寫同一份 log；舊的聯合生技轉檔、文管發行、清 Word 殘留三支排程停用。\n\n- 拿掉 `文管轉檔排程@聯合生技`（灰磚，同一份 log 已由 `文管轉檔排程@台北` 涵蓋）\n- 兩顆文管頭的 Runbook／註解改寫成整合版現況；註明發行為何不設頭\n- 佈署指南補 11-30 紀錄（14:13 已送線上，14:14 那輪兩顆文管頭正常、牆 40→39 顆）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c4b2b4bc",
+          "date": "2026-12-14",
+          "message": "feat(SiteUp): 憑證快到期不上牆，改成一天提醒一次",
+          "body": "原本剩不到 CertWarnDays 天就亮黃、Discord 每 30 分再提醒。12-11 六站進入\n14 天預警後黃了三天，而換憑證要等廠商，當下沒有人能做什麼。\n\n- Heartbeat 新增 DailyNote：不設 IsStale、不上牆、不進告警階梯\n- 主流程每天 Pack.DailyNoteHour 點（預設 8）後的第一輪發一則 Discord「每日提醒」，\n  「今天發過沒」記在 sightings.json（daily:頭名）\n- 同一天到期的站併成一行\n- 憑證真的過期時站台打不開，照舊走紅燈\n- --check 會印出每日提醒內容\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
           "tags": []
         }
       ],
@@ -43079,7 +43127,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 898,
+      "totalCommits": 900,
       "commits": [
         {
           "hash": "4bdff543",
@@ -50262,6 +50310,22 @@
           "date": "2026-12-13",
           "message": "docs: 每日工作紀錄 2026-12-12 (2 commits)",
           "body": "🤖 自動生成於 2026-12-13 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "6e2a5564",
+          "date": "2026-12-14",
+          "message": "docs: 更新彙整資料 2026-12-14",
+          "body": "🤖 自動生成於 2026-12-14 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9a195709",
+          "date": "2026-12-14",
+          "message": "docs: 每日工作紀錄 2026-12-13 (2 commits)",
+          "body": "🤖 自動生成於 2026-12-14 07:05",
           "category": "文檔",
           "tags": []
         }
