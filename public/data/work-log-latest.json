@@ -1,13 +1,13 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-14",
-    "days": 589,
-    "weeks": 84.1
+    "end": "2026-12-15",
+    "days": 590,
+    "weeks": 84.3
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8354,
+    "totalCommits": 8359,
     "projectCount": 116,
     "dailyAverage": 14.2
   },
@@ -43127,7 +43127,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 900,
+      "totalCommits": 902,
       "commits": [
         {
           "hash": "4bdff543",
@@ -50328,13 +50328,29 @@
           "body": "🤖 自動生成於 2026-12-14 07:05",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "74e5b0b1",
+          "date": "2026-12-15",
+          "message": "docs: 更新彙整資料 2026-12-15",
+          "body": "🤖 自動生成於 2026-12-15 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "3234d8c1",
+          "date": "2026-12-15",
+          "message": "docs: 每日工作紀錄 2026-12-14 (8 commits)",
+          "body": "🤖 自動生成於 2026-12-15 07:05",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "side"
     },
     {
       "name": "ParkFee",
-      "totalCommits": 537,
+      "totalCommits": 540,
       "commits": [
         {
           "hash": "caa33437",
@@ -54629,6 +54645,30 @@
           "date": "2026-12-11",
           "message": "feat(抽籤): 第一輪放棄者回第二輪，與第 2 輛同組重抽順序號",
           "body": "第一輪抽中但未在期限內完成者，車位收回後不再排除，\n第二輪併入第 2 輛那一組重新抽順序號（機會相同），第 3 輛起在後。\n配位頁、維護頁說明與 docs/00、docs/14 同步。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "8ea77bd3",
+          "date": "2026-12-15",
+          "message": "docs(抽籤): 第二輪 12/15 抽籤結果與出帳紀錄；第二輪截止日改 12/26",
+          "body": "- docs/37 補 12/15 第二輪抽籤結果、發佈核對、補標已繳、出帳檔的三處調整\n- 第二輪簽約繳費截止日 12/25 改 12/26（配位頁提示、註解、docs/00、10、14、37、TODO）\n- 新增 scripts/mark-paid-vehicles.mjs（逐台補標已繳）、scripts/build-result-xlsx.py（配位結果 xlsx）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "30b3524d",
+          "date": "2026-12-15",
+          "message": "feat(抽籤): 自行車放棄者併入第 2 輛那組重抽；收回／還原車位工具；修名冊頁匯出",
+          "body": "- distribute-bikes：stage 2 視同放棄的車比照機車，併入第 2 輛那組抽順序號\n- scripts/forfeit-unsigned.mjs：收回未簽使用書的車並標視同放棄（機車／--bikes）\n- scripts/restore-seat.mjs：誤收回時把車位、簽約日期還原，可拿掉工作人員標記\n- 名冊頁匯出鈕 ReferenceError（fmtReview 落在 map 內）修正\n- docs/37 記 12/15 收回結果、已繳未簽不退費、D5-9 誤收還原\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "d29a3c4a",
+          "date": "2026-12-15",
+          "message": "feat(抽籤): 第二輪可只抽住戶，重機與工作人員另排一梯；docs/37 補 12/14–12/15 回查",
+          "body": "配位頁第二輪多一個預設打勾的「只抽住戶」：重機照舊列待安排，\n工作人員機車列待安排（原因：另排梯次），都不佔位、不算落選。\ndocs/37 記抽籤前最終繳費／簽署狀態與期限後的兩個特例。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
         }
