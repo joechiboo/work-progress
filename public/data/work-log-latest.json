@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-15",
-    "days": 590,
-    "weeks": 84.3
+    "end": "2026-12-16",
+    "days": 591,
+    "weeks": 84.4
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8359,
-    "projectCount": 116,
+    "totalCommits": 8377,
+    "projectCount": 117,
     "dailyAverage": 14.2
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1655,
+      "totalCommits": 1662,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13255,13 +13255,69 @@
           "body": "- 新竹需求：欄位設定一進頁面就勾好健保碼、健保點數。沒有這筆參數 = 全部不勾，其他分部不受影響\n- 勾健保點數會查該站 BBS 的 NHI_PRICE；新竹 BBS 沒有這張表，匯出跳「無效的物件名稱 'NHI_PRICE'」，改成明確提示\n- 補參數 SQL 與頁面文檔\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "89a6221e",
+          "date": "2026-12-16",
+          "message": "feat(SigninINVNO): 13 家寫死的條碼比對規則一併改用系統參數",
+          "body": "0555、0032、0850、0292、0711、0165、0398、0780、0376、1021、0702、0618、1102\n併入 SIGNIN_BARCODE_TAIL_RULES；格式增加「長度以上」與「取幾碼」。\n刷到完整檢體標示時以完整相同者為準，對到多筆不同標示時停止。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "38ad5601",
+          "date": "2026-12-16",
+          "message": "feat(SigninINVNO): 條碼尾碼比對規則改由系統參數設定",
+          "body": "新增 SIGNIN_BARCODE_TAIL_RULES（單位:條碼長度:去掉前幾碼），同類單位不必再改程式；\n0347 由寫死改為第一筆設定。既有 13 家單位的舊規則不變。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "1671f002",
+          "date": "2026-12-16",
+          "message": "feat(SigninINVNO): 台北 0347 嘉義榮民支援以標籤後 9 碼簽收",
+          "body": "標籤條碼只有檢體標示的後 9 碼，醫令轉入的檢體標示則有 15 碼與 9 碼兩種，\n刷條碼時改以後 9 碼比對；對到多筆不同檢體標示時停下，不自動挑選。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "e3267523",
+          "date": "2026-12-16",
+          "message": "合併 MR !1787: feat(infra): 新增 FileHelper UNC 引用計數連線與 PdfMergeJobRepository 排程佇列",
+          "body": "feat(infra): 新增 FileHelper UNC 引用計數連線與 PdfMergeJobRepository 排程佇列\n\nSee merge request ucl/lis/lisweb!1787",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "450844a9",
+          "date": "2026-12-16",
+          "message": "合併 MR !1785: feat(lr354): 顯示品管旗標並新增單項二審與快捷鍵說明",
+          "body": "feat(lr354): 顯示品管旗標並新增單項二審與快捷鍵說明\n\nSee merge request ucl/lis/lisweb!1785",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "1a3fbc66",
+          "date": "2026-12-16",
+          "message": "合併 MR !1783: feat(lr351): 列印抬頭改用系統參數",
+          "body": "feat(lr351): 列印抬頭改用系統參數\n\nSee merge request ucl/lis/lisweb!1783",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "b19478db",
+          "date": "2026-12-16",
+          "message": "fix(Data2Cloud): 台北檢驗雲查詢改用專用唯讀帳號連線",
+          "body": "檢驗雲同步狀態查詢頁一直顯示「目前連不上檢驗雲資料庫」：w2w 連線字串用的\nuclWebsite 帳號 2026-11-17 換過密碼，LISWeb 沒有跟著改，登入失敗（18456）。\n\n改用新建的 lisweb_reader，只能讀這頁用到的 UserList、Memhealth_main 欄位。\n只改台北（Web.Release.config），其他分部未動。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 715,
+      "totalCommits": 719,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -18980,6 +19036,38 @@
           "date": "2026-12-14",
           "message": "chore: NhiPrice 12-14 已上新竹台北",
           "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "73714b7f",
+          "date": "2026-12-16",
+          "message": "memory(argus): 公衛對帳等岑松回覆",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f888f485",
+          "date": "2026-12-16",
+          "message": "memory(argus): 公衛掛送對帳監控評估",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2172d09c",
+          "date": "2026-12-16",
+          "message": "chore: session 收尾備份 2026-12-16",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e93bf595",
+          "date": "2026-12-16",
+          "message": "chore: session 收尾備份 2026-12-16",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
@@ -31933,7 +32021,7 @@
     },
     {
       "name": "Cerberus",
-      "totalCommits": 125,
+      "totalCommits": 126,
       "commits": [
         {
           "hash": "1f4dc257",
@@ -32932,6 +33020,14 @@
           "date": "2026-12-14",
           "message": "feat(SiteUp): 憑證快到期不上牆，改成一天提醒一次",
           "body": "原本剩不到 CertWarnDays 天就亮黃、Discord 每 30 分再提醒。12-11 六站進入\n14 天預警後黃了三天，而換憑證要等廠商，當下沒有人能做什麼。\n\n- Heartbeat 新增 DailyNote：不設 IsStale、不上牆、不進告警階梯\n- 主流程每天 Pack.DailyNoteHour 點（預設 8）後的第一輪發一則 Discord「每日提醒」，\n  「今天發過沒」記在 sightings.json（daily:頭名）\n- 同一天到期的站併成一行\n- 憑證真的過期時站台打不開，照舊走紅燈\n- --check 會印出每日提醒內容\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "7803ab35",
+          "date": "2026-12-16",
+          "message": "feat(head): 公衛掛號系統 API 六站（SiteUp），嘉義先停用",
+          "body": "診所／衛生所電腦上的掛號系統讀醫令、掛送、印標籤都靠 UclProjectSupport API，它停了就不能掛號，\n而它沒有排程也沒有佇列，現有的頭看不到。\n\n- 探各站的 swagger/ui/index：根目錄一律 403 分不出好壞；這頁免登入、程式沒起來就不會有、約 6.6 KB、不查資料庫\n- 連續 3 分鐘以上打不開才亮紅（台中冷啟動第一次實測超過 15 秒）\n- 桃園用對外 IP（發佈規則寫的是內網位址，總部連不到）\n- 嘉義的網址 2026-12-16 連不上，獨立一顆 Enabled:false，確認位址後再併進來\n\n2026-12-16 從開發機各打一次：六站皆 200、0.15 秒內。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
         }
@@ -43127,7 +43223,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 902,
+      "totalCommits": 904,
       "commits": [
         {
           "hash": "4bdff543",
@@ -50344,13 +50440,29 @@
           "body": "🤖 自動生成於 2026-12-15 07:05",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "a6df28c8",
+          "date": "2026-12-16",
+          "message": "docs: 更新彙整資料 2026-12-16",
+          "body": "🤖 自動生成於 2026-12-16 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d18c298b",
+          "date": "2026-12-16",
+          "message": "docs: 每日工作紀錄 2026-12-15 (5 commits)",
+          "body": "🤖 自動生成於 2026-12-16 07:05",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "side"
     },
     {
       "name": "ParkFee",
-      "totalCommits": 540,
+      "totalCommits": 541,
       "commits": [
         {
           "hash": "caa33437",
@@ -54670,6 +54782,14 @@
           "message": "feat(抽籤): 第二輪可只抽住戶，重機與工作人員另排一梯；docs/37 補 12/14–12/15 回查",
           "body": "配位頁第二輪多一個預設打勾的「只抽住戶」：重機照舊列待安排，\n工作人員機車列待安排（原因：另排梯次），都不佔位、不算落選。\ndocs/37 記抽籤前最終繳費／簽署狀態與期限後的兩個特例。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "d0ddbec1",
+          "date": "2026-12-16",
+          "message": "fix(抽籤): 電腦補位先取小位改為離本棟電梯最近；名冊頁標示第二輪待換位",
+          "body": "- 原本取全場最低號小位、不看棟別，12/15 第二輪 E～H 棟 19 台被配到 A～D 棟側\n- 名冊頁：18 戶 19 台橘底「待換位」、台數按鈕與篩選，換走後自動消失\n- docs/37 補原因與處理、docs/14 抽籤前檢查、TODO\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
           "tags": []
         }
       ],
@@ -67591,6 +67711,37 @@
           "date": "2025-12-03",
           "message": "Add fullscreen marquee page",
           "body": "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+          "category": "其他",
+          "tags": []
+        }
+      ],
+      "type": "side"
+    },
+    {
+      "name": "xiangqi-coach",
+      "totalCommits": 3,
+      "commits": [
+        {
+          "hash": "2251f1e1",
+          "date": "2026-12-16",
+          "message": "覆盤按鈕在小筆電維持一行",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e95cfb22",
+          "date": "2026-12-16",
+          "message": "PC 版面：棋盤依視窗高度縮放、設定與結果移到右側、覆盤支援方向鍵",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "dce8f84b",
+          "date": "2026-12-16",
+          "message": "象棋教練第一版：三種難度對弈、棋路紀錄與教練建議",
+          "body": "- 自製象棋引擎（規則以 perft 驗證），跑在 Web Worker\n- 每步評分並分類失誤，累積成個人棋路與改進建議\n- 覆盤、教練提示、失誤即時提醒、紀錄匯出匯入\n- 手機版面、可加到主畫面離線使用、下到一半可接續\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
