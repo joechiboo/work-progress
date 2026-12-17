@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-17",
+  "weekday": "四",
+  "work_projects": [
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "ecfb4e51",
+          "time": "12:36",
+          "message": "memory(Cerberus): 大章魚改由使用者維護、個人 API token 現況",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "f3e4faa5",
+          "time": "10:14",
+          "message": "chore: session 收尾備份 2026-12-17",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "f0e68391",
+          "time": "07:45",
+          "message": "docs(tickit,waf): Tickit WAF 誤擋已修好，更新 skill 與 runbook",
+          "body": "- tickit skill：拿掉拆字寫法，改寫成現況與再遇到 403 的查法\n- tickit.ps1：註解補上 Invoke-WebRequest 被擋的原因（Expect 標頭，920450）\n- WAF runbook：新增 Tickit 站、Expect 標頭與自由文字欄位兩條規矩、欄位級查法、事件紀錄\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "18ea2225",
+          "time": "07:39",
+          "message": "chore: session 收尾備份 2026-12-17（陽大簽收條碼規則參數化）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "15ac7294",
+          "time": "07:39",
+          "message": "memory(argus): 公衛掛號 API 監控上線",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "caba4ca1",
+          "time": "07:38",
+          "message": "chore: session 收尾備份 2026-12-17",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 6
+    },
+    {
+      "name": "Cerberus",
+      "commits": [
+        {
+          "hash": "912063fb",
+          "time": "10:09",
+          "message": "docs(佈署紀錄): 補 12-17 文管兩顆頭換登入帳號",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "49fa2fb9",
+          "time": "10:06",
+          "message": "fix(head): 文管兩顆頭改用 56.229 本機帳號寫法登入",
+          "body": "帳號前綴由 ucl-shared（168.20 的主機名）改為 EXTWEB-TP229，\n讓 56.229 以本機帳號驗證，不牽扯網域控制站。\n12-17 09:22 登入等了 15 秒、掃描逾時，牆上黃一輪。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "f3f320b4",
+          "time": "07:41",
+          "message": "合併 MR !92: docs(佈署紀錄): 補 12-14 與 12-16 兩筆",
+          "body": "docs(佈署紀錄): 補 12-14 與 12-16 兩筆\n\nSee merge request ucl/ops/cerberus!92",
+          "category": "合併MR"
+        },
+        {
+          "hash": "48f6bd2e",
+          "time": "07:37",
+          "message": "docs(佈署紀錄): 補 12-14 憑證每日提醒、12-16 公衛掛號 API 與 231 硬重開",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "b9e2b623",
+          "time": "12:56",
+          "message": "fix(BT300): 共用工作站改為未簽收的單從 BLG 開單項目判斷",
+          "body": "原本只查 ORD_DTL，還沒簽收（BLG 尚未轉入 ORD）的單查不到共用工作站。\n改為兩段查詢：\n- 已簽收的單：照舊用 ORD_DTL（與 LT225W 一致）\n- 未簽收的單：從 BLG_TX_DTL 展開套檢／套餐／套餐內套檢，以 WS_PFTEST 找工作站，\n  檢體別取 TEST_ITEM.TI_SPL_TYPE\n\n台北 12-17 實測 CL01：未簽收 700 張改為可顯示；已簽收的單結果與原本完全相同。\n兩段分開查，合併成一支 SQL 時執行計畫差（一天約 15 秒）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "d9166258",
+          "time": "12:33",
+          "message": "合併 MR !1794: feat(hdord): 匯出總檢時另產月中計劃表Excel",
+          "body": "feat(hdord): 匯出總檢時另產月中計劃表Excel\n\nSee merge request ucl/lis/lisweb!1794",
+          "category": "合併MR"
+        },
+        {
+          "hash": "3b8e6248",
+          "time": "08:14",
+          "message": "合併 MR !1793: feat(tpfilelist): 前往考試開關改由系統參數控制",
+          "body": "feat(tpfilelist): 前往考試開關改由系統參數控制\n\nSee merge request ucl/lis/lisweb!1793",
+          "category": "合併MR"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "dbLIS",
+      "commits": [
+        {
+          "hash": "db7327d1",
+          "time": "08:13",
+          "message": "合併 MR !179: docs(秉坤CI複合機): Dennis 的 CI1900 生化範例檔匯入成功",
+          "body": "docs(秉坤CI複合機): Dennis 的 CI1900 生化範例檔匯入成功\n\nSee merge request ucl/his/dblis!179",
+          "category": "合併MR"
+        },
+        {
+          "hash": "620de31e",
+          "time": "08:13",
+          "message": "docs(秉坤CI複合機): Dennis 的 CI1900 生化範例檔匯入 dbLIS_Test 成功",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "Management\\AuditIntegration",
+      "commits": [
+        {
+          "hash": "623be1bc",
+          "time": "07:45",
+          "message": "新增 iso27701 專區：2026-12 課程分組作業彙整",
+          "body": "四個活動（組織全景、個資盤點、資料流、衝擊與風險評鑑）各組內容併成一份，\n附三組資料流圖與風險等級查表比對。原始檔只留本機，不進 git。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "TakoDoko",
+      "commits": [
+        {
+          "hash": "aa7b8af9",
+          "time": "10:26",
+          "message": "feat: 個人 API token（v1.5.0 / v1.6.0）",
+          "body": "腳本改用個人 API token 呼叫 API，不必再從瀏覽器 F12 拿登入 token。\n\n- 端點預設不開放 API token，標 [ApiTokenAccess] 才放行；讀密碼、憑證明文、\n  下載附件要另外勾選，且每次讀取都留稽核\n- 資料庫只存 SHA-256；效期上限 180 天，可讀密碼的 30 天\n- 角色與帳號狀態每次查資料庫，停用帳號立刻失效\n- appsettings.Production.json 移出 repo，部署腳本不再覆蓋主機上的設定\n- 預設管理員密碼只留在開發環境設定\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "05a619a3",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-17",
+          "body": "🤖 自動生成於 2026-12-17 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "b9bb5d83",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-12-16 (18 commits)",
+          "body": "🤖 自動生成於 2026-12-17 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "xiangqi-coach",
+      "commits": [
+        {
+          "hash": "fbfb1b0a",
+          "time": "07:46",
+          "message": "README 補上資料存放、部署狀態與修改注意事項",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "summary": {
+    "workCommits": 17,
+    "sideCommits": 3,
+    "totalCommits": 20
+  }
+}
