@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-18",
+  "weekday": "五",
+  "work_projects": [
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "df7ab287",
+          "time": "16:07",
+          "message": "新增 skill：personal-project-publish（GitHub Pages＋作品集）、羽球教練 memory",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "7c96a207",
+          "time": "15:34",
+          "message": "chore: 作品集象棋教練已上線，移除待辦 memory",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "c8aaef06",
+          "time": "15:31",
+          "message": "chore: session 收尾備份 2026-12-18（象棋教練）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "c0e9a1e1",
+          "time": "10:41",
+          "message": "chore: session 收尾備份 2026-12-18",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "7dbcc9eb",
+          "time": "09:17",
+          "message": "chore: session 收尾備份 2026-12-18",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "78760aca",
+          "time": "08:26",
+          "message": "memory(Cerberus): 大章魚個人 token 到期日與提醒",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "f68dc442",
+          "time": "08:15",
+          "message": "大章魚 v1.5.0 上線：runbook 改用個人 token、memory 記錄金鑰輪替",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "6e2353e8",
+          "time": "08:11",
+          "message": "chore: session 收尾備份 2026-12-18（BT300 共用工作站 MR!1795）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "1dc7dc74",
+          "time": "08:05",
+          "message": "chore: session 收尾備份 2026-12-18",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "955dd87a",
+          "time": "08:03",
+          "message": "chore: session 收尾備份 2026-12-18",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 10
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "b87dd580",
+          "time": "09:57",
+          "message": "fix(BT410): 負責人印章上下也調成 1.2cm（正方形）",
+          "body": "台北實印量到約 1.1cm：圖檔章面為 294x278 (/300)，原圖略扁且下方留白，\n只設寬度時上下只有約 1.13cm。補 height: 1.29cm (=1.2x300/278)，\n讓章面上下左右都約 1.2cm。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "1bdc5d83",
+          "time": "09:42",
+          "message": "fix(BT410): 負責人印章縮成實體尺寸 1.2cm",
+          "body": "台北反映收據上的負責人印章太大。原本設 56px，印出約 1.45cm；\n實體章為 1.2cm x 1.2cm，改用 cm 單位 (1.22cm，圖檔章面佔寬 294/300)，\nmargin-right 同步調整讓章的中心位置不變。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "dbf6b1e7",
+          "time": "08:34",
+          "message": "refactor(FunctionMenu): 「其他」排最後改在 view 層處理，可熱抽換",
+          "body": "上一個 commit 改的是 UserRepository.GetModule 的 SQL，要重編 DLL 走完整上版。\n改成在 FunctionMenu.cshtml 用穩定排序把 8070 移到最後，Repository 還原，\n只換一支 .cshtml 就能生效。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "重構"
+        },
+        {
+          "hash": "fca50708",
+          "time": "08:33",
+          "message": "feat(FunctionMenu): 關聯系統「其他」資料夾排到最後",
+          "body": "功能選單資料夾原本照 FD_CODE 排序，8070「其他」夾在 8062 與 8080 中間。\nGetModule 的 ORDER BY 改成 8070 固定排最後，其餘維持 FD_CODE 順序。\n六站「其他」代碼都是 8070（台中名稱為「其它」），不動 FD_CODE 以免牽動 PERMISSION/PROG_NODE。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "name": "Management\\MiniMeet",
+      "commits": [
+        {
+          "hash": "d40248d0",
+          "time": "08:50",
+          "message": "合併 MR !47: 新增：要求分享要對方同意；修正分享整個螢幕時的無限鏡像",
+          "body": "新增：要求分享要對方同意；修正分享整個螢幕時的無限鏡像\n\nSee merge request ucl/management/mini-meet!47",
+          "category": "合併MR"
+        },
+        {
+          "hash": "fa8ff59c",
+          "time": "08:50",
+          "message": "新增：別人分享時可以要求分享；修正：分享整個螢幕時自己的畫面一層套一層",
+          "body": "- 要求分享：有人在分享時，其他人按「要求分享」，對方右下角出現要求，同意後停止\n  自己的分享，等待的人再按「開始分享」。分享的人沒在看會議視窗時另外發系統通知\n- 分享整個螢幕時，分享者自己不放預覽，避免無限鏡像；分享視窗時照樣放\n- 文件記錄：框住被分享視窗的安裝版程式先不做，浮動小視窗待決定\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "067e5f05",
+          "time": "08:35",
+          "message": "合併 MR !46: 新增：分享螢幕時顯示螢光外框，讓分享的人知道有分享出去",
+          "body": "新增：分享螢幕時顯示螢光外框，讓分享的人知道有分享出去\n\nSee merge request ucl/management/mini-meet!46",
+          "category": "合併MR"
+        },
+        {
+          "hash": "1793f64c",
+          "time": "08:35",
+          "message": "新增：分享螢幕時，分享的人會看到螢光綠外框與「你正在分享螢幕」",
+          "body": "使用者反映分享時不知道自己到底有沒有分享出去。外框跟著螢幕軌道的發布狀態走，\n停止分享、瀏覽器的停止共用、斷線重連時都會收起來；觀看的人看不到。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "name": "dbLIS",
+      "commits": [
+        {
+          "hash": "a0a60f13",
+          "time": "10:28",
+          "message": "合併 MR !181: fix: 將報告 PDF 成功通知改為日誌",
+          "body": "fix: 將報告 PDF 成功通知改為日誌\n\nSee merge request ucl/his/dblis!181",
+          "category": "合併MR"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "RiskPrediction-3H",
+      "commits": [
+        {
+          "hash": "f1d7f587",
+          "time": "21:50",
+          "message": "docs(sci): 1.4 教授手稿掃描彙整（合併版＋四份單頁），記錄 12/18 傳給教授的兩份",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "9cea9b76",
+          "time": "10:41",
+          "message": "docs(sci): 更正教授照片日期為 12/12，補 LINE 紀錄與 12/18 待辦",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "b788ae50",
+          "time": "10:22",
+          "message": "fix(sci): 重核 4.4、4.6 手稿，補 12 處漏改；教授 12/17 語音與照片",
+          "body": "- p.12–14、16 拿教授照片與 12/08 掃描逐字重核，漏改處以紅字補進工作稿\n- MTL 架構句「則」的位置更正，12/08 問教授的第 2 題已解\n- 出 20261218 版 docx／pdf\n- 12/17 語音逐字稿、LINE 照片 2 張與對話；更正 12/07、12/10 碰面日期\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "joechiboo.github.io",
+      "commits": [
+        {
+          "hash": "2d055528",
+          "time": "16:06",
+          "message": "作品集加入羽球教練 Badminton Coach",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "f2fb3124",
+          "time": "15:33",
+          "message": "作品集加入象棋教練 Xiangqi Coach",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "b54d9285",
+          "time": "07:05",
+          "message": "docs: 更新彙整資料 2026-12-18",
+          "body": "🤖 自動生成於 2026-12-18 07:05",
+          "category": "文檔"
+        },
+        {
+          "hash": "d97bc385",
+          "time": "07:05",
+          "message": "docs: 每日工作紀錄 2026-12-17 (20 commits)",
+          "body": "🤖 自動生成於 2026-12-18 07:05",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "badminton-coach",
+      "commits": [
+        {
+          "hash": "e82b792f",
+          "time": "16:04",
+          "message": "羽球教練第一版：第一課發球",
+          "body": "給國小三年級的羽球入門教程，七個步驟：認識場地、單打雙打、站哪發哪、\n拍球暖身、學動作、發到哪裡、發發看。球的飛行用重力加空氣阻力計算，\n動畫、推薦落點與遊戲評分共用同一套。\n\n後續七課先公布在課程表，標示準備中。推上 main 會自動測試並發佈 GitHub Pages。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "xiangqi-coach",
+      "commits": [
+        {
+          "hash": "88c4ced0",
+          "time": "15:21",
+          "message": "README 更新部署狀態：已發佈到 GitHub Pages",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "summary": {
+    "workCommits": 19,
+    "sideCommits": 9,
+    "totalCommits": 28
+  }
+}
