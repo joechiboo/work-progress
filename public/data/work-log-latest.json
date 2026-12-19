@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-18",
-    "days": 593,
-    "weeks": 84.7
+    "end": "2026-12-19",
+    "days": 594,
+    "weeks": 84.9
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8425,
+    "totalCommits": 8441,
     "projectCount": 118,
     "dailyAverage": 14.2
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1669,
+      "totalCommits": 1674,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13367,13 +13367,53 @@
           "body": "功能選單資料夾原本照 FD_CODE 排序，8070「其他」夾在 8062 與 8080 中間。\nGetModule 的 ORDER BY 改成 8070 固定排最後，其餘維持 FD_CODE 順序。\n六站「其他」代碼都是 8070（台中名稱為「其它」），不動 FD_CODE 以免牽動 PERMISSION/PROG_NODE。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "63b6d09f",
+          "date": "2026-12-19",
+          "message": "feat(DangerListV2): 萬里診所(台北 2032) 飯前血糖 <50 或 >300 列入危險數據清單",
+          "body": "院方 2026-12-19 來電要求 AC（9005、9506）低於 50 或高於 300 要危急通報。\n台北預設危急門檻 <40 / >500，院方門檻較寬，只會多報。\n\n- dangerListV2.cshtml：unitDangerRules['2032']，只在 UCL_SITE = TP 載入\n- GetDangerListV2_Ultra.sql：2032 的 9005/9506 不看旗標全撈，交前端判斷\n- 文檔：規則前後端對照檢查 補 2032 萬里診所\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b4f73fbf",
+          "date": "2026-12-19",
+          "message": "fix(BT410): 按鈕列不再折行；查詢頁籤補印/列印選取可選蓋哪些章",
+          "body": "- 開立頁籤: 台北多了「蓋負責人印章」後按鈕列 (col-md-6) 放不下,「離開」折到第二行\n  → 欄寬改 col-md-10 並不換行,「清除」補間距\n- 查詢頁籤: 補印與列印選取 (合併 PDF) 原本不看任何勾選框 (固定蓋公司紅章、不蓋負責人章),\n  而且蓋章勾選框只在開立頁籤, 補印時看不到\n  → 查詢頁籤另放一組「蓋公司紅章 / 蓋負責人印章」(本站有圖才顯示), 補印與列印選取都照它\n  → /api/receipt/bulkPrint 多收 redStamp / principalStamp 網址參數轉給 PrintBT410Batch;\n    沒帶時行為不變\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "a9a301a6",
+          "date": "2026-12-19",
+          "message": "feat(BT410/BT403): 台北收據改用合約章（公司章 3cm、負責人章 1.3cm）",
+          "body": "台北提供新的合約章掃描檔，與原本的章略有不同：\n- 公司紅章：新增 Images/台北_合約章_公司.png（轉正、去背；四周留透明邊，\n  版型寬 120px 時章面剛好 3cm，不必動各站共用的 .company-stamp）\n  ReceiptStampHelper 台北預設圖改指向它 → BT410 與 BT403 月結收據都換\n- 負責人章：台北_負責人印章.png 換成新章（貼邊裁成正方形），\n  .principal-stamp 改 1.3cm x 1.3cm\n\n分部不受影響：新竹用自己的 ReceiptCompanyStamp 圖檔，其他分部沒有章；\n負責人章只有台北有圖。報告頁尾/特殊報告仍用 台北_紅章_新.jpg。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "41d69752",
+          "date": "2026-12-19",
+          "message": "feat(BT201): 檢體標示依生日自動帶入民國年月日，適用單位由系統參數設定（新竹良宜體系）",
+          "body": "新竹良宜體系 7 家診所的檢體標示固定填病人的民國出生年月日，原本由行政逐張手打。\n新增系統參數 BT201_DobToInvno_Units（頁面 BT201），適用單位在改生日、存檔時\n自動帶入（例 1962-05-06 → 510506、2011-01-12 → 1000112）。\n\n- 檢體標示空白才帶入，已有內容不覆蓋\n- 生日空白、格式錯誤、1900-01-01 不帶入\n- 沒有這筆參數或讀取失敗 = 不帶入，其他分部行為不變\n- 補 SchemaModify 初始 SQL 與 BT201 文檔；就醫日連動一節補上新竹已啟用\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "c448adab",
+          "date": "2026-12-19",
+          "message": "fix(DangerListV2): 清單自動加 9751 時，開單最後修改人改記通知人",
+          "body": "危險數據清單 V2（與細菌危險清單）在通知欄輸入/儲存時自動加 9751，\n觸發轉檔的 triigerBLG 沒有寫 BLG_TX_HDR.ID_UPDATE_BY，導致：\n- BT201 右下角的名字仍是上一個存 BT201 的人\n- HC010 轉檔寫的 EVENTLOG L10（INSERT TEST 9751）也記在那個人名下\n\ntriigerBLG 改為一併寫入操作人；未登入（SYSTEM）不覆蓋，\n避免帳務報表排除 SYSTEM/BATCH 時漏單。補 BindByName。\n\n文檔：規則前後端對照檢查 V1.8，補「9751 記在誰名下」並更正\n6120114725 的 L10 歸屬說明。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 735,
+      "totalCommits": 742,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -19252,6 +19292,62 @@
           "date": "2026-12-18",
           "message": "chore: session 收尾備份 2026-12-18",
           "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0a03008c",
+          "date": "2026-12-19",
+          "message": "memory(Cerberus): 12-19 嘉義 Oracle 卡住、Data2Cloud 重試已驗證",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "58d8cb54",
+          "date": "2026-12-19",
+          "message": "memory(uclcloud-app): C檢RCV.xlsx 判讀",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2604a956",
+          "date": "2026-12-19",
+          "message": "memory(uclcloud-app): RCV 文件 !109 已合併",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "33be47d2",
+          "date": "2026-12-19",
+          "message": "memory/runbook: 檢驗雲 WAF 兩件事結案（PDF 上傳、App PUT/DELETE 已放行）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8296958c",
+          "date": "2026-12-19",
+          "message": "chore: session 收尾備份 2026-12-19（檢驗雲同意書、RCV 狀態更新）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ecb09ad3",
+          "date": "2026-12-19",
+          "message": "chore: session 收尾備份 2026-12-19",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c4bea8a8",
+          "date": "2026-12-19",
+          "message": "chore: session 收尾備份 2026-12-19",
+          "body": "",
           "category": "其他",
           "tags": []
         }
@@ -27385,7 +27481,7 @@
     },
     {
       "name": "OfficialWebsites\\uclcloud-app",
-      "totalCommits": 176,
+      "totalCommits": 178,
       "commits": [
         {
           "hash": "8d8e4a75",
@@ -28793,6 +28889,22 @@
           "message": "docs/tool: 使用狀況加 12-10 數字與依分部統計",
           "body": "會員分部以報告上傳分部（Memhealth_main.memid 對 D2C_User）判斷；註冊不收地址，不能用地址。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1dbc047b",
+          "date": "2026-12-19",
+          "message": "docs: 記錄檢驗部門 C檢RCV.xlsx 的內容與待確認事項",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "342cfbfc",
+          "date": "2026-12-19",
+          "message": "合併 MR !109: docs: RCV 的 CVI 來源（EFLM 現行值、授權限制、本所資料可行性）與入門筆記",
+          "body": "docs: RCV 的 CVI 來源（EFLM 現行值、授權限制、本所資料可行性）與入門筆記\n\nSee merge request ucl/officialwebsites/uclcloud-app!109",
+          "category": "合併MR",
           "tags": []
         }
       ],
@@ -43511,7 +43623,7 @@
     },
     {
       "name": "work-progress",
-      "totalCommits": 908,
+      "totalCommits": 910,
       "commits": [
         {
           "hash": "4bdff543",
@@ -50774,6 +50886,22 @@
           "date": "2026-12-18",
           "message": "docs: 每日工作紀錄 2026-12-17 (20 commits)",
           "body": "🤖 自動生成於 2026-12-18 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f42c882d",
+          "date": "2026-12-19",
+          "message": "docs: 更新彙整資料 2026-12-19",
+          "body": "🤖 自動生成於 2026-12-19 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8eb68ec1",
+          "date": "2026-12-19",
+          "message": "docs: 每日工作紀錄 2026-12-18 (28 commits)",
+          "body": "🤖 自動生成於 2026-12-19 07:05",
           "category": "文檔",
           "tags": []
         }
