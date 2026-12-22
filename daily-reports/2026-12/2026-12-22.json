@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-22",
+  "weekday": "二",
+  "work_projects": [
+    {
+      "name": ".claude (工具設定)",
+      "commits": [
+        {
+          "hash": "c8ddf418",
+          "time": "19:10",
+          "message": "memory: OrderInSql 欄位對應已切 Db",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "b1e10dc6",
+          "time": "16:57",
+          "message": "chore: session 收尾備份 2026-12-22",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "aa7ef81f",
+          "time": "16:06",
+          "message": "chore: memory 備份 2026-12-22（秉坤 TG 檔、server x86）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "a4c19f94",
+          "time": "15:46",
+          "message": "memory: OrderInSql 欄位對應第一步上線",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "3ff60fcf",
+          "time": "14:48",
+          "message": "chore: session 收尾備份 2026-12-22（dbLIS：秉坤 TG 檔與台北特殊報告 PDF）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "de38331f",
+          "time": "14:39",
+          "message": "chore: session 收尾備份 2026-12-22",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "c314242b",
+          "time": "14:37",
+          "message": "chore: session 收尾備份 2026-12-22",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "5d4f83f8",
+          "time": "12:57",
+          "message": "chore: session 收尾備份 2026-12-22",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "57e0c12b",
+          "time": "12:44",
+          "message": "chore: session 收尾備份 2026-12-22",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "4a07ba32",
+          "time": "12:24",
+          "message": "chore: 更新 sexbioorder !162 review 狀態",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "09ebecba",
+          "time": "10:58",
+          "message": "chore: session 收尾備份 2026-12-22（Cerberus 停電處理、MiniMeet 憑證覆核）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "87b907dc",
+          "time": "10:55",
+          "message": "chore: 收據章圖暫存已清，更新記憶",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "093af3f8",
+          "time": "10:51",
+          "message": "chore: session 收尾備份 2026-12-22（收據章圖 !1806 已合併）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "811401bf",
+          "time": "10:37",
+          "message": "chore: session 收尾備份 2026-12-22",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "c8e389dc",
+          "time": "07:52",
+          "message": "chore: memory 台中新竹改約 12-23",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "cb5b30dc",
+          "time": "07:51",
+          "message": "chore: session 收尾備份 2026-12-22（台北收據章圖重做）",
+          "body": "",
+          "category": "其他"
+        },
+        {
+          "hash": "6bbe83f0",
+          "time": "07:51",
+          "message": "chore: session 收尾備份 2026-12-22",
+          "body": "",
+          "category": "其他"
+        }
+      ],
+      "count": 17
+    },
+    {
+      "name": "lisweb",
+      "commits": [
+        {
+          "hash": "edf6bc5d",
+          "time": "17:21",
+          "message": "docs 站的檢驗值匯出 API 改為必須登入",
+          "body": "ExportUclReportValue 原本標了免登入，docs 是對外站台，帶院所代碼與日期\n就能匯出姓名、身分證與檢驗值。DOCS 組態不再套用免登入標記，內部站行為不變。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "af730d2a",
+          "time": "17:09",
+          "message": "fix(LT274): 細菌培養待檢時補印項目名稱與「待檢中」，不再只剩表頭",
+          "body": "BACTI 培養項目要有菌株資料才會印項目名稱，還沒有結果時整段不印，\n網路報告點開只看到「微生物學 MICROBIOLOGY」表頭。\nGETREPORTSDETAIL2 已回傳「待檢中」，由報告頁補印即可，LT274 與 LT274_Smart 同步修改。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "07973770",
+          "time": "16:17",
+          "message": "fix(bioinfo): 生資報告 API 加登入檢查，報告暫存檔移出網站目錄",
+          "body": "- BioInfoController 整支加 [Authorize]，比照 NIPTController\n- 匯入與重新下載改在系統暫存目錄產檔，每次請求各自一個資料夾，用完即刪\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        },
+        {
+          "hash": "5f4225bc",
+          "time": "14:51",
+          "message": "合併 MR !1812: fix(hdpickinfo): 報表列印改用目前網站路徑",
+          "body": "fix(hdpickinfo): 報表列印改用目前網站路徑\n\nSee merge request ucl/lis/lisweb!1812",
+          "category": "合併MR"
+        },
+        {
+          "hash": "1dffea7c",
+          "time": "14:39",
+          "message": "合併 MR !1811: feat(tpfilelist): 改用單一捲軸PDF預覽並保留搜尋與輸出",
+          "body": "feat(tpfilelist): 改用單一捲軸PDF預覽並保留搜尋與輸出\n\nSee merge request ucl/lis/lisweb!1811",
+          "category": "合併MR"
+        },
+        {
+          "hash": "70c61d4a",
+          "time": "11:35",
+          "message": "合併 MR !1810: fix/LT278新竹希望客戶單位的字可以放大",
+          "body": "fix/LT278新竹希望客戶單位的字可以放大\n\nSee merge request ucl/lis/lisweb!1810",
+          "category": "合併MR"
+        },
+        {
+          "hash": "15e5570c",
+          "time": "07:46",
+          "message": "docs(HCINI): 補 TaskLoader 每日自我關閉與卡死事件、排查方法",
+          "body": "- 更正 TaskLoader / ProcessWatcher 角色：ProcessWatcher 只看 TaskLoader PID，HC 程式由 TaskLoader 重啟\n- 新增第五節：自我關閉流程、卡死時 ProcessWatcher 救不了的原因、台中 10-01 與 12-20 兩次事件、taskloader!6 修正內容與尚未處理項目\n- 排查提示補 V$SQL 判死活、log 位置、未處理例外視窗的處理\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "name": "OrderInSql",
+      "commits": [
+        {
+          "hash": "eb41d43d",
+          "time": "19:10",
+          "message": "docs: FP 欄位對應 12/22 19:09 切換為讀資料表（DEPLOY_LOG 37）",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "fec18adf",
+          "time": "16:10",
+          "message": "docs(mapping): 補寫入值驗證結果",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "fb9f2551",
+          "time": "15:46",
+          "message": "合併 MR !513: docs: DEPLOY_LOG 36（!512 上線）",
+          "body": "docs: DEPLOY_LOG 36（!512 上線）\n\nSee merge request ucl/twowayconnection/orderinsql!513",
+          "category": "合併MR"
+        },
+        {
+          "hash": "20389c8b",
+          "time": "15:46",
+          "message": "docs: DEPLOY_LOG 36——!512 欄位對應表與維護頁上線（Source=File）",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "8d31109f",
+          "time": "15:39",
+          "message": "合併 MR !512: feat(mapping): FP 欄位對應改存資料表＋/mapping 維護頁",
+          "body": "feat(mapping): FP 欄位對應改存資料表＋/mapping 維護頁\n\nSee merge request ucl/twowayconnection/orderinsql!512",
+          "category": "合併MR"
+        },
+        {
+          "hash": "4c4e8867",
+          "time": "15:38",
+          "message": "feat(mapping): 維護頁改為看著真實檔案選欄位，改完自動試轉並標出差異",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "c7cd1b1a",
+          "time": "15:31",
+          "message": "feat(mapping): FP 23 家欄位對應改可存資料表，新增 /mapping 維護頁",
+          "body": "- OrderInSql_UnitMapping／OrderInSql_UnitMappingField 兩張表（tools/unit-mapping）\n- UnitMapping:Source=File（預設，行為不變）／Db；Db 讀不到時檔案留在 inbox，不退回設定檔\n- 存檔前必試轉：近 5 份檔新舊設定各解析一次，內容有變要勾選確認；版次防互蓋、MessLog 稽核\n- 驗證：506 份歸檔檔 File／Db 解析結果逐字相同（14 條線；另 9 條無歸檔檔）\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 7
+    },
+    {
+      "name": "dbLIS",
+      "commits": [
+        {
+          "hash": "0c5cbe39",
+          "time": "16:06",
+          "message": "docs: 12/22 下午查證、秉坤 server x86 本地版與 1.2.1.65 發版補登",
+          "body": "- docs/04 附錄 I9：6120252002 已按 P 補產；I10：批次標籤列印逾時\n- 部署手冊 §3：秉坤 server 的 x86 本地版位置與限制\n- deploy-log：補登秉坤兩站 12/18 的 1.2.1.65\n- TODO T-63：server 要不要改裝 Any CPU 版\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "6af1a101",
+          "time": "14:47",
+          "message": "docs: 12/08 改版前舊單沒進 TG 的查法、紀錄對照與對帳做法",
+          "body": "- docs/04 附錄 I9：6120252002 個案、各種紀錄能查什麼、缺口範圍、對帳三個方法\n- TODO T-62：請信言匯出方鼎文件清單，比對出要補的名單\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "f866a537",
+          "time": "10:49",
+          "message": "docs: 12/21 TG 檔查證結果，並連到 HCLAB_web 的特殊報告 PDF 流程文件",
+          "body": "- docs/04 附錄 I7：6122152159 等 LIS 端產檔成功、斷點在方鼎匯入\n- docs/04 附錄 I8：聯合代檢的特殊報告 PDF 由 HCLAB_web 產生，連到該 repo 文件與 !50\n- 特殊報告PDF資料庫日誌：補一句指向 I8\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "OfficialWebsites\\uclcloud",
+      "commits": [
+        {
+          "hash": "37bf37e9",
+          "time": "11:14",
+          "message": "合併 MR !54: fix: 移除免登入的會員除錯入口，除錯 API 不再上正式站",
+          "body": "fix: 移除免登入的會員除錯入口，除錯 API 不再上正式站\n\nSee merge request ucl/officialwebsites/cloudedleopard!54",
+          "category": "合併MR"
+        },
+        {
+          "hash": "b423ed3a",
+          "time": "11:12",
+          "message": "feat: 除錯用 API 只在本機與測試站建立路由",
+          "body": "- 新增 [DebugOnly] 標記：Development、Staging 以外的環境不建立路由，呼叫得到 404\n- 套用到 DebugController 與會員的 test/*、test-email、update-lab-cities；其中 test/recent-labs 原本沒有環境檢查\n- 測試會檢查正式環境沒有任何 debug、test 開頭的路由，漏標會讓部署前的測試失敗\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "功能開發"
+        },
+        {
+          "hash": "f54450ee",
+          "time": "11:05",
+          "message": "fix: 移除免登入的會員除錯入口與密碼搬移工具",
+          "body": "- 刪除 GET api/Member/debug/user/{loginId}：沒有登入檢查，會回傳會員身分證、手機與 Email\n- 刪除 api/admin/PasswordMigration（status、migrate-batch、verify）：沒有登入檢查，搬移用途已不需公開\n- 一併移除只測這些入口的單元測試\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "Cerberus",
+      "commits": [
+        {
+          "hash": "d84ebcf5",
+          "time": "08:08",
+          "message": "docs(手冊): 補停電／預先關機後一早多塊紅的處理",
+          "body": "12-21 晚預先關機，12-22 早上牆上同時紅：儀器佇列、HC010 台北（168.221 07:35 才通）、\n冒煙（上版驗證冒煙卡在 hcini 留下 29001/29010 殘單）、Chronos Data2Cloud、\nNHI 自費上傳該跑沒跑、Oracle 全備沒跑。逐塊列出原因與處理方式；\nNHI 補跑寫明 dry-run 步驟，以及正式跑要在 56.231 用排程帳號觸發\n（在個人電腦跑會寫錯 D 槽、複製 168.227 失敗卻照樣 OK）。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔"
+        },
+        {
+          "hash": "59e4a53b",
+          "time": "07:35",
+          "message": "合併 MR !95: docs(手冊): 移除 Defender 要重開才生效；連線上限先不調",
+          "body": "docs(手冊): 移除 Defender 要重開才生效；連線上限先不調\n\nSee merge request ucl/ops/cerberus!95",
+          "category": "合併MR"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "Management\\AuditIntegration",
+      "commits": [
+        {
+          "hash": "fd092ce6",
+          "time": "19:36",
+          "message": "調閱系統開發計畫書：納入起算日、還原、離線保管與核准人的決定",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "21ec0783",
+          "time": "19:36",
+          "message": "新增 27701 個資盤點（30 個系統、96 項風險）與調閱系統規劃草稿",
+          "body": "- iso27701/個資系統輪廓.md、系統盤點/ 17 份、盤點報告 PDF\n- 調閱系統：開發計畫書、個人資料清冊草稿與產生程式\n\n內含尚未修正的弱點，修正前先留在本機分支，不推上 GitLab。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "HIS\\sexbioorder",
+      "commits": [
+        {
+          "hash": "9e5a0f8c",
+          "time": "12:24",
+          "message": "修正合併清單背景刷新後新單未勾選",
+          "body": "- 背景回查重新載入畫面時，畫面上原本沒有的單維持預設勾選，避免匯出送檢清單漏單\n- 開著頁面期間已簽收的單比照搜尋時的規則取消勾選\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "LIS\\HCLAB_web",
+      "commits": [
+        {
+          "hash": "d2728e96",
+          "time": "10:48",
+          "message": "docs: 秉坤特殊報告 PDF 台北端產生流程與補傳機制評估",
+          "body": "整理 1021 秉坤的細菌報告與特殊報告在 HCLAB_web 怎麼產檔、\n失敗時現在怎麼處理、還不知道的環節，以及補傳機制的建議做法。\n只新增文件，沒有改程式。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "OnlineReport\\FalconCopy",
+      "commits": [
+        {
+          "hash": "fef079af",
+          "time": "12:42",
+          "message": "補齊 PAT_RESULTH 整單同步文件：同單多筆、刪項標記、批次順序",
+          "body": "機制說明與架構說明停在 2026-08-24 修正（MR !5）之前，仍寫「寫入所有 TRX_NUM 的明細」。\n本次只改文件，程式未變：\n\n- 新增「同單多筆與刪項的處理規則」：明細三層取最新、DELETE 不寫入、\n  刪除再新增的結果、範例\n- 記下未實測的前提（LIS 每筆 TRX 帶完整明細）與已知邊界\n- 偵測條件補上 ROWNUM 先於 ORDER BY、空白 ORDER_NO 略過不標記\n- 架構說明的 RESULTD 流程改成現行的整單刪除與跨群組去重\n- sync-architecture skill 補摘要與連結\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "name": "OnlineReport\\report-archive",
+      "commits": [
+        {
+          "hash": "0db96a3a",
+          "time": "19:36",
+          "message": "docs: 封存還原與離線保管設計、核准人名單（2026-12-22 決定）",
+          "body": "7 年自最後修改日起算；封存後要能還原；2010 年以前的報告加密離線保管。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "side_projects": [
+    {
+      "name": "xiangqi-coach",
+      "commits": [
+        {
+          "hash": "0d87b529",
+          "time": "10:55",
+          "message": "想走的棋會送將時，教練說明原因",
+          "body": "- 點到棋子走得到、但走了會讓自己被將軍的位置時，說明是被哪顆子將、為什麼不能走\n- 選的子保留，可以直接改走別處\n- 新增送將說明的測試\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "e03c8a95",
+          "time": "10:47",
+          "message": "電腦不走長將的重複著法，被將的一方躲回原位不判負",
+          "body": "- 電腦只要還有別步可走，就不走會造成長將的重複著法，即使別步會輸\n- 只有長將的一方自己走回重複局面才判負；被將的一方造成第三次出現時棋繼續下\n- 新增測試：別步都會被將死時電腦也不走長將\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        },
+        {
+          "hash": "cda947e3",
+          "time": "10:38",
+          "message": "長將判負，覆盤可從任一步接著下",
+          "body": "- 同一局面出現三次時，循環裡每一步都在將軍的一方判負；原本一律算和棋\n- 電腦選棋時避開長將；玩家長將在第一次重複時先提醒\n- 覆盤頁新增「從這裡接著下」，回到對弈從該局面繼續，下完另存一盤\n- 新增長將判定的測試\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "name": "work-progress",
+      "commits": [
+        {
+          "hash": "5d4e9fa3",
+          "time": "07:34",
+          "message": "docs: 更新彙整資料 2026-12-22",
+          "body": "🤖 自動生成於 2026-12-22 07:34",
+          "category": "文檔"
+        },
+        {
+          "hash": "9a948589",
+          "time": "07:34",
+          "message": "docs: 每日工作紀錄 2026-12-21 (29 commits)",
+          "body": "🤖 自動生成於 2026-12-22 07:34",
+          "category": "文檔"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "name": "RiskPrediction-3H",
+      "commits": [
+        {
+          "hash": "0b64c0bd",
+          "time": "15:40",
+          "message": "feat(sci): 騰入 12/18 手稿 18 處與 12/19 照片 9 處，出第 1–4 章電子檔與外部資料集說明",
+          "body": "教授 12/19–12/21 語音逐字稿四份；12/21、12/22 兩封信已寄出。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "功能開發"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "summary": {
+    "workCommits": 45,
+    "sideCommits": 6,
+    "totalCommits": 51
+  }
+}
