@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-22",
-    "days": 597,
-    "weeks": 85.3
+    "end": "2026-12-23",
+    "days": 598,
+    "weeks": 85.4
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8523,
-    "projectCount": 119,
+    "totalCommits": 8559,
+    "projectCount": 120,
     "dailyAverage": 14.3
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1686,
+      "totalCommits": 1690,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13503,13 +13503,45 @@
           "body": "- 更正 TaskLoader / ProcessWatcher 角色：ProcessWatcher 只看 TaskLoader PID，HC 程式由 TaskLoader 重啟\n- 新增第五節：自我關閉流程、卡死時 ProcessWatcher 救不了的原因、台中 10-01 與 12-20 兩次事件、taskloader!6 修正內容與尚未處理項目\n- 排查提示補 V$SQL 判死活、log 位置、未處理例外視窗的處理\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "751dd999",
+          "date": "2026-12-23",
+          "message": "docs(外部服務): 納入 docs 站 84 天網站紀錄的盤點結果",
+          "body": "補上其他未登入的程式呼叫(合併 PDF、出勤查詢、業績寫入、寄信、\n耗材與跑單、檢驗項目匯出)、登入使用者分類與待確認事項。\n統計期間 2026-10-01~12-23。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "97ddfa8c",
+          "date": "2026-12-23",
+          "message": "feat(功能選單): 關聯系統外部連結改由系統參數設定，新增展望大一統選單腳本",
+          "body": "- Menu / FunctionMenu：關聯系統(80xx)底下的節點，若系統參數有「<PN_PGID>_MENU_URL」\n  就當外部網站另開分頁；之後加外部連結只要寫 DB，不用再改程式\n- 另設「<PN_PGID>_MENU_FOLLOW_SUBNET」= Y 時，網址前三段跟著使用者開 LISWeb 的網段，\n  分部當地與台北經 VPN 都連得到\n- SchemaModify：展望大一統選單腳本（六站各自網址；台北多掛戰情室）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "f0b78d4f",
+          "date": "2026-12-23",
+          "message": "合併 MR !1817: feat: 泛用化 JWT API 授權",
+          "body": "feat: 泛用化 JWT API 授權\n\nSee merge request ucl/lis/lisweb!1817",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "5a4fa7e5",
+          "date": "2026-12-23",
+          "message": "fix(LT274): 單獨開立的 Gram Stain 等細菌項目待檢時顯示「待檢中」",
+          "body": "未審核的細菌單項會整筆略過，單子只開這一項時報告整張空白。\n單獨開立且 showPending=N 時改為保留，SP 已把值換成「待檢中」，不會印出未審核結果。\n培養底下的子項目與 showPending=Y 維持原本的排除。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 774,
+      "totalCommits": 788,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -19702,13 +19734,125 @@
           "body": "",
           "category": "其他",
           "tags": []
+        },
+        {
+          "hash": "31b33fde",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23（VisionReportHub 翔評規格調整）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "4de94e7a",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e31b5297",
+          "date": "2026-12-23",
+          "message": "memory(uclcloud-app): RCV 跟陳主任確認三件事",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1e679747",
+          "date": "2026-12-23",
+          "message": "memory(uclcloud-app): RCV 負責人是陳主任",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7ce3eb06",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23（台中 16:15 驗證第一天）",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "de1182ef",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f59ff29b",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23（高雄分單平行站現況、操作手冊已 merge）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "326aa08f",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "aa762105",
+          "date": "2026-12-23",
+          "message": "memory: OrderInSql 收 session 未結事項",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "73ff2851",
+          "date": "2026-12-23",
+          "message": "memory: OrderInSql FP 首批核對通過",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "24deadaf",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23（台中 Listener）",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a8d9f509",
+          "date": "2026-12-23",
+          "message": "chore: memory 更新 2026-12-23",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "967e5f4a",
+          "date": "2026-12-23",
+          "message": "chore: memory 更新 2026-12-23",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a4d1cf1e",
+          "date": "2026-12-23",
+          "message": "chore: session 收尾備份 2026-12-23",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": "OrderInSql",
-      "totalCommits": 615,
+      "totalCommits": 617,
       "commits": [
         {
           "hash": "13ace8da",
@@ -24629,6 +24773,22 @@
           "body": "- OrderInSql_UnitMapping／OrderInSql_UnitMappingField 兩張表（tools/unit-mapping）\n- UnitMapping:Source=File（預設，行為不變）／Db；Db 讀不到時檔案留在 inbox，不退回設定檔\n- 存檔前必試轉：近 5 份檔新舊設定各解析一次，內容有變要勾選確認；版次防互蓋、MessLog 稽核\n- 驗證：506 份歸檔檔 File／Db 解析結果逐字相同（14 條線；另 9 條無歸檔檔）\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "7ac04aa1",
+          "date": "2026-12-23",
+          "message": "合併 MR !515: docs: FP 切 Db 後首批核對通過（12/23）",
+          "body": "docs: FP 切 Db 後首批核對通過（12/23）\n\nSee merge request ucl/twowayconnection/orderinsql!515",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "2e94cfc4",
+          "date": "2026-12-23",
+          "message": "docs: FP 切 Db 後首批核對通過（DEPLOY_LOG 37）",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
@@ -26450,7 +26610,7 @@
     },
     {
       "name": "OfficialWebsites\\uclcloud-app",
-      "totalCommits": 181,
+      "totalCommits": 182,
       "commits": [
         {
           "hash": "8d8e4a75",
@@ -27899,6 +28059,14 @@
           "body": "用台北 LIS 兩年資料重算 C檢RCV.xlsx 的 59 項，對照檔案的兩組文獻值。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "70b5d68e",
+          "date": "2026-12-23",
+          "message": "docs: 跟陳主任確認 RCV 的三件事",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
@@ -29344,7 +29512,7 @@
     },
     {
       "name": "TwowayConnection\\分單系統",
-      "totalCommits": 153,
+      "totalCommits": 156,
       "commits": [
         {
           "hash": "d9c88e57",
@@ -30569,13 +30737,37 @@
           "body": "- 台中 33.228 由 9.29 升到 11.24（2026-12-07），DB 前置三項已跑\n- 高雄盤點：139.228 /WebOrder 仍是 1.1 舊版，DLL 與台中舊版同一顆\n- 高雄 DB 前置、Oracle FenDanKH*、D:\\WebOrder3 新版已放好，尚未掛 IIS\n- 新增 deploy/Deploy-FenDanBranch.ps1：推單一分部站台、不動線上 Web.config\n- 新增 alter_ADD_TEST_ITEM_delete_item.sql、kh_sys_parameter_fendan.sql、Web.KH-WebOrder3.config\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
+        },
+        {
+          "hash": "be94d357",
+          "date": "2026-12-23",
+          "message": "docs(高雄): 補切換當天觀察（現場已在新版轉入、無錯誤；session 未斷、異動人仍為 UCL）與待補驗項目",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e1b7564e",
+          "date": "2026-12-23",
+          "message": "fix(取消分單): 已轉入 LIS 的醫令不可直接取消分單（v12.24）",
+          "body": "2026-12-23 現場對已轉入的單誤按「取消分單」，分單這邊退成 5 碼、未轉入，\nLIS 那張單還在。取消分單只改分單庫、不通知 LIS，以前程式沒有把關。\n\n- 取消分單跳過 TO_ORA=1 的醫令；全部已轉入時不動並提示先取消轉入\n- 已轉入與未轉入混合時只清未轉入的，訊息告知已轉入筆數（比照刪除分單）\n- 新增 tests/smoke/cancel-distribute-guard.spec.js（台中測試庫 4/4 通過）\n- 操作手冊、版本更新記錄、頁首版號同步更新\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b3e4684c",
+          "date": "2026-12-23",
+          "message": "docs(高雄): 2026-12-23 切換到 11.24 的紀錄（標籤機設定比對、切換經過、待補驗項目）",
+          "body": "- 各分部發佈狀況：總表高雄列、SysMenu 與換版步驟狀態、登入說明更正（不需 ?sso=tp）、新增切換紀錄\n- 設定範本 Web.KH-WebOrder3.config 的 SsoSys 同步成線上值 FenDanKH\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": "TwowayConnection\\VisionReportHub",
-      "totalCommits": 140,
+      "totalCommits": 144,
       "commits": [
         {
           "hash": "1b84b11b",
@@ -31695,6 +31887,38 @@
           "message": "fix(jianye): 桃園健曄上線 — 選用 repository 缺漏時 adapter 仍可解析、體檢查詢失敗不擋傳輸",
           "body": "桃園新增玥河診所（12086 門診 / 12087 洗腎）走健曄回傳時踩到兩個問題：\n\n1. 桃園沒覆寫 DbOnlineReservation 連線，沿用台北 56.191 而連不上，\n   GetVitalsAsync 丟例外讓整張報告 Failed（每張卡 37 秒）。\n   → 體檢數值查詢失敗改記 warning 並走既有 fallback。\n\n2. 想用 \"DbOnlineReservation\": \"TODO\" 跳過查詢，結果內建 DI 不把 nullable\n   建構參數當選用，IOnlineOrderRepository 沒註冊時 IEnumerable<IHisAdapter>\n   整個解析失敗，所有廠商停擺。\n   → Edah / JianYe / IISI / Alis 改用 factory 註冊，缺的相依傳 null。\n\n另附桃園健曄 seed 腳本與部署文件。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "7a92b442",
+          "date": "2026-12-23",
+          "message": "合併 MR !26: docs: 記錄 2026-12-21 2424 測試誤送健曄事件",
+          "body": "docs: 記錄 2026-12-21 2424 測試誤送健曄事件\n\nSee merge request ucl/twowayconnection/visionreporthub!26",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "6e5779b5",
+          "date": "2026-12-23",
+          "message": "docs: 記錄 2026-12-21 2424 測試誤送健曄事件與新廠商測試注意事項",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8a4b4a24",
+          "date": "2026-12-23",
+          "message": "docs: 台北 2026-12-23 部署與資拓診所雲上線狀態",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1614ea70",
+          "date": "2026-12-23",
+          "message": "feat(iisicloud): 新增資拓診所雲 adapter（2424 翰霖）",
+          "body": "資拓診所雲照聯合的健曄規格實作，只有網址不同；掛在健曄底下改 URLREST\n會 404，因為健曄的登入與上傳路徑是固定的。\n\n- IISICloudAdapter 繼承 JianYeAdapter，網址由 Config 的 LoginUrl / UploadUrl 指定\n- 送 nlow / nhigh；anamnesis_no 依資拓版規格送民國生日\n- LoginUrl / UploadUrl 必須成對，缺一個就是設定錯誤，不退回其他預設網址\n- 健曄的輸出不變\n\nTickit CHG202612230010\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
           "tags": []
         }
       ],
@@ -33828,7 +34052,7 @@
     },
     {
       "name": "Management\\AuditIntegration",
-      "totalCommits": 123,
+      "totalCommits": 127,
       "commits": [
         {
           "hash": "a46fcee3",
@@ -34812,6 +35036,38 @@
           "message": "新增 27701 個資盤點（30 個系統、96 項風險）與調閱系統規劃草稿",
           "body": "- iso27701/個資系統輪廓.md、系統盤點/ 17 份、盤點報告 PDF\n- 調閱系統：開發計畫書、個人資料清冊草稿與產生程式\n\n內含尚未修正的弱點，修正前先留在本機分支，不推上 GitLab。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "96fbe10d",
+          "date": "2026-12-23",
+          "message": "新增 docs 對外站關閉評估，風險清單加 R97",
+          "body": "- 統計 docs 站 84 天的網站紀錄：29 個帳號在用，另有免登入的程式呼叫\n- 結論：不能直接關，分批搬走後再關；外網人數要 WAF 紀錄才統計得出來\n- 輪廓新增 R97（對外站免登入的程式呼叫），R76 補關閉評估的指向\n- README 補上個資盤點相關文件\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "cbbe53a5",
+          "date": "2026-12-23",
+          "message": "合併 MR !88: 27701 個資盤點（台北 30 項系統、96 項風險）與調閱系統規劃草稿",
+          "body": "27701 個資盤點（台北 30 項系統、96 項風險）與調閱系統規劃草稿\n\nSee merge request ucl/management/audit-integration!88",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "3470c3e7",
+          "date": "2026-12-23",
+          "message": "更新內稽 TODO（12/19 歸檔）與文件位置索引（ISMS 清冊、訓練驗證位置）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e1019467",
+          "date": "2026-12-23",
+          "message": "財務庫存盤點：個資清冊只列財務，R56、R57 標為非個資風險",
+          "body": "- 11_財務庫存：新增「哪些算個資、清冊怎麼列」，庫存不列個資清冊；\n  風險表加性質欄；補鉅茂使用者帳號\n- 個資系統輪廓：第 21 項改為只算財務；風險分類加「非個資風險」一類\n- 資通系統清冊 2026-11 版只有「財務系統」一列，待確認是否涵蓋庫存\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
           "tags": []
         }
       ],
@@ -43365,7 +43621,7 @@
     },
     {
       "name": "Management\\MonthlyTraining",
-      "totalCommits": 7,
+      "totalCommits": 8,
       "commits": [
         {
           "hash": "a2172242",
@@ -43420,6 +43676,14 @@
           "date": "2026-10-14",
           "message": "初始化：每月教育訓練專案，整理歷屆紀錄與 2027-02 選題",
           "body": "- docs/訓練制度與交付格式.md：交付物、題目格式、歸檔、新人考核、ISO 對應\n- docs/歷屆主題.md：1～86 場分類清單與撞題觀察\n- sessions/87_2027-02_Joe/選題.md：六個候選主題與時程\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "725f984b",
+          "date": "2026-12-23",
+          "message": "86 場：改為 2027-01-07，補上各主題後續並調整考題",
+          "body": "- 場次由 87／2027-02 改為 86／2027-01-07，資料夾同步改名\n- 建議彙整、講稿補上各主題「後來怎麼了」與出處\n- 考題改寫第 1～5、8、9 題，答案卷縮回兩頁\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
@@ -44197,8 +44461,23 @@
       "type": "work"
     },
     {
+      "name": "LIS\\Delivery",
+      "totalCommits": 1,
+      "commits": [
+        {
+          "hash": "62fdccce",
+          "date": "2026-12-23",
+          "message": "feat: 匯入 Delivery 拍照上傳平台原始碼",
+          "body": "2020 年建立的早期站台（收檢員上傳顧客檢驗單），原始碼原本只在本機、沒有版控。\n以本機原始碼為底，Views/Home/Index.cshtml 取線上站台 2023-07-13 的版本。\n\n與線上版的差異：\n- 登入帳密從程式移到 Web.Secrets.config（不進版控）\n- 移除沒在用的 HCLAB 連線字串\n- 補 README（運作方式、部署注意事項、已知問題）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "work-progress",
-      "totalCommits": 916,
+      "totalCommits": 918,
       "commits": [
         {
           "hash": "4bdff543",
@@ -51525,6 +51804,22 @@
           "date": "2026-12-22",
           "message": "docs: 每日工作紀錄 2026-12-21 (29 commits)",
           "body": "🤖 自動生成於 2026-12-22 07:34",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e64018ba",
+          "date": "2026-12-23",
+          "message": "docs: 更新彙整資料 2026-12-23",
+          "body": "🤖 自動生成於 2026-12-23 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "4bbf2aba",
+          "date": "2026-12-23",
+          "message": "docs: 每日工作紀錄 2026-12-22 (51 commits)",
+          "body": "🤖 自動生成於 2026-12-23 07:05",
           "category": "文檔",
           "tags": []
         }
