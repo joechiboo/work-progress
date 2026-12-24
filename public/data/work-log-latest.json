@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-23",
-    "days": 598,
-    "weeks": 85.4
+    "end": "2026-12-24",
+    "days": 599,
+    "weeks": 85.6
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8559,
-    "projectCount": 120,
-    "dailyAverage": 14.3
+    "totalCommits": 8640,
+    "projectCount": 121,
+    "dailyAverage": 14.4
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1690,
+      "totalCommits": 1693,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13535,13 +13535,37 @@
           "body": "未審核的細菌單項會整筆略過，單子只開這一項時報告整張空白。\n單獨開立且 showPending=N 時改為保留，SP 已把值換成「待檢中」，不會印出未審核結果。\n培養底下的子項目與 showPending=Y 維持原本的排除。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "錯誤修正",
           "tags": []
+        },
+        {
+          "hash": "f3e322a2",
+          "date": "2026-12-24",
+          "message": "docs(報告封存): 文件搬到 report-archive，本資料夾縮成一頁入口",
+          "body": "設計與評估文件已全部搬到 ucl/onlinereport/report-archive（那邊是正本），\n這裡只留入口與 LISWeb 要改的部分，避免兩邊各改各的。\n\n- 刪除五份已搬走的設計文件與討論稿（report-archive 的版本較新，逐份比對過沒有獨有內容）\n- README 改成入口頁：文件位置、LISWeb 要改的五個項目與出處\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "e4e29506",
+          "date": "2026-12-24",
+          "message": "fix(BT403): 客戶編號多選的版面與 Enter 選取",
+          "body": "實際在瀏覽器操作後修正:\n- 切換改成「客戶編號」標籤下方的連結 (原本放右邊的按鈕會把迄號輸入框擠到下一行)\n- 多選下拉按 Enter 會被全站 Enter 跳欄搶走、沒選到就跳到下一欄 → 在下拉內擋住\n- 多選下拉寬度 500px 超出外框 → 400px\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "02b96868",
+          "date": "2026-12-24",
+          "message": "feat(BT403): 客戶編號可多選、匯出可依單位分工作表並加總表(人次)",
+          "body": "新竹需求(苗栗衛生所帳單): 一家衛生所有好幾個不連號的客戶編號, 帳單要一個 Excel、\n每個編號一頁, 最前面一張總表列人次。\n\n- 客戶編號新增「多選」模式(按鈕切換區間/多選), 顯示/列印/匯出/列印記錄都認;\n  後端沿用 BT404 的 unitcodes 參數, 有值時取代起訖區間\n- 欄位設定新增「依單位分工作表」「加一張總表」(只影響匯出 Excel, 記在個人瀏覽器);\n  總表每單位一列: 人次(單號數)、項目數、金額; 一次最多 50 個單位\n- 修正: 勾健保點數時明細被重組、漏帶檢體標示/出帳人員/付款模式/帳務備註/單價小數位數,\n  造成檢體標示欄空白、單位層級篩選查無資料; 改為把點數填回原資料列\n- 修正: 畫面清單的健保點數、檢體標示欄沒有把值傳到前端\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 788,
+      "totalCommits": 817,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -19844,6 +19868,238 @@
           "date": "2026-12-23",
           "message": "chore: session 收尾備份 2026-12-23",
           "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a49eec4a",
+          "date": "2026-12-24",
+          "message": "basketball-highlights：補 camera 手動鏡頭與「現場段要看得到球進框」的驗收",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "916b67d5",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24（FalconCopy 寫入路徑比對手法）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "fca84ebf",
+          "date": "2026-12-24",
+          "message": "tickit/WAF：留言含 SQL 動詞緊接表名會被擋，改中文敘述重送（工單 634 實測）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "540fa4e9",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7cb63dcb",
+          "date": "2026-12-24",
+          "message": "memory(uclcloud-app): RCV 後端留到 12-28 合併",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "12c07702",
+          "date": "2026-12-24",
+          "message": "memory(uclcloud-app): RCV 後端 MR 已開",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "020f9fd4",
+          "date": "2026-12-24",
+          "message": "memory(uclcloud-app): RCV 定案 43 項 C 檢項目",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "92868e74",
+          "date": "2026-12-24",
+          "message": "memory: Delivery MR !4 已合併",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "4cf69d2d",
+          "date": "2026-12-24",
+          "message": "memory: Delivery 新版已換上正式機",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "9b34859b",
+          "date": "2026-12-24",
+          "message": "docs: clientfile WAF 單一請求上限 13 MB",
+          "body": "",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f70816ec",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24（OrderInSql JwtAuthorize 驗證）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8550fbf3",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24（report-archive 分支已刪）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7839d2a7",
+          "date": "2026-12-24",
+          "message": "chore: Delivery 重寫 MR !4 待驗收",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "6d24317d",
+          "date": "2026-12-24",
+          "message": "chore: Delivery 搬檔接通、地獄犬新頭、WAF 1MB 誤判更正、看門狗操作要點",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "52e6c80b",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e66eefd0",
+          "date": "2026-12-24",
+          "message": "chore: Delivery 搬 DMZ 的 memory 與 WAF 筆記 2026-12-24",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3b286853",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24（TaskLoader 共用快取 review、sexbioorder!162）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "840d14fd",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24（Data2Cloud 補跑做法）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "89fc40c2",
+          "date": "2026-12-24",
+          "message": "chore: memory 補 12-24 nginx TLS 事件",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "bc59285d",
+          "date": "2026-12-24",
+          "message": "memory(cerberus): !101 已合併，12-28 一起佈",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "9e68cb34",
+          "date": "2026-12-24",
+          "message": "memory(cerberus): HC 程式頭高雄假綠燈修正",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "562f886e",
+          "date": "2026-12-24",
+          "message": "memory(cerberus): !97 已合併，12-28 佈署",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "bb08b3d7",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "48bacbdf",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7892c1a5",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "feeb0b5d",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "bd0d4971",
+          "date": "2026-12-24",
+          "message": "chore: 高雄分單待辦補記 2026-12-24",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3b6338e3",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24（工單 631 送驗收）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "77cbd86f",
+          "date": "2026-12-24",
+          "message": "chore: session 收尾備份 2026-12-24",
+          "body": "",
           "category": "其他",
           "tags": []
         }
@@ -26610,7 +26866,7 @@
     },
     {
       "name": "OfficialWebsites\\uclcloud-app",
-      "totalCommits": 182,
+      "totalCommits": 185,
       "commits": [
         {
           "hash": "8d8e4a75",
@@ -28067,6 +28323,30 @@
           "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "225a3417",
+          "date": "2026-12-24",
+          "message": "docs: 同意書改合約格式、拿掉附表，補已開通送檢代碼清查",
+          "body": "- 版面：同意書與給主任的待確認事項拆成兩份各一頁，加公司表單頁首頁尾；\n  開頭、條文凸排、簽署區照現行合約的寫法\n- 甲方不印「醫事檢驗所」，簽署單位不限檢驗所\n- 拿掉附表與乙方填寫欄，送檢代碼與開通日期改記在已簽署清單\n- 條文：第一條改寫、第二條加居留證號並拿掉上傳頻率\n- 待主任確認事項增為 9 項（多個代碼是否一律全開）\n- 2026-12-24 清查六個分部已開通 325 個送檢代碼，外部約 312 個\n- 線上關閉先不做，等有撤回需求再設計\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "7b9b1c5e",
+          "date": "2026-12-24",
+          "message": "docs: RCV 後端實作與 MR 狀態",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "7729e599",
+          "date": "2026-12-24",
+          "message": "docs: RCV 定案，用陳主任檔案的 43 項 C 檢項目",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
@@ -29512,7 +29792,7 @@
     },
     {
       "name": "TwowayConnection\\分單系統",
-      "totalCommits": 156,
+      "totalCommits": 158,
       "commits": [
         {
           "hash": "d9c88e57",
@@ -30761,13 +31041,29 @@
           "body": "- 各分部發佈狀況：總表高雄列、SysMenu 與換版步驟狀態、登入說明更正（不需 ?sso=tp）、新增切換紀錄\n- 設定範本 Web.KH-WebOrder3.config 的 SsoSys 同步成線上值 FenDanKH\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "e8b7ac59",
+          "date": "2026-12-24",
+          "message": "docs(高雄): 補齊切換後待辦（0510 整批刪除確認、異動人帳號、ADD_TEST_ITEM 資料問題、台中對帳）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "036db6f4",
+          "date": "2026-12-24",
+          "message": "合併 MR !41: fix(取消分單): 已轉入 LIS 的醫令不可直接取消分單（v12.24）",
+          "body": "fix(取消分單): 已轉入 LIS 的醫令不可直接取消分單（v12.24）\n\nSee merge request ucl/twowayconnection/uclweborder!41",
+          "category": "合併MR",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": "TwowayConnection\\VisionReportHub",
-      "totalCommits": 144,
+      "totalCommits": 146,
       "commits": [
         {
           "hash": "1b84b11b",
@@ -31920,13 +32216,29 @@
           "body": "資拓診所雲照聯合的健曄規格實作，只有網址不同；掛在健曄底下改 URLREST\n會 404，因為健曄的登入與上傳路徑是固定的。\n\n- IISICloudAdapter 繼承 JianYeAdapter，網址由 Config 的 LoginUrl / UploadUrl 指定\n- 送 nlow / nhigh；anamnesis_no 依資拓版規格送民國生日\n- LoginUrl / UploadUrl 必須成對，缺一個就是設定錯誤，不退回其他預設網址\n- 健曄的輸出不變\n\nTickit CHG202612230010\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "3187955e",
+          "date": "2026-12-24",
+          "message": "docs: 台北 2026-12-24 Api 部署（MR !27 廠商模組維護開關）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8768bae8",
+          "date": "2026-12-24",
+          "message": "feat: 管理頁新增廠商模組維護開關",
+          "body": "廠商端掛掉時（凌醫近期兩次），可從「單位管理」分頁把整個模組關掉，\n不必下 SQL。\n\n- POST /api/admin/vendors/{id}/enabled：指定狀態而非切換，避免連按兩下又打開\n- GET /api/admin/vendors 多回 ActiveSiteCount、UpdatedAt\n- 管理頁新增「模組維護開關」表，關閉中的排最上面並標紅\n\nWorker 每輪重查 HisVendors.IsEnabled，下一輪即生效、不用重啟；\n重新開啟後 PreDay（7 天）窗口內的報告會自動補送。沒有改資料表。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": "Cerberus",
-      "totalCommits": 134,
+      "totalCommits": 141,
       "commits": [
         {
           "hash": "1f4dc257",
@@ -32999,6 +33311,62 @@
           "body": "docs(手冊): 移除 Defender 要重開才生效；連線上限先不調\n\nSee merge request ucl/ops/cerberus!95",
           "category": "合併MR",
           "tags": []
+        },
+        {
+          "hash": "79516fcb",
+          "date": "2026-12-24",
+          "message": "feat(頭): 新增「拍照上傳搬檔」，看 DMZ 的顧客檢驗單有沒有被搬回內網",
+          "body": "拍照上傳平台 12-24 搬到 DMZ 156.224，檔案由 168.221 上的看門狗（FileWatchDog）\n搬回 \\\\192.168.168.20\\顧客檢驗單存放區。搬檔停了不會有人知道，所以守 DMZ 那個\n平常應該是空的資料夾：15 分沒搬走就叫。\n\n正式機已於 11:32 只加這一顆頭（main 上的 HC 程式頭要等 12-28 連程式一起佈）。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "851df790",
+          "date": "2026-12-24",
+          "message": "docs(手冊): 補 12-24 公衛 API 連不上（前端 nginx 只收 TLS 1.3）",
+          "body": "- 訊息「TLS alert: ProtocolVersion」的判讀：瀏覽器正常、只會講 TLS 1.2 的程式全斷\n- 原因：156.9 沒有指定 default_server，檔名排第一的站台設定決定整個 443 的 TLS 版本\n- 確認方法、處理步驟、12-24 的處理紀錄與備份位置\n- 還沒根治的三件事\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "6f755255",
+          "date": "2026-12-24",
+          "message": "fix(頭): HC 程式改數舊版程式有幾支，少一支也抓得到",
+          "body": "12-24 高雄 HC010 到 07:49 才起來，但「HC程式@高雄」07:41 顯示 2／2 支在跑：\n舊版 Forms 程式沒有程式名稱，原本只看「有沒有無名連線」，少一支看不出來。\n\n- 改數連線數，應有支數照各站 TaskLoader.ini（高雄 5、嘉義 2；新竹 2 為觀察值）\n- 舊版少一支時查不到從何時開始少，DbFreshness 因此支援 AgeFromFirstSeen：\n  連續少滿 15 分才叫，TaskLoader 自動重開卡住程式的那幾分鐘不會誤報\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "e7e6805d",
+          "date": "2026-12-24",
+          "message": "docs(手冊): 補 12-23 桃園 Defender 卡住與 12-24 四分部重開後 HC 沒起來",
+          "body": "- 事件紀錄檔複製回本機讀的查法（免 RDP）、用 Oracle 登入稽核事件量卡住區間\n- 12-23 桃園：沒有更新事件也會卡，判斷依據改看 3002\n- 12-24 重開後桃園、新竹、嘉義、高雄 HC 程式晚一小時才起來，冒煙四站掛\n- 高雄用舊版 TaskLoader，V$SESSION 看不到 HC010，改讀 hcini\\log\n- 各站 Defender 移除狀況更新到 12-24\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "bf20fa59",
+          "date": "2026-12-24",
+          "message": "docs(佈署): 補 12-24 報告回傳不算已停用那一家的佈署紀錄",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "692e7801",
+          "date": "2026-12-24",
+          "message": "fix(報告回傳): 已停用的院所／對應／廠商不算失敗",
+          "body": "報告回傳六站的 BacklogSql 算失敗時，只算 Sites、SiteHisMapping、HisVendors\n三層 IsEnabled 都是 1 的（跟 VisionReportHub Worker 送不送的條件一致）。\n\n起因：2026-12-24 凌醫主機又連不到，把凌醫停用後磚還是掛著，\n因為舊 SQL 不看啟用狀態，要等最後一筆失敗滿 24 小時才收隊。\n\n驗證：本機 --check 六站。台北舊 SQL「凌醫 107 筆（全是連不到對方主機）」，\n新 SQL「佇列已清空」；其他五站前後都是佇列已清空。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "1a406791",
+          "date": "2026-12-24",
+          "message": "feat(頭): 新增「HC 程式」六站，看該跑的程式有沒有在跑",
+          "body": "12-24 四分部 06:30 重開機後，嘉義、桃園、新竹的 HC 程式沒起來，停了一個多小時。\nHC010 那六顆只看積壓，沒有新單就一直是綠的，所以牆沒叫。\n\n- 用 DbFreshness：每支程式取「V$SESSION 有連線＝現在，否則 V$SQL 最後執行，\n  再否則資料庫啟動時間」，最舊的那支超過 15 分就叫，內文列出沒看到哪幾支\n- DbFreshness 契約加選填第五欄：牆上的短字（「5／5 支在跑」）\n- 手冊補處理步驟：重開機後要有人登入 Windows 才會啟動\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
         }
       ],
       "type": "work"
@@ -34052,7 +34420,7 @@
     },
     {
       "name": "Management\\AuditIntegration",
-      "totalCommits": 127,
+      "totalCommits": 128,
       "commits": [
         {
           "hash": "a46fcee3",
@@ -35067,6 +35435,14 @@
           "date": "2026-12-23",
           "message": "財務庫存盤點：個資清冊只列財務，R56、R57 標為非個資風險",
           "body": "- 11_財務庫存：新增「哪些算個資、清冊怎麼列」，庫存不列個資清冊；\n  風險表加性質欄；補鉅茂使用者帳號\n- 個資系統輪廓：第 21 項改為只算財務；風險分類加「非個資風險」一類\n- 資通系統清冊 2026-11 版只有「財務系統」一列，待確認是否涵蓋庫存\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "8f75a915",
+          "date": "2026-12-24",
+          "message": "調閱系統開發計畫書定型，盤點補上待確認清單",
+          "body": "- 計畫書：填入金鑰保管人與資安負責人、加註大安聯合資訊室、\n  拿掉舊報告離線保管（只留在設計文件）、表格不跨頁\n- 05_調閱系統：24 處待確認由誰決定、超過 7 年報告的處理、個資清冊存放位置\n- 個資系統輪廓：註明 TAF 6 年查無出處\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
@@ -37479,6 +37855,717 @@
       "type": "work"
     },
     {
+      "name": "OnlineReport\\FalconCopy",
+      "totalCommits": 88,
+      "commits": [
+        {
+          "hash": "cb69b2f6",
+          "date": "2025-09-10",
+          "message": "更新 Claude Code 權限設定",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "da69e068",
+          "date": "2025-09-10",
+          "message": "完成 FalconCopy 重構專案 - 高效能資料同步系統",
+          "body": "## 主要功能",
+          "category": "重構",
+          "tags": []
+        },
+        {
+          "hash": "2109de9e",
+          "date": "2025-09-11",
+          "message": "完成 FalconCopy 資料同步系統修正與優化",
+          "body": "## 主要修正",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "d590936b",
+          "date": "2025-09-30",
+          "message": "修正 PAT_RESULTD 同步邏輯 - 新增關聯欄位支援",
+          "body": "## 變更內容",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "10641f08",
+          "date": "2025-10-01",
+          "message": "新增 Claude Code 語音提示設定說明文件",
+          "body": "新增內容：",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "21919706",
+          "date": "2025-10-01",
+          "message": "新增髒資料檢查方法到手動重新同步指南",
+          "body": "新增內容：",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "0fd35514",
+          "date": "2025-10-01",
+          "message": "修正 PAT_RESULTD 同步邏輯 - 只保留最新 TRX_NUM",
+          "body": "問題：",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "f5dc3708",
+          "date": "2025-10-01",
+          "message": "新增 PAT_RESULTD 的 reported_dt 欄位支援",
+          "body": "- 新增 Models/PatientModels.cs: PRD_REPORTED_DT 屬性",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "cc08c9fb",
+          "date": "2025-10-02",
+          "message": "新增同步診斷工具和輔助腳本",
+          "body": "- 新增 CheckSyncStatus.cs - 訂單同步狀態診斷工具",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "79687a1b",
+          "date": "2025-10-07",
+          "message": "新增同步診斷工具和重置腳本",
+          "body": "新增診斷工具：",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3e84d8d7",
+          "date": "2025-10-07",
+          "message": "精簡日誌輸出並修正欄位長度限制",
+          "body": "- 移除冗餘的單筆處理日誌，只保留批次總結",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "1098bfa4",
+          "date": "2025-10-07",
+          "message": "更新桃園遷徙專案：完成全量遷移並更新文檔",
+          "body": "## 修正問題",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "56b3dffc",
+          "date": "2025-10-07",
+          "message": "新增桃園遷徙專案文檔和 SQL 腳本",
+          "body": "## 新增檔案",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3c4a6028",
+          "date": "2025-10-07",
+          "message": "修正欄位截斷問題並精簡 log 輸出",
+          "body": "- 修正 PRH_DR_CODE 欄位截斷：在 Oracle 查詢階段使用 SUBSTR(TRIM(...), 1, 6)",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "63b58c23",
+          "date": "2025-10-08",
+          "message": "新增 Oracle 重置腳本，用於重新同步被誤刪的單號",
+          "body": "- reset_56_orders.sql: 重置 56 個受影響的單號",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "34612f89",
+          "date": "2025-10-08",
+          "message": "新增清理重複 pat_resulth 記錄的 SQL 文件",
+          "body": "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "2452add7",
+          "date": "2025-10-08",
+          "message": "pat_resulth 每個 order_no 只保留最大 trx_num 的記錄",
+          "body": "**問題**",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "87338e34",
+          "date": "2025-10-08",
+          "message": "繞過 pat_resulthx 的有問題觸發器，直接寫入 pat_resulth",
+          "body": "**問題根因**",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "00939865",
+          "date": "2025-10-08",
+          "message": "修正 pat_resulth 複合主鍵為 (order_no, test_code)",
+          "body": "**問題**",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b0461f22",
+          "date": "2025-10-08",
+          "message": "加強整單同步流程的日誌追蹤",
+          "body": "- 在每個步驟前後加入日誌記錄",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "286d3cb4",
+          "date": "2025-10-08",
+          "message": "加強刪除操作的日誌追蹤",
+          "body": "- 記錄刪除開始/完成的詳細訊息",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "351dbe74",
+          "date": "2025-10-08",
+          "message": "修正 MSSQL 表的欄位名稱錯誤",
+          "body": "- pat_resulth 使用 order_no (無前綴)",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "1a23ad93",
+          "date": "2025-10-08",
+          "message": "新增 .gitignore 並移除已追蹤的 bin/obj 檔案",
+          "body": "- 新增標準 .NET .gitignore",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "fb11d2c4",
+          "date": "2025-10-08",
+          "message": "簡化日誌輸出，只顯示重要訊息",
+          "body": "- 只在有未處理記錄時才顯示「找到 X 筆」",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "49d226c5",
+          "date": "2025-10-08",
+          "message": "整合 PAT_RESULTD 同步到 SyncResultHeaderAsync",
+          "body": "- 在整單 MERGE 時一併處理 RESULTD 明細",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "4c3aed14",
+          "date": "2025-10-08",
+          "message": "改為串行執行 PAT_RESULTH 和 PAT_RESULTD 同步",
+          "body": "- RESULTD 依賴 RESULTH 的未處理記錄",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ccdcf59f",
+          "date": "2025-10-08",
+          "message": "優化日誌輸出並減少重複查詢",
+          "body": "- 將資料庫連線成功訊息改為 Debug 等級",
+          "category": "重構",
+          "tags": []
+        },
+        {
+          "hash": "bc6488b6",
+          "date": "2025-10-08",
+          "message": "移除正常執行時的 SQL 日誌，只在錯誤時顯示",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a15f506b",
+          "date": "2025-10-08",
+          "message": "在 SQL 錯誤訊息中顯示完整 SQL 語句",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1aa511f8",
+          "date": "2025-10-08",
+          "message": "簡化 SQL 語法以相容 Oracle 11g",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3ebd44c0",
+          "date": "2025-10-08",
+          "message": "加上表別名前綴以修正 Oracle SQL 語法",
+          "body": "",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "cac084cb",
+          "date": "2025-10-08",
+          "message": "修正 Oracle 子查詢語法錯誤（缺少別名）",
+          "body": "",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "bf9c8c36",
+          "date": "2025-10-08",
+          "message": "優化 PAT_RESULTH 同步機制為整單 MERGE",
+          "body": "## 變更內容",
+          "category": "重構",
+          "tags": []
+        },
+        {
+          "hash": "be5c4d02",
+          "date": "2025-10-08",
+          "message": "清理根目錄的重複文件",
+          "body": "",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "efc4b275",
+          "date": "2025-10-08",
+          "message": "整理文件目錄結構",
+          "body": "調整：",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "b3ee1ebd",
+          "date": "2025-10-08",
+          "message": "重組 SQL 腳本目錄結構並新增說明文件",
+          "body": "調整：",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "0531f9cf",
+          "date": "2025-10-09",
+          "message": "新增完整的機制說明文件和重開機檢查清單",
+          "body": "- PAT_RESULTH_整單同步機制說明.md：詳細說明整單 MERGE 機制",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "5d90863e",
+          "date": "2025-10-20",
+          "message": "將 DR_CODE 長度警告降為 DEBUG 級別並更新診斷文件",
+          "body": "1. 日誌級別調整",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "0d61e4ca",
+          "date": "2025-10-20",
+          "message": "修正刪除操作逾時問題並移除棄用的 pat_resulthx 處理",
+          "body": "1. 修正問題",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "1a8ae851",
+          "date": "2025-10-20",
+          "message": "簡化日誌輸出並修正 OL_ADDR3 欄位長度限制",
+          "body": "1. 簡化正常執行時的日誌輸出",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "abf2b0a2",
+          "date": "2025-10-27",
+          "message": "優化日誌輸出並加入 PAT_RESULTD 統計",
+          "body": "1. 日誌優化",
+          "category": "重構",
+          "tags": []
+        },
+        {
+          "hash": "91454f7c",
+          "date": "2025-10-27",
+          "message": "修正 pat_resultd 同步缺少 MLT_NAME 欄位的問題",
+          "body": "1. 問題發現",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "fafe12da",
+          "date": "2025-10-30",
+          "message": "實作髒資料自動清理機制並優化刪除效能",
+          "body": "1. 髒資料問題診斷",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3377d6f6",
+          "date": "2025-11-04",
+          "message": "修復 pat_orderh.pat_altid 欄位截斷問題",
+          "body": "新增 SQL 腳本處理欄位長度不足的問題：",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "2ae4bdd1",
+          "date": "2025-11-05",
+          "message": "修復重複同步與檢驗項目刪除問題",
+          "body": "## 問題 1：重複同步導致每次處理 3000+ 筆資料",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "8f1ea3f9",
+          "date": "2025-11-06",
+          "message": "新增髒資料診斷與清理腳本",
+          "body": "- 診斷工具：檢查表大小、索引、觸發器、鎖定狀態",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "f76fa6cc",
+          "date": "2025-11-21",
+          "message": "新增排程執行架構說明文件",
+          "body": "- 新增完整的排程執行流程與服務架構說明",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "1c8d96c2",
+          "date": "2025-11-21",
+          "message": "新增 log 自動清理功能，保留 7 天內記錄",
+          "body": "- 新增 LogCleanupService 服務，在程式啟動時自動清理過期 log",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "6cfec715",
+          "date": "2025-11-21",
+          "message": "恢復 TableSchemaChecker 和 TestDateFormats 類別",
+          "body": "這兩個類別被 Program.cs 引用，不應該被刪除。",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "52f9a8ca",
+          "date": "2025-11-21",
+          "message": "重組 Scripts 目錄結構並新增孤兒資料處理功能",
+          "body": "主要變更:",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "ff85c9ed",
+          "date": "2025-11-21",
+          "message": "新增 Oracle 欄位參考文件,防止欄位對應錯誤",
+          "body": "- 新增 OracleQueryTemplates.md: 標準查詢範本與正確欄位名稱",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3bea4880",
+          "date": "2025-11-25",
+          "message": "實現 pat_resultd 整單刷新機制",
+          "body": "- 修改 SyncResultDetailForOrderAsync：同步時先刪除該 ORDER_NO 的所有 pat_resultd",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "a5df5843",
+          "date": "2025-12-24",
+          "message": "新增 12/24 重置腳本：修復 TRX_NUM 字串排序 Bug 的受影響單號",
+          "body": "- Reset_20251224_457_Orders.sql：457 筆已知問題單號",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "5cfcf721",
+          "date": "2025-12-24",
+          "message": "更新文檔：TRX_NUM 排序修復說明",
+          "body": "- 更新程式碼範例為 decimal.Parse 數值比較",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "94054ead",
+          "date": "2025-12-24",
+          "message": "修復 TRX_NUM 字串排序導致同步錯誤的 Bug",
+          "body": "問題：PRH_TRX_NUM 為字串類型，使用 OrderByDescending 時會進行字串比較",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "2747e009",
+          "date": "2026-02-04",
+          "message": "整理腳本與新增 Claude 設定",
+          "body": "- 刪除已過時的 SQL 腳本（重置同步標記、trigger 解決方案、欄位查詢等）",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "eb41f4a0",
+          "date": "2026-02-10",
+          "message": "新增桃園 Trigger 修復文檔與部署檢查項目",
+          "body": "- 新增 MSSQL Trigger 建立腳本 (ins_resultd, del_resultd)",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "212fa83e",
+          "date": "2026-02-24",
+          "message": "新增桃園 pat_resultdx 欄位截斷事件紀錄與欄位長度檢查腳本",
+          "body": "pat_resultdx 的 prd_test_name/h_test_name (char 25) 和 prd_range (char 30)",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "5d7016ed",
+          "date": "2026-03-04",
+          "message": "改用 MIN(LINE_NO) 策略取代硬寫 LINE_NO = 0",
+          "body": "部分檢驗（如尿液分析）不存在 LINE_NO = 0，只有 2, 4, 6...",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "f4c9a164",
+          "date": "2026-03-04",
+          "message": "修正 PAT_RESULTD 同步只取 LINE_NO = 0，避免空值覆蓋檢驗結果",
+          "body": "Oracle PAT_RESULTD 每個 TRX_NUM 有多筆 LINE_NO，LINE_NO 1 無結果值",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "2a3de2da",
+          "date": "2026-03-23",
+          "message": "新增 HCLITF.ORDER_LOCATION 寫回同步，補齊 RUNNER 欄位",
+          "body": "- OrderLocation Model 補齊 OL_RUNNER_CODE、OL_RUNNER_NAME、OL_PRINT_COPIES",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "19a8de43",
+          "date": "2026-03-24",
+          "message": "優化 HCLITF.ORDER_LOCATION 寫回效能：改用 ODP.NET Array Binding 批次執行",
+          "body": "逐筆 MERGE 改為每批 200 筆的 Array Binding，減少 Oracle round-trip 次數",
+          "category": "重構",
+          "tags": []
+        },
+        {
+          "hash": "abff8052",
+          "date": "2026-03-24",
+          "message": "修正同步容錯：空白日期改 DBNull、逐筆 Upsert 避免整批失敗",
+          "body": "- 日期欄位空值改傳 DBNull.Value，修正 nvarchar 轉 datetime 超出範圍錯誤",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "4ee10469",
+          "date": "2026-03-31",
+          "message": "新增高雄 result_val 截斷事件紀錄，更新欄位長度檢查腳本",
+          "body": "Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "0ea94443",
+          "date": "2026-07-03",
+          "message": "變更紀錄補記：pat_resultd 改型完成、拆字個案處理、渲染參數調整",
+          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "c2e438c8",
+          "date": "2026-07-03",
+          "message": "SKILL 補 set-name 指令說明",
+          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7ab3b0b8",
+          "date": "2026-07-03",
+          "message": "新增 set-name 手動更名指令、resync-badnames 增加 --target 範圍參數",
+          "body": "- set-name <單號> <姓名> [主機] [--rerender]：拆字等源頭已修個案直接改 pat_resulth/pat_orderh，",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "5a67a9de",
+          "date": "2026-07-03",
+          "message": "病患姓名異體字修正：優先取用 LIS 異體字欄位（保守替換規則）",
+          "body": "- 同步查詢 LEFT JOIN BLG_TX_HDR/CUST_MASTER，僅在原值含壞字（? 或 Big5 造字區 PUA）",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b9a8abb0",
+          "date": "2026-07-04",
+          "message": "結案驗收紀錄：異體字修正全數落地，殘留 55 張為源頭資料問題",
+          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "b1f7fba8",
+          "date": "2026-08-24",
+          "message": "新增各站部署版本紀錄（集中表格，取代散落各篇的部署紀錄）",
+          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "cb850908",
+          "date": "2026-08-24",
+          "message": "事件紀錄：台北 Free PSA 被 P215 刪除標記覆蓋（根因分析與修復）",
+          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "169e234f",
+          "date": "2026-08-24",
+          "message": "修正 RESULTD 整單刷新被舊 DELETE 交易覆蓋（台北 6082102777 Free PSA 消失）",
+          "body": "- 明細改為跨 header 群組以 PRD_TEST_CODE 去重，每個項目只保留",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "3f8fe111",
+          "date": "2026-08-27",
+          "message": "新增 TEST_ITEM 項目主檔同步（Task 4），供報告彙總按紙本順序排序",
+          "body": "台中 P811 Hb-EP 彙總排序與紙本不符（單號 6081907273）：HCLITF 介面表",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "26900d23",
+          "date": "2026-08-27",
+          "message": "新竹上線：schema 升級腳本、部署文件、排程定義與 schema 預檢工具",
+          "body": "2026-08-27 新竹 FalconCopy 首次上線（取代 ReadOK）的完整交付物：",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9fd25def",
+          "date": "2026-08-31",
+          "message": "test_item 主檔同步全站鋪開（六站上線紀錄）＋部署文件補齊",
+          "body": "2026-08-31 將 MR !7 的 test_item 主檔同步部署到其餘五站（台中 8/27 先行）：",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "834afb52",
+          "date": "2026-09-21",
+          "message": "記錄台北 2026-09-21 換版（MR !9）並結案空白 ORDER_NO 警告",
+          "body": "- 台北列更新為 2026-09-21 17:31 / main 9b2279b，並把原本「每輪一筆 WARN、\n  待查」改成結案說明（1,303 筆無單號 QC 資料、Oracle '' 等同 NULL 導致\n  永遠標不掉）。\n- 順手修正台北列兩處已過期的描述：排程起跑時刻改為 :x3:35/:x8:35\n  （2026-09-03 重錨定觸發器後的實際時刻），一輪耗時改為「離峰 <1 秒、\n  傍晚尖峰 20~70 秒」。\n- 桃園列標註成因已查明、修正待下次換版生效。\n- 換版歷史新增一列，並附記當日 16:53~17:13 的停擺事件（明細階段\n  39.4 ms/筆、0x800710E0 是「工作已在執行中」而非有人停用）。\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "9b2279b7",
+          "date": "2026-09-21",
+          "message": "略過空白 ORDER_NO 的 PAT_RESULTH，消除每輪一行的假警告",
+          "body": "台北 error log 每輪都會出現一行\n「ORDER_NO  查無未處理資料（可能已被其他實例處理）」（約每天 280 行），\n實際上不是錯誤，也不是別的實例造成的：\n\n- 有一批 PRH_ORDER_NO 空白的 RESULTH（台北現有 1303 筆，經查證是\n  QC／品管資料：TEST_CODE 9001~9003、LAB_NO 6xxxxx29001、無 PAT_ID），\n  本來就不該進網路報告查詢。\n- 偵測查詢的 ROW_NUMBER() PARTITION BY PRH_ORDER_NO 會把所有 NULL 併成\n  同一個分割，所以每輪固定帶回其中一筆。\n- 帶著空字串去查 WHERE PRH_ORDER_NO = :order_no 時，Oracle 的 '' 等同\n  NULL，永遠 0 筆 → 白跑一次 Oracle 往返、記一行假警告、且永遠標不成\n  已處理，下一輪再來一次。\n\n處理：\n- 組 affectedOrderNos 時就排除空白單號，改以 Info 記錄略過筆數。\n- 原本那行競態訊息（單號在偵測後才被標記完成）降級為 Info：它會自行\n  補回，不需人工介入，不該進 error log（nlog 是 Warn 以上寫 errorFile）。\n- 不動 Oracle 端的 PRH_TRX_STATUS：該 flag 可能有其他消費者，程式端\n  略過後已無任何成本。\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "fef079af",
+          "date": "2026-12-22",
+          "message": "補齊 PAT_RESULTH 整單同步文件：同單多筆、刪項標記、批次順序",
+          "body": "機制說明與架構說明停在 2026-08-24 修正（MR !5）之前，仍寫「寫入所有 TRX_NUM 的明細」。\n本次只改文件，程式未變：\n\n- 新增「同單多筆與刪項的處理規則」：明細三層取最新、DELETE 不寫入、\n  刪除再新增的結果、範例\n- 記下未實測的前提（LIS 每筆 TRX 帶完整明細）與已知邊界\n- 偵測條件補上 ROWNUM 先於 ORDER BY、空白 ORDER_NO 略過不標記\n- 架構說明的 RESULTD 流程改成現行的整單刪除與跨群組去重\n- sync-architecture skill 補摘要與連結\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "563205d1",
+          "date": "2026-12-24",
+          "message": "合併 MR !17: 補上台北換版後的待辦",
+          "body": "補上台北換版後的待辦\n\nSee merge request ucl/onlinereport/falconcopy!17",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "72a8a16f",
+          "date": "2026-12-24",
+          "message": "補上台北換版後的待辦：交接留言給 Cathy、提醒 Mars 批次限制",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2238e16e",
+          "date": "2026-12-24",
+          "message": "合併 MR !16: 記錄 Mars 對 611 的答覆與批次補資料的限制",
+          "body": "記錄 Mars 對 611 的答覆與批次補資料的限制\n\nSee merge request ucl/onlinereport/falconcopy!16",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "d8035ac8",
+          "date": "2026-12-24",
+          "message": "記錄 Mars 對 611 的答覆：0 的意義、批次會重設處理狀態及其限制",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "03e96e6e",
+          "date": "2026-12-24",
+          "message": "合併 MR !15: 記錄 611 的 API 資料來源答覆",
+          "body": "記錄 611 的 API 資料來源答覆\n\nSee merge request ucl/onlinereport/falconcopy!15",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "62deedd2",
+          "date": "2026-12-24",
+          "message": "記錄 611 的 API 資料來源答覆：目前讀 Oracle，規劃改讀 HCLABx",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "d9a08411",
+          "date": "2026-12-24",
+          "message": "合併 MR !14: 補上台北 12/28 換版計畫與自動換版腳本",
+          "body": "補上台北 12/28 換版計畫與自動換版腳本\n\nSee merge request ucl/onlinereport/falconcopy!14",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "eacc4356",
+          "date": "2026-12-24",
+          "message": "補上台北 12/28 換版計畫：test_comme 加寬為 varchar(4000)、自動換版腳本與試跑結果",
+          "body": "- test_comme 不改 MAX：Oracle 實際最長 1,418 bytes、來源上限 4000 bytes，加寬只改定義不重寫資料\n- Deploy/tp/Deploy-Tp-20261228.ps1：事前確認、加寬、部署前檢查、換版、驗證，異常自動退版\n- 2026-12-24 以只看不改模式對台北試跑通過\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5bcb56fd",
+          "date": "2026-12-24",
+          "message": "補上 611＋634 整併版的新舊寫入路徑比對紀錄",
+          "body": "349 張台北正式單、表頭 349 筆與明細 6,124 筆，舊版與合併後 main 逐欄比對一致；記錄桃園 loc_name 尾端空白的差異與測試環境清理。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "838b7d60",
+          "date": "2026-12-24",
+          "message": "新增危險值上下限與檢體標示同步；明細改為直接寫入 pat_resultd",
+          "body": "CHG202612180001：\n- PAT_RESULTD.PRD_RESULT_PLOLIMIT / PUPLIMIT 同步到 pat_resultd.plolimit / puplimit\n- PAT_RESULTH.PRH_ALT_ONO（檢體標示）同步到 pat_resulth.alt_ono\n\nCHG202612240002：\n- 明細不再經代理表 pat_resultdx 與 ins_resultd trigger，直接 INSERT pat_resultd\n  （整單先刪、跨群組去重後寫入，trigger 的新增或更新判斷已用不到）\n- district 由程式明確寫入一個空白（過去來自代理表的欄位預設值）\n- 移除沒有呼叫者的 SyncResultDetailAsync、DeleteOldResultDetailAsync\n- 這一版不動 trigger 與代理表，退版只要換回舊執行檔\n\n其他：\n- Scripts/07_Schema/Add_CriticalLimits_AltOno.sql：加欄位腳本（六區已於 2026-12-24 執行）\n- Check-SchemaBeforeDeploy.ps1：改為直接檢查 pat_resultd，新欄位不存在判 FAIL\n- 文件：變更紀錄（含六區盤點、部署步驟、測試環境寫入測試結果）、HCLABx 同名資料庫一覽\n\n換版前每一區都要先有新欄位，否則明細會整批寫入失敗。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "LIS\\Schedule\\Chronos",
       "totalCommits": 86,
       "commits": [
@@ -38174,639 +39261,8 @@
       "type": "work"
     },
     {
-      "name": "OnlineReport\\FalconCopy",
-      "totalCommits": 78,
-      "commits": [
-        {
-          "hash": "cb69b2f6",
-          "date": "2025-09-10",
-          "message": "更新 Claude Code 權限設定",
-          "body": "",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "da69e068",
-          "date": "2025-09-10",
-          "message": "完成 FalconCopy 重構專案 - 高效能資料同步系統",
-          "body": "## 主要功能",
-          "category": "重構",
-          "tags": []
-        },
-        {
-          "hash": "2109de9e",
-          "date": "2025-09-11",
-          "message": "完成 FalconCopy 資料同步系統修正與優化",
-          "body": "## 主要修正",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "d590936b",
-          "date": "2025-09-30",
-          "message": "修正 PAT_RESULTD 同步邏輯 - 新增關聯欄位支援",
-          "body": "## 變更內容",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "10641f08",
-          "date": "2025-10-01",
-          "message": "新增 Claude Code 語音提示設定說明文件",
-          "body": "新增內容：",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "21919706",
-          "date": "2025-10-01",
-          "message": "新增髒資料檢查方法到手動重新同步指南",
-          "body": "新增內容：",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "0fd35514",
-          "date": "2025-10-01",
-          "message": "修正 PAT_RESULTD 同步邏輯 - 只保留最新 TRX_NUM",
-          "body": "問題：",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "f5dc3708",
-          "date": "2025-10-01",
-          "message": "新增 PAT_RESULTD 的 reported_dt 欄位支援",
-          "body": "- 新增 Models/PatientModels.cs: PRD_REPORTED_DT 屬性",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "cc08c9fb",
-          "date": "2025-10-02",
-          "message": "新增同步診斷工具和輔助腳本",
-          "body": "- 新增 CheckSyncStatus.cs - 訂單同步狀態診斷工具",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "79687a1b",
-          "date": "2025-10-07",
-          "message": "新增同步診斷工具和重置腳本",
-          "body": "新增診斷工具：",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "3e84d8d7",
-          "date": "2025-10-07",
-          "message": "精簡日誌輸出並修正欄位長度限制",
-          "body": "- 移除冗餘的單筆處理日誌，只保留批次總結",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "1098bfa4",
-          "date": "2025-10-07",
-          "message": "更新桃園遷徙專案：完成全量遷移並更新文檔",
-          "body": "## 修正問題",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "56b3dffc",
-          "date": "2025-10-07",
-          "message": "新增桃園遷徙專案文檔和 SQL 腳本",
-          "body": "## 新增檔案",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "3c4a6028",
-          "date": "2025-10-07",
-          "message": "修正欄位截斷問題並精簡 log 輸出",
-          "body": "- 修正 PRH_DR_CODE 欄位截斷：在 Oracle 查詢階段使用 SUBSTR(TRIM(...), 1, 6)",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "63b58c23",
-          "date": "2025-10-08",
-          "message": "新增 Oracle 重置腳本，用於重新同步被誤刪的單號",
-          "body": "- reset_56_orders.sql: 重置 56 個受影響的單號",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "34612f89",
-          "date": "2025-10-08",
-          "message": "新增清理重複 pat_resulth 記錄的 SQL 文件",
-          "body": "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "2452add7",
-          "date": "2025-10-08",
-          "message": "pat_resulth 每個 order_no 只保留最大 trx_num 的記錄",
-          "body": "**問題**",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "87338e34",
-          "date": "2025-10-08",
-          "message": "繞過 pat_resulthx 的有問題觸發器，直接寫入 pat_resulth",
-          "body": "**問題根因**",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "00939865",
-          "date": "2025-10-08",
-          "message": "修正 pat_resulth 複合主鍵為 (order_no, test_code)",
-          "body": "**問題**",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b0461f22",
-          "date": "2025-10-08",
-          "message": "加強整單同步流程的日誌追蹤",
-          "body": "- 在每個步驟前後加入日誌記錄",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "286d3cb4",
-          "date": "2025-10-08",
-          "message": "加強刪除操作的日誌追蹤",
-          "body": "- 記錄刪除開始/完成的詳細訊息",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "351dbe74",
-          "date": "2025-10-08",
-          "message": "修正 MSSQL 表的欄位名稱錯誤",
-          "body": "- pat_resulth 使用 order_no (無前綴)",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "1a23ad93",
-          "date": "2025-10-08",
-          "message": "新增 .gitignore 並移除已追蹤的 bin/obj 檔案",
-          "body": "- 新增標準 .NET .gitignore",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "fb11d2c4",
-          "date": "2025-10-08",
-          "message": "簡化日誌輸出，只顯示重要訊息",
-          "body": "- 只在有未處理記錄時才顯示「找到 X 筆」",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "49d226c5",
-          "date": "2025-10-08",
-          "message": "整合 PAT_RESULTD 同步到 SyncResultHeaderAsync",
-          "body": "- 在整單 MERGE 時一併處理 RESULTD 明細",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "4c3aed14",
-          "date": "2025-10-08",
-          "message": "改為串行執行 PAT_RESULTH 和 PAT_RESULTD 同步",
-          "body": "- RESULTD 依賴 RESULTH 的未處理記錄",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "ccdcf59f",
-          "date": "2025-10-08",
-          "message": "優化日誌輸出並減少重複查詢",
-          "body": "- 將資料庫連線成功訊息改為 Debug 等級",
-          "category": "重構",
-          "tags": []
-        },
-        {
-          "hash": "bc6488b6",
-          "date": "2025-10-08",
-          "message": "移除正常執行時的 SQL 日誌，只在錯誤時顯示",
-          "body": "",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "a15f506b",
-          "date": "2025-10-08",
-          "message": "在 SQL 錯誤訊息中顯示完整 SQL 語句",
-          "body": "",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "1aa511f8",
-          "date": "2025-10-08",
-          "message": "簡化 SQL 語法以相容 Oracle 11g",
-          "body": "",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "3ebd44c0",
-          "date": "2025-10-08",
-          "message": "加上表別名前綴以修正 Oracle SQL 語法",
-          "body": "",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "cac084cb",
-          "date": "2025-10-08",
-          "message": "修正 Oracle 子查詢語法錯誤（缺少別名）",
-          "body": "",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "bf9c8c36",
-          "date": "2025-10-08",
-          "message": "優化 PAT_RESULTH 同步機制為整單 MERGE",
-          "body": "## 變更內容",
-          "category": "重構",
-          "tags": []
-        },
-        {
-          "hash": "be5c4d02",
-          "date": "2025-10-08",
-          "message": "清理根目錄的重複文件",
-          "body": "",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "efc4b275",
-          "date": "2025-10-08",
-          "message": "整理文件目錄結構",
-          "body": "調整：",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "b3ee1ebd",
-          "date": "2025-10-08",
-          "message": "重組 SQL 腳本目錄結構並新增說明文件",
-          "body": "調整：",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "0531f9cf",
-          "date": "2025-10-09",
-          "message": "新增完整的機制說明文件和重開機檢查清單",
-          "body": "- PAT_RESULTH_整單同步機制說明.md：詳細說明整單 MERGE 機制",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "5d90863e",
-          "date": "2025-10-20",
-          "message": "將 DR_CODE 長度警告降為 DEBUG 級別並更新診斷文件",
-          "body": "1. 日誌級別調整",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "0d61e4ca",
-          "date": "2025-10-20",
-          "message": "修正刪除操作逾時問題並移除棄用的 pat_resulthx 處理",
-          "body": "1. 修正問題",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "1a8ae851",
-          "date": "2025-10-20",
-          "message": "簡化日誌輸出並修正 OL_ADDR3 欄位長度限制",
-          "body": "1. 簡化正常執行時的日誌輸出",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "abf2b0a2",
-          "date": "2025-10-27",
-          "message": "優化日誌輸出並加入 PAT_RESULTD 統計",
-          "body": "1. 日誌優化",
-          "category": "重構",
-          "tags": []
-        },
-        {
-          "hash": "91454f7c",
-          "date": "2025-10-27",
-          "message": "修正 pat_resultd 同步缺少 MLT_NAME 欄位的問題",
-          "body": "1. 問題發現",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "fafe12da",
-          "date": "2025-10-30",
-          "message": "實作髒資料自動清理機制並優化刪除效能",
-          "body": "1. 髒資料問題診斷",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "3377d6f6",
-          "date": "2025-11-04",
-          "message": "修復 pat_orderh.pat_altid 欄位截斷問題",
-          "body": "新增 SQL 腳本處理欄位長度不足的問題：",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "2ae4bdd1",
-          "date": "2025-11-05",
-          "message": "修復重複同步與檢驗項目刪除問題",
-          "body": "## 問題 1：重複同步導致每次處理 3000+ 筆資料",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "8f1ea3f9",
-          "date": "2025-11-06",
-          "message": "新增髒資料診斷與清理腳本",
-          "body": "- 診斷工具：檢查表大小、索引、觸發器、鎖定狀態",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "f76fa6cc",
-          "date": "2025-11-21",
-          "message": "新增排程執行架構說明文件",
-          "body": "- 新增完整的排程執行流程與服務架構說明",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "1c8d96c2",
-          "date": "2025-11-21",
-          "message": "新增 log 自動清理功能，保留 7 天內記錄",
-          "body": "- 新增 LogCleanupService 服務，在程式啟動時自動清理過期 log",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "6cfec715",
-          "date": "2025-11-21",
-          "message": "恢復 TableSchemaChecker 和 TestDateFormats 類別",
-          "body": "這兩個類別被 Program.cs 引用，不應該被刪除。",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "52f9a8ca",
-          "date": "2025-11-21",
-          "message": "重組 Scripts 目錄結構並新增孤兒資料處理功能",
-          "body": "主要變更:",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "ff85c9ed",
-          "date": "2025-11-21",
-          "message": "新增 Oracle 欄位參考文件,防止欄位對應錯誤",
-          "body": "- 新增 OracleQueryTemplates.md: 標準查詢範本與正確欄位名稱",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "3bea4880",
-          "date": "2025-11-25",
-          "message": "實現 pat_resultd 整單刷新機制",
-          "body": "- 修改 SyncResultDetailForOrderAsync：同步時先刪除該 ORDER_NO 的所有 pat_resultd",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "a5df5843",
-          "date": "2025-12-24",
-          "message": "新增 12/24 重置腳本：修復 TRX_NUM 字串排序 Bug 的受影響單號",
-          "body": "- Reset_20251224_457_Orders.sql：457 筆已知問題單號",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "5cfcf721",
-          "date": "2025-12-24",
-          "message": "更新文檔：TRX_NUM 排序修復說明",
-          "body": "- 更新程式碼範例為 decimal.Parse 數值比較",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "94054ead",
-          "date": "2025-12-24",
-          "message": "修復 TRX_NUM 字串排序導致同步錯誤的 Bug",
-          "body": "問題：PRH_TRX_NUM 為字串類型，使用 OrderByDescending 時會進行字串比較",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "2747e009",
-          "date": "2026-02-04",
-          "message": "整理腳本與新增 Claude 設定",
-          "body": "- 刪除已過時的 SQL 腳本（重置同步標記、trigger 解決方案、欄位查詢等）",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "eb41f4a0",
-          "date": "2026-02-10",
-          "message": "新增桃園 Trigger 修復文檔與部署檢查項目",
-          "body": "- 新增 MSSQL Trigger 建立腳本 (ins_resultd, del_resultd)",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "212fa83e",
-          "date": "2026-02-24",
-          "message": "新增桃園 pat_resultdx 欄位截斷事件紀錄與欄位長度檢查腳本",
-          "body": "pat_resultdx 的 prd_test_name/h_test_name (char 25) 和 prd_range (char 30)",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "5d7016ed",
-          "date": "2026-03-04",
-          "message": "改用 MIN(LINE_NO) 策略取代硬寫 LINE_NO = 0",
-          "body": "部分檢驗（如尿液分析）不存在 LINE_NO = 0，只有 2, 4, 6...",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "f4c9a164",
-          "date": "2026-03-04",
-          "message": "修正 PAT_RESULTD 同步只取 LINE_NO = 0，避免空值覆蓋檢驗結果",
-          "body": "Oracle PAT_RESULTD 每個 TRX_NUM 有多筆 LINE_NO，LINE_NO 1 無結果值",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "2a3de2da",
-          "date": "2026-03-23",
-          "message": "新增 HCLITF.ORDER_LOCATION 寫回同步，補齊 RUNNER 欄位",
-          "body": "- OrderLocation Model 補齊 OL_RUNNER_CODE、OL_RUNNER_NAME、OL_PRINT_COPIES",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "19a8de43",
-          "date": "2026-03-24",
-          "message": "優化 HCLITF.ORDER_LOCATION 寫回效能：改用 ODP.NET Array Binding 批次執行",
-          "body": "逐筆 MERGE 改為每批 200 筆的 Array Binding，減少 Oracle round-trip 次數",
-          "category": "重構",
-          "tags": []
-        },
-        {
-          "hash": "abff8052",
-          "date": "2026-03-24",
-          "message": "修正同步容錯：空白日期改 DBNull、逐筆 Upsert 避免整批失敗",
-          "body": "- 日期欄位空值改傳 DBNull.Value，修正 nvarchar 轉 datetime 超出範圍錯誤",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "4ee10469",
-          "date": "2026-03-31",
-          "message": "新增高雄 result_val 截斷事件紀錄，更新欄位長度檢查腳本",
-          "body": "Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "0ea94443",
-          "date": "2026-07-03",
-          "message": "變更紀錄補記：pat_resultd 改型完成、拆字個案處理、渲染參數調整",
-          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "c2e438c8",
-          "date": "2026-07-03",
-          "message": "SKILL 補 set-name 指令說明",
-          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "7ab3b0b8",
-          "date": "2026-07-03",
-          "message": "新增 set-name 手動更名指令、resync-badnames 增加 --target 範圍參數",
-          "body": "- set-name <單號> <姓名> [主機] [--rerender]：拆字等源頭已修個案直接改 pat_resulth/pat_orderh，",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "5a67a9de",
-          "date": "2026-07-03",
-          "message": "病患姓名異體字修正：優先取用 LIS 異體字欄位（保守替換規則）",
-          "body": "- 同步查詢 LEFT JOIN BLG_TX_HDR/CUST_MASTER，僅在原值含壞字（? 或 Big5 造字區 PUA）",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b9a8abb0",
-          "date": "2026-07-04",
-          "message": "結案驗收紀錄：異體字修正全數落地，殘留 55 張為源頭資料問題",
-          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "b1f7fba8",
-          "date": "2026-08-24",
-          "message": "新增各站部署版本紀錄（集中表格，取代散落各篇的部署紀錄）",
-          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "cb850908",
-          "date": "2026-08-24",
-          "message": "事件紀錄：台北 Free PSA 被 P215 刪除標記覆蓋（根因分析與修復）",
-          "body": "Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "169e234f",
-          "date": "2026-08-24",
-          "message": "修正 RESULTD 整單刷新被舊 DELETE 交易覆蓋（台北 6082102777 Free PSA 消失）",
-          "body": "- 明細改為跨 header 群組以 PRD_TEST_CODE 去重，每個項目只保留",
-          "category": "錯誤修正",
-          "tags": []
-        },
-        {
-          "hash": "3f8fe111",
-          "date": "2026-08-27",
-          "message": "新增 TEST_ITEM 項目主檔同步（Task 4），供報告彙總按紙本順序排序",
-          "body": "台中 P811 Hb-EP 彙總排序與紙本不符（單號 6081907273）：HCLITF 介面表",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "26900d23",
-          "date": "2026-08-27",
-          "message": "新竹上線：schema 升級腳本、部署文件、排程定義與 schema 預檢工具",
-          "body": "2026-08-27 新竹 FalconCopy 首次上線（取代 ReadOK）的完整交付物：",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9fd25def",
-          "date": "2026-08-31",
-          "message": "test_item 主檔同步全站鋪開（六站上線紀錄）＋部署文件補齊",
-          "body": "2026-08-31 將 MR !7 的 test_item 主檔同步部署到其餘五站（台中 8/27 先行）：",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "834afb52",
-          "date": "2026-09-21",
-          "message": "記錄台北 2026-09-21 換版（MR !9）並結案空白 ORDER_NO 警告",
-          "body": "- 台北列更新為 2026-09-21 17:31 / main 9b2279b，並把原本「每輪一筆 WARN、\n  待查」改成結案說明（1,303 筆無單號 QC 資料、Oracle '' 等同 NULL 導致\n  永遠標不掉）。\n- 順手修正台北列兩處已過期的描述：排程起跑時刻改為 :x3:35/:x8:35\n  （2026-09-03 重錨定觸發器後的實際時刻），一輪耗時改為「離峰 <1 秒、\n  傍晚尖峰 20~70 秒」。\n- 桃園列標註成因已查明、修正待下次換版生效。\n- 換版歷史新增一列，並附記當日 16:53~17:13 的停擺事件（明細階段\n  39.4 ms/筆、0x800710E0 是「工作已在執行中」而非有人停用）。\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "9b2279b7",
-          "date": "2026-09-21",
-          "message": "略過空白 ORDER_NO 的 PAT_RESULTH，消除每輪一行的假警告",
-          "body": "台北 error log 每輪都會出現一行\n「ORDER_NO  查無未處理資料（可能已被其他實例處理）」（約每天 280 行），\n實際上不是錯誤，也不是別的實例造成的：\n\n- 有一批 PRH_ORDER_NO 空白的 RESULTH（台北現有 1303 筆，經查證是\n  QC／品管資料：TEST_CODE 9001~9003、LAB_NO 6xxxxx29001、無 PAT_ID），\n  本來就不該進網路報告查詢。\n- 偵測查詢的 ROW_NUMBER() PARTITION BY PRH_ORDER_NO 會把所有 NULL 併成\n  同一個分割，所以每輪固定帶回其中一筆。\n- 帶著空字串去查 WHERE PRH_ORDER_NO = :order_no 時，Oracle 的 '' 等同\n  NULL，永遠 0 筆 → 白跑一次 Oracle 往返、記一行假警告、且永遠標不成\n  已處理，下一輪再來一次。\n\n處理：\n- 組 affectedOrderNos 時就排除空白單號，改以 Info 記錄略過筆數。\n- 原本那行競態訊息（單號在偵測後才被標記完成）降級為 Info：它會自行\n  補回，不需人工介入，不該進 error log（nlog 是 Warn 以上寫 errorFile）。\n- 不動 Oracle 端的 PRH_TRX_STATUS：該 flag 可能有其他消費者，程式端\n  略過後已無任何成本。\n\nCo-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "fef079af",
-          "date": "2026-12-22",
-          "message": "補齊 PAT_RESULTH 整單同步文件：同單多筆、刪項標記、批次順序",
-          "body": "機制說明與架構說明停在 2026-08-24 修正（MR !5）之前，仍寫「寫入所有 TRX_NUM 的明細」。\n本次只改文件，程式未變：\n\n- 新增「同單多筆與刪項的處理規則」：明細三層取最新、DELETE 不寫入、\n  刪除再新增的結果、範例\n- 記下未實測的前提（LIS 每筆 TRX 帶完整明細）與已知邊界\n- 偵測條件補上 ROWNUM 先於 ORDER BY、空白 ORDER_NO 略過不標記\n- 架構說明的 RESULTD 流程改成現行的整單刪除與跨群組去重\n- sync-architecture skill 補摘要與連結\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
       "name": "OfficialWebsites\\uclcloud",
-      "totalCommits": 74,
+      "totalCommits": 76,
       "commits": [
         {
           "hash": "a8d8d68f",
@@ -39398,6 +39854,22 @@
           "message": "fix: 移除免登入的會員除錯入口與密碼搬移工具",
           "body": "- 刪除 GET api/Member/debug/user/{loginId}：沒有登入檢查，會回傳會員身分證、手機與 Email\n- 刪除 api/admin/PasswordMigration（status、migrate-batch、verify）：沒有登入檢查，搬移用途已不需公開\n- 一併移除只測這些入口的單元測試\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "ec7582f8",
+          "date": "2026-12-24",
+          "message": "docs: UserList 個資欄位收斂計畫",
+          "body": "盤點會員表裡不必要的個資欄位（教育程度、個人收入、註冊 IP、明碼密碼）\n與 54 個全空欄位，列出四階段做法：堵寫入來源、封存清空、刪全空欄位、\n觀察後刪除。只有文件，正式庫沒有變更。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "b1ae5eb8",
+          "date": "2026-12-24",
+          "message": "feat: 依 C 檢 43 項的 RCV 標示「與前次相比差異顯著」(S)",
+          "body": "門檻用檢驗部門 C檢RCV.xlsx 的 RCV 95%（2026-12-24 定案），只收有編號的 43 項。\n報告列表的顯著項數、報告明細、項目趨勢三支 API 即時判斷，不寫回資料庫。\nApp 與網站原本就會顯示 S，不用改版。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
           "tags": []
         }
       ],
@@ -42686,6 +43158,125 @@
       "type": "work"
     },
     {
+      "name": "OnlineReport\\report-archive",
+      "totalCommits": 14,
+      "commits": [
+        {
+          "hash": "1852ac93",
+          "date": "2026-11-27",
+          "message": "docs: 登入改為從網路報告查詢帶過來，驗證碼先不做",
+          "body": "- 院所在網路報告查詢（webreport，PHP）登入後點入，以一次性通行票換調閱 API 權杖\n- login 表沒有 email 欄位，驗證碼與院所寄信 v1 不做\n- 記下網路報告查詢原始碼位置（停顯與入口都改在 webreport）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a2302abf",
+          "date": "2026-11-27",
+          "message": "feat(web): favicon、頁面路徑列",
+          "body": "- favicon：紫底報告加鑰匙孔，產生腳本在 assets/favicon/generate.py\n- 申請明細、報告檢視改用路徑列（我的申請 › 申請編號 › 報告）取代返回連結\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "a868c3ff",
+          "date": "2026-11-27",
+          "message": "feat: 報告檢視與下載 PDF（有快照的報告）",
+          "body": "- db/004：報告快照（gzip HTML）、資源表（樣式、章，依內容雜湊去重）、對照表\n- Api：看報告與下載 PDF，每次重新檢查（帳號、已核准未過期、單在申請內、單位仍屬帳號），\n  通過與被拒都寫紀錄；快照去除 script、內嵌樣式與章、加浮水印\n- PDF 用伺服器上的 Edge／Chrome 轉檔（PuppeteerSharp），不連網、不執行 script\n- Web：報告檢視頁（隔離框架、上一張／下一張、下載 PDF），申請明細的查看與下載按鈕\n- 沒有快照的報告（需重新產製）尚未支援\n- Tests：共 93 個\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "fd23d929",
+          "date": "2026-11-27",
+          "message": "feat(web): 登入頁與申請頁加「為什麼要申請」說明",
+          "body": "說明調閱要申請的原因（保護病人個資、降低外洩風險、留紀錄）；調閱原因欄位加提示。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "8a6315b1",
+          "date": "2026-11-27",
+          "message": "feat(web): 送檢單位顯示名稱、手機版面",
+          "body": "- 送檢單位改顯示名稱（代碼為輔），申請頁區塊改名並加說明\n- 手機寬度下表格改成一筆一張卡片、單選直排、送出按鈕放大\n- 登入資料不完整（舊 cookie）視為未登入\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b5948941",
+          "date": "2026-11-27",
+          "message": "feat(web): 申請調閱、我的申請、申請明細三頁",
+          "body": "- Web：開發用假登入（非開發環境不能登入）、申請調閱（C3）、我的申請（C4）、\n  申請明細（C5，含撤回與依原內容再申請）；每頁都要登入，閒置 15 分鐘登出\n- Api：申請清單與明細補上院所自己填的內容；清單裡的指定病人值遮住中段\n- Tests：網站整合測試 9 個（網站 → API → SQL Server 全程實跑），共 67 個\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "707ee015",
+          "date": "2026-11-27",
+          "message": "feat: 封存庫建表腳本與申請流程四個端點",
+          "body": "- db/001–003：申請、申請明細、調閱紀錄、核准人、封存報告表頭（草稿）；\n  建立／撤回／同意退回的預存程序；archive_api、archive_lisweb 兩個角色\n- Api：送出申請、我的申請、申請明細、撤回（看報告、下載 PDF 仍回 501）\n- 登入未實作：開發環境用標頭指定身分，其他環境一律 401\n- 整合測試 18 個：啟動 API 並在本機 SQL Server 建暫時資料庫實測，含資料庫權限\n- db/dev：本機開發資料庫建立腳本與假資料；Api.http 手動測試檔\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "2425f8df",
+          "date": "2026-11-27",
+          "message": "style(docs): 流程說明的調閱系統方塊改淡紫，與設計稿一致",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "9253a0cb",
+          "date": "2026-11-27",
+          "message": "feat: .NET 10 專案骨架（Core／Api／Web／Archiver／Tests）",
+          "body": "- Core：申請狀態規則、封存條件、14 碼單號、網站與 API 的資料格式\n- Api：API 金鑰＋來源 IP 檢查；/auth、/requests 端點只有路由（回 501）\n- Web：Razor Pages 首頁，顯示調閱 API 連線狀態\n- Archiver：每日封存入口（預設試跑；--apply 尚未實作，回失敗）\n- Tests：39 個單元測試\n- README 補專案結構與本機執行方式；db/README 建表腳本規矩\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "e1bf101a",
+          "date": "2026-11-27",
+          "message": "docs: 建 repo，搬入調閱系統設計文件",
+          "body": "- README：系統組成、與 lisweb 的分工、開工前要確認的事\n- docs/：設計稿、流程設計、頁面規劃、A4 流程說明（自 lisweb Documents/Projects/超過兩年報告封存與調閱核准/ 搬來，系統設計以本 repo 為正本）\n- 評估與容量實測仍在 lisweb README（MR!1722）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "0db96a3a",
+          "date": "2026-12-22",
+          "message": "docs: 封存還原與離線保管設計、核准人名單（2026-12-22 決定）",
+          "body": "7 年自最後修改日起算；封存後要能還原；2010 年以前的報告加密離線保管。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1012ed1e",
+          "date": "2026-12-24",
+          "message": "docs: 影響評估與討論稿從 lisweb 搬入，本 repo 成為全部文件的正本",
+          "body": "- docs/影響評估.md：原 lisweb 的評估 README；指向 lisweb 其他文件的連結改成完整網址，\n  開頭註明之後的決定以較新的文件為準，待辦勾掉已完成的兩項\n- docs/調閱流程討論稿.html：原樣搬入\n- 其他文件的「README 9.x／Qn」改指向 docs/影響評估.md\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "896a4e24",
+          "date": "2026-12-24",
+          "message": "docs: 院所帳號整合設計（網路報告查詢＋UCL_Report）與唯讀比對工具",
+          "body": "- 新增 docs/院所帳號整合設計.md：開新表（帳號中心），兩邊密碼都收；\n  2026-11-27 唯讀比對結果、合併規則、密碼搬移、分期、待確認事項\n- 新增 tools/account-compare：比對程式（帳密走環境變數，輸出不進版控）\n- 調閱流程設計第 4 節：單位與報告期間改從帳號中心讀，補報告期間與員工報告檢查\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a042d95b",
+          "date": "2026-12-24",
+          "message": "docs: 超過期限的報告改為離線封存、保留還原（2026-12-23 決定）",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "Management\\PhishGuard-",
       "totalCommits": 13,
       "commits": [
@@ -42901,6 +43492,117 @@
           "date": "2026-11-19",
           "message": "fix: 補漏查詢——報告發出後才補病人編號的單也同步血型到會員主檔",
           "body": "日期查詢只看昨天審核的報告且排除病人編號 00/0，洗腎單先用 00 開單、\n報告發出後才補身分證的個案永遠同步不到，BT201 開核血被「無血型歷史紀錄」擋下\n(2026-11-19 行政反映 6111900643，台北累積 45 位)。\n\n每次執行多跑一輪補漏：ORD 內已發出的合法血型結果、病人編號有效、\n會員主檔對應血型欄位為空者，照原規則寫入。同病人不同單結果不同則不寫只記警告。\n可用 BloodTypeSync:CatchUpEnabled 關閉（預設開）；--tno-prefix 模式不跑。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
+      "name": "LIS\\Delivery",
+      "totalCommits": 13,
+      "commits": [
+        {
+          "hash": "62fdccce",
+          "date": "2026-12-23",
+          "message": "feat: 匯入 Delivery 拍照上傳平台原始碼",
+          "body": "2020 年建立的早期站台（收檢員上傳顧客檢驗單），原始碼原本只在本機、沒有版控。\n以本機原始碼為底，Views/Home/Index.cshtml 取線上站台 2023-07-13 的版本。\n\n與線上版的差異：\n- 登入帳密從程式移到 Web.Secrets.config（不進版控）\n- 移除沒在用的 HCLAB 連線字串\n- 補 README（運作方式、部署注意事項、已知問題）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "2a581ea4",
+          "date": "2026-12-24",
+          "message": "合併 MR !4: ASP.NET Core 8 重寫（2026-12-24 已換上正式機）",
+          "body": "ASP.NET Core 8 重寫（2026-12-24 已換上正式機）\n\nSee merge request ucl/lis/delivery!4",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "eb99eb02",
+          "date": "2026-12-24",
+          "message": "docs: 新版已於 2026-12-24 換上正式機（換版經過、退回方式、環境）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "ae23e9ca",
+          "date": "2026-12-24",
+          "message": "feat: favicon（相機＋向上箭頭）與舊登入頁網址轉址",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "9c33ce79",
+          "date": "2026-12-24",
+          "message": "fix: 登入金鑰存到 App_Data\\keys，集區回收後不用重新登入",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "af8aed63",
+          "date": "2026-12-24",
+          "message": "feat: 單檔上限改 12 MB（WAF 單一請求上限約 13 MB）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "45d26654",
+          "date": "2026-12-24",
+          "message": "合併 MR !5: docs: 上傳大小的實際上限（WAF 13 MB）",
+          "body": "docs: 上傳大小的實際上限（WAF 13 MB）\n\nSee merge request ucl/lis/delivery!5",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "71878168",
+          "date": "2026-12-24",
+          "message": "docs: 上傳大小的實際上限（WAF 13 MB）與舊版一次最多兩張",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "10469317",
+          "date": "2026-12-24",
+          "message": "feat: 用 ASP.NET Core 8 重寫（src/Delivery.Web），舊版原封不動",
+          "body": "- 照片先在手機上縮到長邊 2400 像素，一張一個請求；每張有進度、失敗可只重傳那幾張\n- 看檔案內容判斷類型（JPEG/PNG/WEBP/HEIC/PDF），不看副檔名\n- 先寫暫存再搬進存放區，同名加 (2) 不覆蓋\n- 顧客清單改放 customers.json，存檔即生效\n- 共用帳密照舊，加上連錯 5 次鎖 10 分鐘；帳密放 appsettings.Secrets.json（不進版控、不發佈）\n- 登入與每個存下來的檔都寫紀錄\n- 36 項測試（檔名規則、內容判斷、登入與鎖定、整站登入到存檔）\n\n還沒上線：正式機跑的仍是舊版 Delivery/。換版步驟在 README。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "b0ebb821",
+          "date": "2026-12-24",
+          "message": "合併 MR !3: docs: 補檔案怎麼回到內網、更正 WAF 1 MB 的誤判",
+          "body": "docs: 補檔案怎麼回到內網、更正 WAF 1 MB 的誤判\n\nSee merge request ucl/lis/delivery!3",
+          "category": "合併MR",
+          "tags": []
+        },
+        {
+          "hash": "7fe227cf",
+          "date": "2026-12-24",
+          "message": "docs: 補檔案怎麼回到內網（看門狗＋地獄犬）、更正 WAF 1 MB 的誤判",
+          "body": "- 檔案由 168.221 的看門狗每 60 秒搬到 \\\\192.168.168.20\\顧客檢驗單存放區，憑證存在 221\n- 地獄犬新頭「拍照上傳搬檔@台北」守 DMZ 資料夾\n- 「超過 1 MB 被 WAF 擋」是 curl 自動加 Expect: 100-continue 造成的誤判，手機原圖傳得上來\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "70f24881",
+          "date": "2026-12-24",
+          "message": "docs: README 補 12-24 搬到 DMZ 的環境、經過、WAF 上傳限制與待辦",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "1bc40970",
+          "date": "2026-12-24",
+          "message": "fix: 可掛子路徑、補上傳檢查、存檔改本機資料夾",
+          "body": "為了把站台搬到 DMZ 並掛在既有網域的子路徑下：\n- 登入導向改用應用程式相對路徑（原本寫死 /Account/Login）\n- 登入後只導回本站網址\n- 上傳只收照片與 PDF，顧客代碼限對照表內，加防偽權杖\n- 副檔名改用 Path.GetExtension（a.b.jpg 不再存錯）\n- 存檔失敗、被拒絕的檔案會在畫面上列出，不再顯示成功\n- 對照表補 1130、2635，選單 0886、0845 去掉多餘空白\n- ExportFolder 改成本機 D:\\Programs\\顧客檢驗單存放區\\\n- 移除沒在用的 EXIF 與路線對照程式\n\n本機 IIS Express 掛 /delivery 實測登入與上傳通過。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "錯誤修正",
           "tags": []
         }
@@ -43209,101 +43911,6 @@
       "type": "work"
     },
     {
-      "name": "OnlineReport\\report-archive",
-      "totalCommits": 11,
-      "commits": [
-        {
-          "hash": "1852ac93",
-          "date": "2026-11-27",
-          "message": "docs: 登入改為從網路報告查詢帶過來，驗證碼先不做",
-          "body": "- 院所在網路報告查詢（webreport，PHP）登入後點入，以一次性通行票換調閱 API 權杖\n- login 表沒有 email 欄位，驗證碼與院所寄信 v1 不做\n- 記下網路報告查詢原始碼位置（停顯與入口都改在 webreport）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "a2302abf",
-          "date": "2026-11-27",
-          "message": "feat(web): favicon、頁面路徑列",
-          "body": "- favicon：紫底報告加鑰匙孔，產生腳本在 assets/favicon/generate.py\n- 申請明細、報告檢視改用路徑列（我的申請 › 申請編號 › 報告）取代返回連結\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "a868c3ff",
-          "date": "2026-11-27",
-          "message": "feat: 報告檢視與下載 PDF（有快照的報告）",
-          "body": "- db/004：報告快照（gzip HTML）、資源表（樣式、章，依內容雜湊去重）、對照表\n- Api：看報告與下載 PDF，每次重新檢查（帳號、已核准未過期、單在申請內、單位仍屬帳號），\n  通過與被拒都寫紀錄；快照去除 script、內嵌樣式與章、加浮水印\n- PDF 用伺服器上的 Edge／Chrome 轉檔（PuppeteerSharp），不連網、不執行 script\n- Web：報告檢視頁（隔離框架、上一張／下一張、下載 PDF），申請明細的查看與下載按鈕\n- 沒有快照的報告（需重新產製）尚未支援\n- Tests：共 93 個\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "fd23d929",
-          "date": "2026-11-27",
-          "message": "feat(web): 登入頁與申請頁加「為什麼要申請」說明",
-          "body": "說明調閱要申請的原因（保護病人個資、降低外洩風險、留紀錄）；調閱原因欄位加提示。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "8a6315b1",
-          "date": "2026-11-27",
-          "message": "feat(web): 送檢單位顯示名稱、手機版面",
-          "body": "- 送檢單位改顯示名稱（代碼為輔），申請頁區塊改名並加說明\n- 手機寬度下表格改成一筆一張卡片、單選直排、送出按鈕放大\n- 登入資料不完整（舊 cookie）視為未登入\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "b5948941",
-          "date": "2026-11-27",
-          "message": "feat(web): 申請調閱、我的申請、申請明細三頁",
-          "body": "- Web：開發用假登入（非開發環境不能登入）、申請調閱（C3）、我的申請（C4）、\n  申請明細（C5，含撤回與依原內容再申請）；每頁都要登入，閒置 15 分鐘登出\n- Api：申請清單與明細補上院所自己填的內容；清單裡的指定病人值遮住中段\n- Tests：網站整合測試 9 個（網站 → API → SQL Server 全程實跑），共 67 個\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "707ee015",
-          "date": "2026-11-27",
-          "message": "feat: 封存庫建表腳本與申請流程四個端點",
-          "body": "- db/001–003：申請、申請明細、調閱紀錄、核准人、封存報告表頭（草稿）；\n  建立／撤回／同意退回的預存程序；archive_api、archive_lisweb 兩個角色\n- Api：送出申請、我的申請、申請明細、撤回（看報告、下載 PDF 仍回 501）\n- 登入未實作：開發環境用標頭指定身分，其他環境一律 401\n- 整合測試 18 個：啟動 API 並在本機 SQL Server 建暫時資料庫實測，含資料庫權限\n- db/dev：本機開發資料庫建立腳本與假資料；Api.http 手動測試檔\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "2425f8df",
-          "date": "2026-11-27",
-          "message": "style(docs): 流程說明的調閱系統方塊改淡紫，與設計稿一致",
-          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "9253a0cb",
-          "date": "2026-11-27",
-          "message": "feat: .NET 10 專案骨架（Core／Api／Web／Archiver／Tests）",
-          "body": "- Core：申請狀態規則、封存條件、14 碼單號、網站與 API 的資料格式\n- Api：API 金鑰＋來源 IP 檢查；/auth、/requests 端點只有路由（回 501）\n- Web：Razor Pages 首頁，顯示調閱 API 連線狀態\n- Archiver：每日封存入口（預設試跑；--apply 尚未實作，回失敗）\n- Tests：39 個單元測試\n- README 補專案結構與本機執行方式；db/README 建表腳本規矩\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        },
-        {
-          "hash": "e1bf101a",
-          "date": "2026-11-27",
-          "message": "docs: 建 repo，搬入調閱系統設計文件",
-          "body": "- README：系統組成、與 lisweb 的分工、開工前要確認的事\n- docs/：設計稿、流程設計、頁面規劃、A4 流程說明（自 lisweb Documents/Projects/超過兩年報告封存與調閱核准/ 搬來，系統設計以本 repo 為正本）\n- 評估與容量實測仍在 lisweb README（MR!1722）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "0db96a3a",
-          "date": "2026-12-22",
-          "message": "docs: 封存還原與離線保管設計、核准人名單（2026-12-22 決定）",
-          "body": "7 年自最後修改日起算；封存後要能還原；2010 年以前的報告加密離線保管。\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
       "name": "AI\\exosome-research",
       "totalCommits": 10,
       "commits": [
@@ -43470,6 +44077,85 @@
       "type": "work"
     },
     {
+      "name": "Management\\MonthlyTraining",
+      "totalCommits": 9,
+      "commits": [
+        {
+          "hash": "a2172242",
+          "date": "2026-10-14",
+          "message": "補文件：年度訓練驗證、意見收集流程、手寫判讀做法、87 待辦",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "a36343a8",
+          "date": "2026-10-14",
+          "message": "87 定名「資訊室持續改善報告」，日期 2027-02，加入講稿",
+          "body": "- 簡報、題目、答案改用正式標題；考卷檔名一併更名\n- 講稿.md：每頁約一分鐘，同步放在簡報講者備註\n- 選題時程確定維持 2 月\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3a5d9c17",
+          "date": "2026-10-14",
+          "message": "87 加入 10 題考題與答案，記錄簡報位置",
+          "body": "- 題目／答案 docx 沿用 75 題目的紀錄表表頭與版面：選擇 6、是非 3、問答 1\n- tools/build_quiz.py 可重新產生\n- 簡報放 Slides artifact，各主題「後來怎麼了」待填\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0ea85ca1",
+          "date": "2026-10-14",
+          "message": "87 選定主題並彙整 2026 同仁建議",
+          "body": "- 建議彙整.md：75 問答題與 2026-09 訓練驗證 Employee comments 歸成 13 個主題（去識別化）\n- 逐字稿與個別追蹤含姓名，放 _raw/ 不進 git\n- 76（三月）只有選擇／是非題，沒有建議可整理\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "1d880f27",
+          "date": "2026-10-14",
+          "message": "87 註記可能延到 2027-03",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "6e5eb41c",
+          "date": "2026-10-14",
+          "message": "81 Ken 標註可能被跳過，待確認",
+          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "2fcd0551",
+          "date": "2026-10-14",
+          "message": "初始化：每月教育訓練專案，整理歷屆紀錄與 2027-02 選題",
+          "body": "- docs/訓練制度與交付格式.md：交付物、題目格式、歸檔、新人考核、ISO 對應\n- docs/歷屆主題.md：1～86 場分類清單與撞題觀察\n- sessions/87_2027-02_Joe/選題.md：六個候選主題與時程\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "725f984b",
+          "date": "2026-12-23",
+          "message": "86 場：改為 2027-01-07，補上各主題後續並調整考題",
+          "body": "- 場次由 87／2027-02 改為 86／2027-01-07，資料夾同步改名\n- 建議彙整、講稿補上各主題「後來怎麼了」與出處\n- 考題改寫第 1～5、8、9 題，答案卷縮回兩頁\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "7ff2f5a3",
+          "date": "2026-12-24",
+          "message": "86 場：考卷改情境題、講稿第 5～8 頁縮短並補對應考題的句子",
+          "body": "- 1～9 題改成情境題，錯誤選項換成平常容易做的事\n- 第 2 題：急件也要先開工單，系統故障除外\n- 講稿第 7 頁加「指定設計師要加錢」\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "3dprinter",
       "totalCommits": 9,
       "commits": [
@@ -43614,77 +44300,6 @@
           "message": "fix: 修復 GNAS/TTC37 等基因查詢失敗問題",
           "body": "- 新增 ELink API fallback 機制，當 NCBI ELink 失敗時自動改用直接搜尋 PubMed",
           "category": "錯誤修正",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
-      "name": "Management\\MonthlyTraining",
-      "totalCommits": 8,
-      "commits": [
-        {
-          "hash": "a2172242",
-          "date": "2026-10-14",
-          "message": "補文件：年度訓練驗證、意見收集流程、手寫判讀做法、87 待辦",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "文檔",
-          "tags": []
-        },
-        {
-          "hash": "a36343a8",
-          "date": "2026-10-14",
-          "message": "87 定名「資訊室持續改善報告」，日期 2027-02，加入講稿",
-          "body": "- 簡報、題目、答案改用正式標題；考卷檔名一併更名\n- 講稿.md：每頁約一分鐘，同步放在簡報講者備註\n- 選題時程確定維持 2 月\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "3a5d9c17",
-          "date": "2026-10-14",
-          "message": "87 加入 10 題考題與答案，記錄簡報位置",
-          "body": "- 題目／答案 docx 沿用 75 題目的紀錄表表頭與版面：選擇 6、是非 3、問答 1\n- tools/build_quiz.py 可重新產生\n- 簡報放 Slides artifact，各主題「後來怎麼了」待填\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "0ea85ca1",
-          "date": "2026-10-14",
-          "message": "87 選定主題並彙整 2026 同仁建議",
-          "body": "- 建議彙整.md：75 問答題與 2026-09 訓練驗證 Employee comments 歸成 13 個主題（去識別化）\n- 逐字稿與個別追蹤含姓名，放 _raw/ 不進 git\n- 76（三月）只有選擇／是非題，沒有建議可整理\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "1d880f27",
-          "date": "2026-10-14",
-          "message": "87 註記可能延到 2027-03",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "6e5eb41c",
-          "date": "2026-10-14",
-          "message": "81 Ken 標註可能被跳過，待確認",
-          "body": "Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "2fcd0551",
-          "date": "2026-10-14",
-          "message": "初始化：每月教育訓練專案，整理歷屆紀錄與 2027-02 選題",
-          "body": "- docs/訓練制度與交付格式.md：交付物、題目格式、歸檔、新人考核、ISO 對應\n- docs/歷屆主題.md：1～86 場分類清單與撞題觀察\n- sessions/87_2027-02_Joe/選題.md：六個候選主題與時程\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
-          "category": "其他",
-          "tags": []
-        },
-        {
-          "hash": "725f984b",
-          "date": "2026-12-23",
-          "message": "86 場：改為 2027-01-07，補上各主題後續並調整考題",
-          "body": "- 場次由 87／2027-02 改為 86／2027-01-07，資料夾同步改名\n- 建議彙整、講稿補上各主題「後來怎麼了」與出處\n- 考題改寫第 1～5、8、9 題，答案卷縮回兩頁\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-          "category": "其他",
           "tags": []
         }
       ],
@@ -44371,6 +44986,29 @@
       "type": "work"
     },
     {
+      "name": "FileWatchDog",
+      "totalCommits": 2,
+      "commits": [
+        {
+          "hash": "900a29af",
+          "date": "2026-12-24",
+          "message": "docs: 修正 UNC 路徑範例開頭的反斜線",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "f3684889",
+          "date": "2026-12-24",
+          "message": "docs: 補台北正式機（168.221）與操作要點、SMB 類型的共用選取限制",
+          "body": "2026-12-24 在 221 上加搬檔任務時實際遇到的事：全部儲存後要重載設定才生效、\n來源沒有帳密欄位要靠 Windows 存的憑證、SMB 類型會連到主機的第一個共用。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "Common\\WebApiService",
       "totalCommits": 1,
       "commits": [
@@ -44461,23 +45099,8 @@
       "type": "work"
     },
     {
-      "name": "LIS\\Delivery",
-      "totalCommits": 1,
-      "commits": [
-        {
-          "hash": "62fdccce",
-          "date": "2026-12-23",
-          "message": "feat: 匯入 Delivery 拍照上傳平台原始碼",
-          "body": "2020 年建立的早期站台（收檢員上傳顧客檢驗單），原始碼原本只在本機、沒有版控。\n以本機原始碼為底，Views/Home/Index.cshtml 取線上站台 2023-07-13 的版本。\n\n與線上版的差異：\n- 登入帳密從程式移到 Web.Secrets.config（不進版控）\n- 移除沒在用的 HCLAB 連線字串\n- 補 README（運作方式、部署注意事項、已知問題）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
-          "category": "功能開發",
-          "tags": []
-        }
-      ],
-      "type": "work"
-    },
-    {
       "name": "work-progress",
-      "totalCommits": 918,
+      "totalCommits": 920,
       "commits": [
         {
           "hash": "4bdff543",
@@ -51822,13 +52445,29 @@
           "body": "🤖 自動生成於 2026-12-23 07:05",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "878c1bea",
+          "date": "2026-12-24",
+          "message": "docs: 更新彙整資料 2026-12-24",
+          "body": "🤖 自動生成於 2026-12-24 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "f5f5cadd",
+          "date": "2026-12-24",
+          "message": "docs: 每日工作紀錄 2026-12-23 (36 commits)",
+          "body": "🤖 自動生成於 2026-12-24 07:05",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "side"
     },
     {
       "name": "ParkFee",
-      "totalCommits": 541,
+      "totalCommits": 542,
       "commits": [
         {
           "hash": "caa33437",
@@ -56156,6 +56795,14 @@
           "message": "fix(抽籤): 電腦補位先取小位改為離本棟電梯最近；名冊頁標示第二輪待換位",
           "body": "- 原本取全場最低號小位、不看棟別，12/15 第二輪 E～H 棟 19 台被配到 A～D 棟側\n- 名冊頁：18 戶 19 台橘底「待換位」、台數按鈕與篩選，換走後自動消失\n- docs/37 補原因與處理、docs/14 抽籤前檢查、TODO\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "錯誤修正",
+          "tags": []
+        },
+        {
+          "hash": "085167d1",
+          "date": "2026-12-24",
+          "message": "docs(繳費): 第二輪 12/17–12/24 每日回查紀錄；更正第一輪繳費檔不可再匯入",
+          "body": "- docs/37 新增「第二輪每日回查紀錄」表與各次匯入後全貌、換位進度、G2-9 待確認\n- 第一輪繳費檔不可再匯：assign-seat op=pay 依戶標記，會把同戶第二輪的車誤標已繳（TODO 同步更正）\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "文檔",
           "tags": []
         }
       ],
@@ -62511,7 +63158,7 @@
     },
     {
       "name": "scoreboard",
-      "totalCommits": 69,
+      "totalCommits": 70,
       "commits": [
         {
           "hash": "2932fc3c",
@@ -63062,6 +63709,14 @@
           "date": "2026-11-13",
           "message": "ml: 精華改成每場一份 clips.json，可依球員篩出個人精華",
           "body": "每顆進球記 shooter / assist / involved，highlight_render.py 加 --player\n篩出某人有參與的球、--dry-run 先列清單。一場只核對一次，全場版和\n個人版都從同一份資料產生，不必每種剪法各寫一份 plan。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e6b1566d",
+          "date": "2026-12-24",
+          "message": "highlight_render：現場段可用 camera 關鍵格手動指定鏡頭",
+          "body": "跟球的鏡頭在球員離籃框遠時會把籃框切掉，該顆可改用\n[[t, 中心x, 上緣y0, 寬w], ...] 指定，關鍵格之間緩進緩出。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
         }
