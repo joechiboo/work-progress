@@ -1,20 +1,20 @@
 {
   "period": {
     "start": "2025-05-05",
-    "end": "2026-12-28",
-    "days": 603,
-    "weeks": 86.1
+    "end": "2026-12-29",
+    "days": 604,
+    "weeks": 86.3
   },
   "author": "UCL\\joechiboo",
   "summary": {
-    "totalCommits": 8707,
-    "projectCount": 123,
-    "dailyAverage": 14.4
+    "totalCommits": 8737,
+    "projectCount": 124,
+    "dailyAverage": 14.5
   },
   "projects": [
     {
       "name": "lisweb",
-      "totalCommits": 1694,
+      "totalCommits": 1696,
       "commits": [
         {
           "hash": "a207ff46",
@@ -13567,13 +13567,29 @@
           "body": "- 2118 康德診所：Hemoglobin <7.0 列入（新竹預設 <5），高值 >20 沿用預設\n- 0547 宏仁診所洗腎中心、2547 宏仁診所(門診)：院方提供的通報標準表與\n  杏昌洗腎室電話通報客戶的標準逐項相同，掛進同一份共用規則\n- 規則只在新竹（UCL_SITE=SJ）載入；清單 SQL 多撈這三個單位的對應項目\n- 新竹近 30 天新舊 SQL 實跑：多 365 列皆為這兩個單位、其他單位不變，\n  新命中 4 筆（Hb 5.8 / 6.7、K 2.9 / 6.4），沒有變成不報的\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "c329533e",
+          "date": "2026-12-29",
+          "message": "feat(LT274E): 新竹英文報告本所單位(0001)顯示英文所名、電話傳真改國際格式",
+          "body": "英文報告的 Referring Unit 原本只有台北的 0000/1050 會換成英文所名，\n新竹自己的單位 0001 仍印中文「聯合醫事檢驗所(新竹)」。\n新竹站(UCL_SITE=SJ)的 0001 改顯示 EngLabTitle，\nTel/FAX 由 03-5330188 轉成 +886-3-5330188。\n只改 view，其他站與其他單位不受影響。\n\nTickit CHG202612230006\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "888dad35",
+          "date": "2026-12-29",
+          "message": "chore(deps): Newtonsoft.Json 11.0.1 升級至 13.0.4",
+          "body": "- 修補 CVE-2024-21907（深層巢狀 JSON 造成堆疊溢位），13.0.1 起讀取深度預設上限 64 層\n- packages.config、csproj 參考改 13.0.4，移除 csproj 內重複的第二筆參考\n- Web.config 組件版本轉向改為 13.0.0.0\n\n工單 CHG202612290006\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": ".claude (工具設定)",
-      "totalCommits": 832,
+      "totalCommits": 847,
       "commits": [
         {
           "hash": "a28f8e09",
@@ -20230,13 +20246,133 @@
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
+        },
+        {
+          "hash": "8c706dc1",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "0251d799",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29（UPC nginx no-cache 完成）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e1bb89a5",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5b023b44",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29（lumen-interiors 狀態）",
+          "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "25d00b86",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "3e1f5a78",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "df2a7534",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29（OrderInSql：ResultOutSql 構想）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "81bd9468",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29（OrderInSql 分支／worktree 清理後更新 memory）",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ac90dfd2",
+          "date": "2026-12-29",
+          "message": "memory: OrderInSql 12/29 收 session 複查",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "241be92f",
+          "date": "2026-12-29",
+          "message": "chore: 更新 sexbioorder !162 合併後 review 紀錄",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "e325d69a",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5f36f877",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29（展望大一統選單六站完成）",
+          "body": "",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "ecd22895",
+          "date": "2026-12-29",
+          "message": "chore: lt274 細菌待檢 memory 收尾 2026-12-29",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "12144a21",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
+        },
+        {
+          "hash": "5e66d4fd",
+          "date": "2026-12-29",
+          "message": "chore: session 收尾備份 2026-12-29",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": "OrderInSql",
-      "totalCommits": 617,
+      "totalCommits": 620,
       "commits": [
         {
           "hash": "13ace8da",
@@ -25172,6 +25308,30 @@
           "message": "docs: FP 切 Db 後首批核對通過（DEPLOY_LOG 37）",
           "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
           "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "d6544ec7",
+          "date": "2026-12-29",
+          "message": "docs: ResultOutSql 補 UCL_Report 現況——格式寫死約 50 個變體、無欄位設定，拆欄與民國 7 碼都做不到；結果對回醫令才是難處",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "83589e77",
+          "date": "2026-12-29",
+          "message": "docs: ResultOutSql 構想——Tickit 646 高雄岡山醫院報告電子檔是轉出需求，整理格式、與 OrderInSql 對照、待查事項；TODO 加一條",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "95ac7b26",
+          "date": "2026-12-29",
+          "message": "合併 MR !450: feat(tools): pull 收口——12 支 Pull 排程收成 1 支（pull-all.ps1＋pull-lines.json，封鎖窗那週上線）",
+          "body": "feat(tools): pull 收口——12 支 Pull 排程收成 1 支（pull-all.ps1＋pull-lines.json，封鎖窗那週上線）\n\nSee merge request ucl/twowayconnection/orderinsql!450",
+          "category": "合併MR",
           "tags": []
         }
       ],
@@ -31231,7 +31391,7 @@
     },
     {
       "name": "Cerberus",
-      "totalCommits": 150,
+      "totalCommits": 151,
       "commits": [
         {
           "hash": "1f4dc257",
@@ -32432,13 +32592,21 @@
           "body": "2026-12-25 *.ucl.com.tw 萬用憑證到期，其他站 12-14 都換了，只有 GitLab 漏掉，\n到 12-28 git push 失敗才發現（INC202612270001）。現有兩顆 SiteUp 頭沒有列 GitLab。\n\n- CertOnly=true：不上牆、站台打不開也不叫；憑證剩不到 CertWarnDays 天或已驗證不過時，\n  走既有的每日提醒（Discord，一天一次）\n- CertOnly 設在非 SiteUp 的頭上＝設定錯誤，照常告警\n- 新頭「站台憑證」，目前只列 GitLab，之後往 Sites 加行\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
+        },
+        {
+          "hash": "25e70720",
+          "date": "2026-12-29",
+          "message": "docs(手冊): 補 12-29 台中 33.229 卡住約 7 分鐘（Defender 尚未移除）",
+          "body": "Chronos@台中 16:14 報讀取逾時、16:20 自行恢復。33.229 上 Defender 與\nApex One 並存，16:18～16:20 記到 3007／3002。補進各站狀況表與判讀方法。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": "TwowayConnection\\VisionReportHub",
-      "totalCommits": 146,
+      "totalCommits": 147,
       "commits": [
         {
           "hash": "1b84b11b",
@@ -33605,6 +33773,14 @@
           "date": "2026-12-24",
           "message": "feat: 管理頁新增廠商模組維護開關",
           "body": "廠商端掛掉時（凌醫近期兩次），可從「單位管理」分頁把整個模組關掉，\n不必下 SQL。\n\n- POST /api/admin/vendors/{id}/enabled：指定狀態而非切換，避免連按兩下又打開\n- GET /api/admin/vendors 多回 ActiveSiteCount、UpdatedAt\n- 管理頁新增「模組維護開關」表，關閉中的排最上面並標紅\n\nWorker 每輪重查 HisVendors.IsEnabled，下一輪即生效、不用重啟；\n重新開啟後 PreDay（7 天）窗口內的報告會自動補送。沒有改資料表。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "3940c3bc",
+          "date": "2026-12-29",
+          "message": "docs: 翔評台北新增 0659 肯尚（衡本健康）與新增單位／補傳步驟",
+          "body": "- alleypin.md：新增單位步驟、各分部已開通單位清單、補傳舊報告作法\n  與 Skipped 的判讀（未綁定 vs 查詢被拒）、同意書存放位置\n- seed-taipei-alleypin-0659.sql：2026-12-28 寫入台北正式庫的 Sites\n  與 SiteHisMapping（service_store_id 是電話 0227014585）\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
           "tags": []
         }
@@ -35699,7 +35875,7 @@
     },
     {
       "name": "dbLIS",
-      "totalCommits": 106,
+      "totalCommits": 107,
       "commits": [
         {
           "hash": "8faaca06",
@@ -36548,6 +36724,14 @@
           "body": "- docs/04 附錄 I7：6122152159 等 LIS 端產檔成功、斷點在方鼎匯入\n- docs/04 附錄 I8：聯合代檢的特殊報告 PDF 由 HCLAB_web 產生，連到該 repo 文件與 !50\n- 特殊報告PDF資料庫日誌：補一句指向 I8\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "文檔",
           "tags": []
+        },
+        {
+          "hash": "1f732786",
+          "date": "2026-12-29",
+          "message": "docs: 12/22 傍晚剛完審的報告沒進 TG（附錄 I11、T-64）",
+          "body": "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
         }
       ],
       "type": "work"
@@ -37377,7 +37561,7 @@
     },
     {
       "name": "OnlineReport\\FalconCopy",
-      "totalCommits": 96,
+      "totalCommits": 97,
       "commits": [
         {
           "hash": "cb69b2f6",
@@ -38146,13 +38330,21 @@
           "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "其他",
           "tags": []
+        },
+        {
+          "hash": "57a77bac",
+          "date": "2026-12-29",
+          "message": "事件紀錄：台北每輪張數試調為 2000 與 12/29 早上批次結果",
+          "body": "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
+          "tags": []
         }
       ],
       "type": "work"
     },
     {
       "name": "OfficialWebsites\\ucl",
-      "totalCommits": 93,
+      "totalCommits": 94,
       "commits": [
         {
           "hash": "74807372",
@@ -38896,6 +39088,14 @@
           "message": "feat: 左欄顯示今日營業／休假，休假日改由 BusinessCalendar 表維護",
           "body": "業務月會需求：官網提供一個地方查今天有沒有營業。\n\n- 左欄「營業時間」下方加一條今日營業／休假，點開有下次休假、月曆、全年清單\n- 休假日正本放官網 DB 的 BusinessCalendar（只存例外日，週日預設休假），\n  加一筆就生效，颱風停業不用部署\n- 表不存在或明年還沒匯入時只顯示公告連結，不會誤標成營業\n- 第一批資料 24 筆：2027 年照公告編碼 487，2026-12-25、26 照資訊部輪班表\n\n建表與匯入要另外執行 db-scripts/2026-12-business-calendar-*.sql，\n維護方式見 docs/business-calendar.md。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
           "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "a6191e6b",
+          "date": "2026-12-29",
+          "message": "docs: 檢驗項目採檢須知的聯準診所看診時間加註週四下午休診",
+          "body": "聯準診所週四下午休診，聯準官網已補上；聯合官網 9 個檢驗項目的採檢須知\n(AllGoods_Contain.Samplecollection) 也寫了看診時間，一併更新，並把\n「下午02:00」統一成「14:00」。只改資料、不動程式，已於 2026-12-29 套用到\n正式 DB，本檔為執行紀錄與還原用原值。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
           "tags": []
         }
       ],
@@ -42621,7 +42821,7 @@
     },
     {
       "name": "UPC\\Front",
-      "totalCommits": 19,
+      "totalCommits": 21,
       "commits": [
         {
           "hash": "bf6b2665",
@@ -42773,6 +42973,22 @@
           "message": "最新消息新增 ECS 通過衛福部認證，ECS 清單紅字改黑",
           "body": "- 最新消息新增一則：大安聯合擴展帶因篩檢（ECS）通過衛生福利部合格認證，\n  附 upcob 行銷網站的 ECS 清單與介紹連結\n- ECS panel V14 PDF 紅字（與 ACMG Secondary Finding 重疊的 7 個基因）改黑，\n  並移除第 15 頁「以紅字表示 Secondary Finding 基因」圖例；\n  重轉 ECS_01/04/12/13/15.png，其餘頁面不變\n- UPDATE_ECS.md 補充只有 PDF 時直接改色的作法\n\n需求來源：蕭醫師 2026-10-12 訊息（ECS 送衛福部版本已無 ACMG SF）\n\nCo-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>",
           "category": "功能開發",
+          "tags": []
+        },
+        {
+          "hash": "103557e0",
+          "date": "2026-12-29",
+          "message": "部署文檔補上 index.html no-cache 的 nginx 設定",
+          "body": "2026/12/29 已在 192.168.156.2 的 nginx 對 index.html 加 Cache-Control: no-cache，發佈後使用者不需手動清快取。順便修正 GitLab 倉庫網址。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "8a80e1ca",
+          "date": "2026-12-29",
+          "message": "門診時間加註週四下午休診",
+          "body": "首頁門診時間資訊卡與頁尾聯絡資訊補上「週四下午休診」，與看診時間表一致。\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "其他",
           "tags": []
         }
       ],
@@ -45451,8 +45667,23 @@
       "type": "work"
     },
     {
+      "name": "UCL_Report\\webreport",
+      "totalCommits": 1,
+      "commits": [
+        {
+          "hash": "f508afc6",
+          "date": "2026-12-29",
+          "message": "fix(report): 報告頁 jQuery 改用站內檔案，修多頁報告列印缺表頭頁尾",
+          "body": "報告 HTML 的 jQuery 原本換成 code.jquery.com，但站台 CSP 的 script-src\n只允許 'self' 與 cdn.jsdelivr.net，jQuery 被擋後報告內的分頁程式不執行，\n多頁報告列印時第二頁起沒有表頭、中間頁沒有頁尾（台北 6122804431）。\n\n- public/js 加入 jquery-3.6.0.min.js（SHA-256 與原 SRI 值相同）\n- fixJavaScriptPaths 改指 /js/jquery-3.6.0.min.js\n- PdfService 新增 localizeScripts：產 PDF 時 HTML 以 file:// 開啟，\n  站內 /js/ 路徑換成本機檔案\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "category": "錯誤修正",
+          "tags": []
+        }
+      ],
+      "type": "work"
+    },
+    {
       "name": "work-progress",
-      "totalCommits": 928,
+      "totalCommits": 930,
       "commits": [
         {
           "hash": "4bdff543",
@@ -52875,6 +53106,22 @@
           "date": "2026-12-28",
           "message": "docs: 每日工作紀錄 2026-12-27 (2 commits)",
           "body": "🤖 自動生成於 2026-12-28 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "191453b3",
+          "date": "2026-12-29",
+          "message": "docs: 更新彙整資料 2026-12-29",
+          "body": "🤖 自動生成於 2026-12-29 07:05",
+          "category": "文檔",
+          "tags": []
+        },
+        {
+          "hash": "c4175501",
+          "date": "2026-12-29",
+          "message": "docs: 每日工作紀錄 2026-12-28 (60 commits)",
+          "body": "🤖 自動生成於 2026-12-29 07:05",
           "category": "文檔",
           "tags": []
         }
